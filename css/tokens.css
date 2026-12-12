@@ -1,10 +1,25 @@
 /* Design tokens — da Figma "Styleguide" (node 2:4) */
 :root {
-  /* Colori */
-  --color-accent: #00d4c8;
-  --color-text-primary: #181918;
-  --color-text-secondary: #898987;
-  --color-bg: #ffffff;
+  /* Colori — Figma, collezione "Primitive" */
+  --c-white: #ffffff;
+  --c-grey: #898987;
+  --c-black: #181918;
+  --c-green: #61b326;
+  --c-red: #ff6f61;
+  --c-blue: #4da3ff;
+  --c-peacock: #00d4c8;
+  --c-neutral: #a3a6a3;
+
+  /* Collezione "Palette": scelta a caso a ogni refresh (vedi script in <head>) */
+  --palette-accent: var(--c-peacock);
+  --palette-cursor: var(--c-blue);
+
+  /* Collezione "Modes": default = Light; le sezioni li ridefiniscono (base.css, .theme-*) */
+  --color-text-primary: var(--c-black);
+  --color-text-secondary: var(--c-grey);
+  --color-bg: var(--c-white);
+  --color-accent: var(--palette-accent);
+  --color-cursor: var(--palette-cursor);
 
   /* Gap */
   --gap-xxs: 8px;  --gap-xs: 16px; --gap-sm: 24px; --gap-md: 32px;
@@ -29,3 +44,10 @@
   --container-md: 1100px;
   --container-sm: 800px;
 }
+
+/* Palette (Accent / Cursor). Grey: cursor casuale tra gli altri quattro, impostato via JS */
+[data-palette="green"]   { --palette-accent: var(--c-green);   --palette-cursor: var(--c-red); }
+[data-palette="red"]     { --palette-accent: var(--c-red);     --palette-cursor: var(--c-green); }
+[data-palette="blue"]    { --palette-accent: var(--c-blue);    --palette-cursor: var(--c-peacock); }
+[data-palette="peacock"] { --palette-accent: var(--c-peacock); --palette-cursor: var(--c-blue); }
+[data-palette="grey"]    { --palette-accent: var(--c-neutral); }

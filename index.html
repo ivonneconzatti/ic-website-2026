@@ -6,6 +6,23 @@
   <title>Ivonne Conzatti — Visual designer</title>
   <meta name="description" content="Ivonne Conzatti, visual designer a Rovereto: progettazione, architettura, packaging, didattica, direzione artistica.">
   <link rel="preload" href="assets/fonts/brockmann-medium-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Palette a ogni refresh, mai uguale alla precedente (Figma: collezione "Palette") */
+    (function () {
+      var palettes = ['green', 'red', 'blue', 'peacock', 'grey'];
+      var last = null;
+      try { last = localStorage.getItem('ic-palette'); } catch (e) {}
+      var choices = palettes.filter(function (p) { return p !== last; });
+      var pick = choices[Math.floor(Math.random() * choices.length)];
+      var root = document.documentElement;
+      root.dataset.palette = pick;
+      if (pick === 'grey') {
+        var cursors = ['green', 'red', 'blue', 'peacock'];
+        root.style.setProperty('--palette-cursor', 'var(--c-' + cursors[Math.floor(Math.random() * cursors.length)] + ')');
+      }
+      try { localStorage.setItem('ic-palette', pick); } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">

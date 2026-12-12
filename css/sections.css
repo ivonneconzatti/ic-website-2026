@@ -51,7 +51,7 @@
 /* CV */
 .cv-item > * + * { margin-top: var(--gap-xs); }
 .cv-item .eyebrow { margin-bottom: var(--gap-md); }
-.button { display: block; width: fit-content; padding: 15px 19px; border-radius: 999px; background: var(--color-accent); color: var(--color-text-primary); }
+.button { display: block; width: fit-content; padding: 15px 19px; border-radius: 999px; background: var(--color-accent); color: var(--color-bg); }
 .info-list li, .teaching li { text-box: trim-both cap alphabetic; }
 .info-list li + li { margin-top: var(--gap-xs); }
 .cv-item > .button { margin-top: var(--gap-md); }
