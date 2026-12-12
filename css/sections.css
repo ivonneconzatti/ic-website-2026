@@ -113,7 +113,7 @@
 .info-list li + li { margin-top: var(--gap-xs); }
 .cv-item > .button { margin-top: var(--gap-md); }
 .info-list .text-secondary:first-child { margin-right: var(--gap-xxs); }
-.teaching li { line-height: calc(17 / 13); } /* righe a 17px come in Figma */
+.teaching li { line-height: calc(18 / 14); } /* Figma 17px su 13: stessa proporzione a 14px */
 .teaching li + li { margin-top: var(--gap-sm); }
 /* CV: col 1–3 / 4–8 / 9–12; tablet 4 + 4 e la terza a capo */
 .cv-grid { row-gap: var(--gap-xl); }
