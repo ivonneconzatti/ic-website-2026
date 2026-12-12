@@ -5,6 +5,7 @@ const CONFIG = {
   deleteSpeed: 40,      // ms per carattere cancellato (hero)
   heroHold: 2600,       // ms di pausa con la parola completa
   revealMargin: '0px 0px -12% 0px', // quando un elemento "entra": un po' prima del fondo dello schermo
+  sliderInterval: 5000, // ms tra un gruppo e il successivo
 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -169,4 +170,92 @@ async function footerTypewriter(h2) {
     await footerTypewriter(h2);
     document.querySelectorAll('[data-stagger-manual]').forEach((g) => g.classList.add('is-in'));
   });
+})();
+
+// Slider: foto mescolate, gruppi da tre (uno su mobile) che entrano da destra, pallini, pausa al passaggio del mouse
+(() => {
+  const slider = document.querySelector('.slider');
+  if (!slider) return;
+  const track = slider.querySelector('.slider__track');
+  const dotsWrap = slider.querySelector('.slider__dots');
+  const items = [...track.querySelectorAll('.slider__item')];
+  for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+  const mqDesktop = window.matchMedia('(min-width: 768px)');
+  let pages = 0, index = 0, timer = null, paused = false;
+
+  const go = (i, instant = false) => {
+    track.classList.toggle('is-instant', instant);
+    index = i;
+    track.style.transform = `translateX(${-100 * index}%)`;
+    dotsWrap.querySelectorAll('.slider__dot').forEach((d, k) => d.setAttribute('aria-current', String(k === index % pages)));
+  };
+  // Dopo l'ultimo gruppo si passa alla copia del primo, poi si torna all'originale senza animazione:
+  // così il gruppo successivo entra sempre da destra
+  track.addEventListener('transitionend', (e) => {
+    if (e.target === track && index === pages) go(0, true);
+  });
+  const next = () => { if (pages > 1) go(index + 1, reducedMotion); };
+  const schedule = () => {
+    clearInterval(timer);
+    if (pages > 1 && !paused && !reducedMotion) timer = setInterval(next, CONFIG.sliderInterval);
+  };
+
+  const build = () => {
+    const per = mqDesktop.matches ? 3 : 1;
+    const groups = [];
+    for (let i = 0; i < items.length; i += per) groups.push(items.slice(i, i + per));
+    // Ultimo gruppo incompleto: si completa con le prime foto, così ogni gruppo ne ha tre
+    const lastGroup = groups[groups.length - 1];
+    for (let k = 0; lastGroup.length < per && groups.length > 1; k++) lastGroup.push(items[k].cloneNode(true));
+    pages = groups.length;
+    const pageEls = groups.map((g) => { const p = document.createElement('div'); p.className = 'slider__page'; p.append(...g); return p; });
+    if (pages > 1) { const clone = pageEls[0].cloneNode(true); clone.setAttribute('aria-hidden', 'true'); pageEls.push(clone); }
+    track.replaceChildren(...pageEls);
+    dotsWrap.replaceChildren(...(pages > 1 ? groups.map((g, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'slider__dot';
+      b.setAttribute('aria-label', `Foto ${k + 1} di ${pages}`);
+      b.addEventListener('click', () => { go(k); schedule(); });
+      return b;
+    }) : []));
+    go(0, true);
+    schedule();
+  };
+  // Tastiera: frecce sinistra/destra tra i pallini
+  dotsWrap.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const dots = [...dotsWrap.children];
+    const k = (dots.indexOf(document.activeElement) + (e.key === 'ArrowRight' ? 1 : -1) + dots.length) % dots.length;
+    dots[k].focus(); dots[k].click();
+  });
+  // Pausa al passaggio del mouse e con il focus dentro lo slider
+  const pause = (v) => { paused = v; schedule(); };
+  slider.addEventListener('mouseenter', () => pause(true));
+  slider.addEventListener('mouseleave', () => pause(false));
+  slider.addEventListener('focusin', () => pause(true));
+  slider.addEventListener('focusout', () => pause(false));
+  document.addEventListener('visibilitychange', () => pause(document.hidden));
+  mqDesktop.addEventListener('change', build);
+  build();
+})();
+
+// Parallasse allo scroll (slider e foto grande, stessi valori): spostamento verticale delle immagini
+(() => {
+  if (reducedMotion) return;
+  const targets = [...document.querySelectorAll('.slider, [data-parallax]')];
+  const range = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--parallax-range')) || 0.12;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    targets.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const progress = (innerHeight - r.top) / (innerHeight + r.height); // 0 → 1 mentre attraversa lo schermo
+      el.style.setProperty('--py', `${((progress - 0.5) * range * r.height).toFixed(1)}px`);
+    });
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
 })();

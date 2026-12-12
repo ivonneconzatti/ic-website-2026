@@ -43,13 +43,33 @@
   .approach__text--right { grid-column: 7 / 12; }
 }
 
-/* Gallery */
+/* Gallery singola (parallasse) */
 .gallery { display: grid; height: clamp(360px, 46vw, 700px); }
-.gallery--triple { grid-template-columns: 1fr 2fr 1fr; }
-.gallery__item, .img-placeholder { width: 100%; height: 100%; }
+.gallery__item { width: 100%; height: 100%; overflow: hidden; }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; }
-.img-placeholder { background: #d9d9d9; }
-@media (max-width: 767px) { .gallery--triple { grid-template-columns: 1fr; height: auto; } .gallery--triple .gallery__item { aspect-ratio: 4/5; } }
+
+/* Parallasse: l'immagine è ingrandita quanto serve per spostarsi senza scoprire i bordi */
+[data-parallax] img, .slider__item img { transform: translateY(var(--py, 0px)) scale(calc(1 + var(--parallax-range))); will-change: transform; }
+
+/* Slider: gruppi da tre (1/4 – 1/2 – 1/4) che entrano da destra; una foto per volta su mobile */
+.slider { position: relative; height: clamp(360px, 46vw, 700px); }
+.slider__viewport { height: 100%; overflow: hidden; }
+.slider__track { display: flex; height: 100%; transition: transform var(--slider-duration) var(--ease-power2-inout); }
+.slider__track.is-instant { transition: none; }
+.slider__page { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 2fr 1fr; height: 100%; }
+.slider__item { height: 100%; overflow: hidden; }
+.slider__item img { width: 100%; height: 100%; object-fit: cover; }
+.slider__dots { position: absolute; left: 0; right: 0; bottom: var(--gap-sm); display: flex; justify-content: center; gap: var(--gap-xxs); }
+.slider__dots:empty { display: none; }
+.slider__dot { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
+.slider__dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-white); opacity: 0.6; transition: opacity 200ms, background-color 200ms; }
+.slider__dot[aria-current="true"]::before { opacity: 1; background: var(--palette-accent); }
+.slider__dot:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .slider { height: auto; aspect-ratio: 4 / 5; }
+  .slider__page { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .slider__track { transition: none; } }
 
 /* Valori: col 3–10, termine 3–6 e descrizione 7–10 (gap = gutter) */
 @media (min-width: 1200px) { .values-wrap { grid-column: 3 / 11; } }

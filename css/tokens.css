@@ -56,6 +56,8 @@
   --reveal-duration: 700ms;   /* entrata di testi ed elementi */
   --reveal-distance: 16px;
   --stagger-step: 80ms;       /* ritardo tra elementi in riga/colonna */
+  --slider-duration: 1000ms;  /* scorrimento di un gruppo */
+  --parallax-range: 0.12;     /* spostamento massimo: 12% dell'altezza (slider e foto grande) */
 
   /* Griglia visibile: opacità configurabili (scelte mie, non da Figma) */
   --grid-line-opacity-light: 0.10;

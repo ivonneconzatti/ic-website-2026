@@ -67,10 +67,17 @@
       </div>
     </section>
 
-    <section class="gallery gallery--triple" aria-label="Galleria progetti" data-arrow="hidden">
-      <figure class="gallery__item"><img src="assets/img/slider-01.webp" srcset="assets/img/slider-01-sm.webp 378w, assets/img/slider-01.webp 756w" sizes="(max-width: 767px) 100vw, 25vw" alt="Studenti al lavoro durante un laboratorio" loading="lazy" decoding="async"></figure>
-      <figure class="gallery__item gallery__item--wide"><img src="assets/img/slider-02.webp" srcset="assets/img/slider-02-sm.webp 756w, assets/img/slider-02.webp 1512w" sizes="(max-width: 767px) 100vw, 50vw" alt="Affissione per il festival EDUCA" loading="lazy" decoding="async"></figure>
-      <figure class="gallery__item"><img src="assets/img/slider-03.webp" srcset="assets/img/slider-03-sm.webp 378w, assets/img/slider-03.webp 756w" sizes="(max-width: 767px) 100vw, 25vw" alt="Visitatrice che fotografa un'installazione" loading="lazy" decoding="async"></figure>
+    <!-- Slider: le foto qui sotto vengono mescolate e raggruppate a tre (una per volta su mobile) da js/main.js.
+         Per aggiungerne una: copiare una riga <figure> e cambiare file e alt. -->
+    <section class="slider" aria-roledescription="carosello" aria-label="Galleria progetti" data-arrow="hidden">
+      <div class="slider__viewport">
+        <div class="slider__track">
+          <figure class="slider__item"><img src="assets/img/slider-01.webp" srcset="assets/img/slider-01-sm.webp 378w, assets/img/slider-01.webp 756w" sizes="(max-width: 767px) 100vw, 50vw" alt="Studenti al lavoro durante un laboratorio" decoding="async"></figure>
+          <figure class="slider__item"><img src="assets/img/slider-02.webp" srcset="assets/img/slider-02-sm.webp 756w, assets/img/slider-02.webp 1512w" sizes="(max-width: 767px) 100vw, 50vw" alt="Affissione per il festival EDUCA" decoding="async"></figure>
+          <figure class="slider__item"><img src="assets/img/slider-03.webp" srcset="assets/img/slider-03-sm.webp 378w, assets/img/slider-03.webp 756w" sizes="(max-width: 767px) 100vw, 50vw" alt="Visitatrice che fotografa un'installazione" decoding="async"></figure>
+        </div>
+      </div>
+      <div class="slider__dots" aria-label="Scegli gruppo di foto"></div>
     </section>
 
     <section class="section section--values theme-light has-grid" data-arrow="down">
@@ -122,7 +129,7 @@
     </section>
 
     <section class="gallery gallery--single" aria-label="Immagine progetto" data-arrow="hidden">
-      <figure class="gallery__item"><img src="assets/img/single-image.webp" srcset="assets/img/single-image-sm.webp 1512w, assets/img/single-image.webp 3024w" sizes="100vw" alt="Installazione espositiva all'aperto con vista sul lago" loading="lazy" decoding="async"></figure>
+      <figure class="gallery__item" data-parallax><img src="assets/img/single-image.webp" srcset="assets/img/single-image-sm.webp 1512w, assets/img/single-image.webp 3024w" sizes="100vw" alt="Installazione espositiva all'aperto con vista sul lago" loading="lazy" decoding="async"></figure>
     </section>
 
     <section class="section section--cv theme-dark" data-arrow="diagonal">
