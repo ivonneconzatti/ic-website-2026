@@ -36,6 +36,7 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 ## Token principali
 - Colori: accent `#00d4c8`, text primary `#181918`, text secondary `#898987`, bg `#ffffff`
 - Gap: 8 / 16 / 24 / 32 / 48 / 96 / 192
+- Letter-spacing Figma è in **%** (−3 → −0.03em): h1-h3 −3%, h4 −2%, body-lg/body-sm/eyebrow −1%, cta +13%
 - Font: Brockmann — h1 88/1.5 Medium, h2 60/1.1 Medium, h3 36/1.2 Medium, h4 22/1.4 SemiBold, body-lg 20, body-sm 13, eyebrow 17 Bold, cta 16 Bold uppercase tracking ampio
 - Container: 1320 / 1100 / 800 (desktop di riferimento 1512)
 
@@ -43,12 +44,17 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 - `838c08c` Scaffolding iniziale one-page da prototipo Figma
 - `0867f16` Font Brockmann, immagini WebP, icone SVG
 - `0a2b5db` Integra immagini e contenuti completi da Figma nell'HTML
-- (+ commit di questo HANDOFF.md)
+- `7499c9e` HANDOFF.md
+- `23912f3` Letter-spacing corretto (prima era interpretato in px: testi troppo stretti, CTA a +80%)
+- `e97c149` Frecce oblique ↘/↙ in about e CV (da Figma), rimosso plus provvisorio
+- `a35b999` Footer allineato a Figma (padding 96, h2, valori Medium 36, Regular 22)
+- `609e774` Portfolio: riga info gap 8, cliente in colore primario
+- `d3dd37d` Footer mobile: email non esce più a 375px
 
 ## Da fare
-1. **Verifica visiva** nel browser (`python3 -m http.server 8000` → http://localhost:8000) e rifinitura sezione per sezione vs Figma, desktop e mobile
-2. Chiedere ad Ayla dove vanno le frecce oblique (`arrow-down-left/right`) e l'SVG ufficiale del "+"
+1. **Verifica con server locale**: il browser integrato apre `index.html` solo come snapshot `data:` (niente JS né icone mask) → serve `python3 -m http.server 8000` per testare "carica più progetti" e le frecce
+2. Domande per Ayla: accento corallo `#ff6f61` nello stato aperto del portfolio (variabile `accent` con un secondo mode?); logo header rosso sul footer turchese per via di `mix-blend-mode: difference` — voluto?
 3. Link Instagram/LinkedIn e pagina privacy/cookie: segnaposto `#`
 4. Contenuti: per ora quelli del Figma (portfolio, clienti, insegnamento sono ripetuti); **arriverà una tabella Excel** ordinata da cui sostituirli
 5. Valutare compressione ulteriore di `slider-02.webp` (~730 KB)
-6. Quando richiesto: collegare remote GitHub di Ivonne e fare push; poi collegare Netlify
+6. Quando richiesto: collegare remote GitHub di Ivonne e fare push; poi collegare Netlify. ⚠️ `gh` ha anche l'account `apertostudio` autenticato (non attivo): verificare `gh auth status` prima di ogni operazione
