@@ -6,6 +6,7 @@ const CONFIG = {
   heroHold: 2600,       // ms di pausa con la parola completa
   revealMargin: '0px 0px -12% 0px', // quando un elemento "entra": un po' prima del fondo dello schermo
   sliderInterval: 5000, // ms tra un gruppo e il successivo
+  scrollLerp: 0.1,      // smooth scroll: più basso = più morbido (Lenis, default 0.1)
 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,6 +19,12 @@ const onEnter = (els, fn, margin = CONFIG.revealMargin) => {
   }, { rootMargin: margin });
   els.forEach((el) => io.observe(el));
 };
+
+// Smooth scroll (Lenis), sincronizzato con GSAP; anche i link interni (#top) scorrono morbidi
+const lenis = (!reducedMotion && window.Lenis)
+  ? new Lenis({ lerp: CONFIG.scrollLerp, anchors: true, autoRaf: !window.gsap })
+  : null;
+if (lenis && window.gsap) { gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
 
 // Liste espandibili ("carica più progetti")
 document.querySelectorAll('[data-collapsible]').forEach((list) => {
