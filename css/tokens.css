@@ -10,7 +10,7 @@
   --gap-xxs: 8px;  --gap-xs: 16px; --gap-sm: 24px; --gap-md: 32px;
   --gap-lg: 48px;  --gap-xl: 96px; --gap-xxl: 192px;
 
-  /* Font — Brockmann (licenza da acquisire, file in assets/fonts) */
+  /* Font — Brockmann, vedi fonts.css */
   --font-base: "Brockmann", "Helvetica Neue", Arial, sans-serif;
 
   /* Tipografia (desktop 1512) — clamp per scalare su mobile */

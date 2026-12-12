@@ -2,3 +2,8 @@
 node_modules/
 .netlify/
 *.log
+
+# Sorgenti consegnati (non pubblicare licenza font e PNG originali)
+/font/
+/images/
+/svg/
