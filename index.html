@@ -32,20 +32,21 @@
   <header class="site-header">
     <a href="#top" class="site-header__logo cta">ivonne conzatti</a>
   </header>
+  <!-- Freccia fissa: stato dalla sezione attiva (data-arrow), vedi js/main.js -->
+  <span class="sticky-arrow" data-state="hidden" aria-hidden="true"><span class="icon-arrow"></span></span>
 
   <main class="page-wrapper" id="top">
 
-    <section class="section section--hero theme-light has-grid">
+    <section class="section section--hero theme-light has-grid" data-arrow="down">
       <div class="grid">
         <div class="hero__content">
           <p class="eyebrow">[ visual designer ]</p>
           <h1 class="h1">progettazione, architettura,<br class="br-lg"> packaging, didattica,<br class="br-lg"> direzione artistica</h1>
         </div>
       </div>
-      <a href="#approccio" class="section-arrow" aria-label="Scorri alla sezione successiva"><span class="icon-arrow"></span></a>
     </section>
 
-    <section class="section section--approach theme-dark has-grid" id="approccio">
+    <section class="section section--approach theme-dark has-grid" id="approccio" data-arrow="hidden">
       <div class="grid">
         <div class="approach__head stack">
           <p class="eyebrow">[ approccio ]</p>
@@ -60,13 +61,13 @@
       </div>
     </section>
 
-    <section class="gallery gallery--triple" aria-label="Galleria progetti">
+    <section class="gallery gallery--triple" aria-label="Galleria progetti" data-arrow="hidden">
       <figure class="gallery__item"><img src="assets/img/slider-01.webp" srcset="assets/img/slider-01-sm.webp 378w, assets/img/slider-01.webp 756w" sizes="(max-width: 767px) 100vw, 25vw" alt="Studenti al lavoro durante un laboratorio" loading="lazy" decoding="async"></figure>
       <figure class="gallery__item gallery__item--wide"><img src="assets/img/slider-02.webp" srcset="assets/img/slider-02-sm.webp 756w, assets/img/slider-02.webp 1512w" sizes="(max-width: 767px) 100vw, 50vw" alt="Affissione per il festival EDUCA" loading="lazy" decoding="async"></figure>
       <figure class="gallery__item"><img src="assets/img/slider-03.webp" srcset="assets/img/slider-03-sm.webp 378w, assets/img/slider-03.webp 756w" sizes="(max-width: 767px) 100vw, 25vw" alt="Visitatrice che fotografa un'installazione" loading="lazy" decoding="async"></figure>
     </section>
 
-    <section class="section section--values theme-light has-grid">
+    <section class="section section--values theme-light has-grid" data-arrow="down">
       <div class="grid">
         <div class="values-wrap">
         <p class="eyebrow">[ valori ]</p>
@@ -78,10 +79,9 @@
         </dl>
         </div>
       </div>
-      <a href="#about" class="section-arrow" aria-label="Scorri alla sezione successiva"><span class="icon-arrow"></span></a>
     </section>
 
-    <section class="section section--about theme-dark" id="about">
+    <section class="section section--about theme-dark" id="about" data-arrow="diagonal">
       <div class="grid">
         <div class="about__text-col">
           <p class="eyebrow">[ about ]</p>
@@ -113,14 +113,13 @@
           <button class="cta" type="button" data-toggle-more>carica più progetti</button>
         </div>
       </div>
-      <span class="section-arrow section-arrow--oblique" aria-hidden="true"><span class="icon-arrow"></span></span>
     </section>
 
-    <section class="gallery gallery--single" aria-label="Immagine progetto">
+    <section class="gallery gallery--single" aria-label="Immagine progetto" data-arrow="hidden">
       <figure class="gallery__item"><img src="assets/img/single-image.webp" srcset="assets/img/single-image-sm.webp 1512w, assets/img/single-image.webp 3024w" sizes="100vw" alt="Installazione espositiva all'aperto con vista sul lago" loading="lazy" decoding="async"></figure>
     </section>
 
-    <section class="section section--cv theme-dark">
+    <section class="section section--cv theme-dark" data-arrow="diagonal">
       <div class="grid cv-grid">
         <div class="stack-lg">
           <div class="cv-item">
@@ -193,10 +192,9 @@
           <button class="cta" type="button" data-toggle-more>carica più progetti</button>
         </div>
       </div>
-      <span class="section-arrow section-arrow--oblique" aria-hidden="true"><span class="icon-arrow"></span></span>
     </section>
 
-    <footer class="section section--contacts theme-accent" id="contatti">
+    <footer class="section section--contacts theme-accent" id="contatti" data-arrow="hidden">
       <div class="grid">
         <h2 class="h2 contacts__title">Hai un’idea da mettere a fuoco?</h2>
         <div class="contacts">

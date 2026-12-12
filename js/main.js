@@ -31,6 +31,26 @@ document.querySelectorAll('[data-collapsible]').forEach((list) => {
   btn?.addEventListener('click', () => {
     items.forEach((el) => el.classList.remove('is-hidden'));
     list.closest('section')?.classList.add('is-expanded');
+    document.dispatchEvent(new CustomEvent('ic:expanded'));
     btn.remove();
   });
 });
+
+// Freccia fissa: stato in base alla sezione a metà schermo (entrambe le direzioni di scroll)
+(() => {
+  const arrow = document.querySelector('.sticky-arrow');
+  const sections = [...document.querySelectorAll('[data-arrow]')];
+  if (!arrow || !sections.length || !('IntersectionObserver' in window)) return;
+  let active = null;
+  const update = () => {
+    if (!active) return;
+    let state = active.dataset.arrow;
+    if (state === 'diagonal' && active.classList.contains('is-expanded')) state = 'down';
+    arrow.dataset.state = state;
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { active = e.target; update(); } });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  sections.forEach((s) => io.observe(s));
+  document.addEventListener('ic:expanded', update);
+})();

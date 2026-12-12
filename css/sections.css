@@ -1,14 +1,20 @@
 /* Header */
 .site-header { position: fixed; inset: 0 0 auto; padding: var(--gap-md); z-index: 10; mix-blend-mode: difference; color: #fff; }
 
-/* Freccia / plus in basso a destra */
-.section-arrow { position: absolute; right: var(--gap-md); bottom: var(--gap-md); width: 100px; height: 100px; color: var(--color-accent); }
+/* Freccia fissa in basso a destra (cornice, fuori griglia: 32px dal bordo come in Figma)
+   down = ↓ · diagonal = ↘ (↓ ruotata di 45°) · hidden. Lista About/CV espansa → torna ↓ */
+.sticky-arrow {
+  position: fixed; right: var(--gap-md); bottom: var(--gap-md); z-index: 10;
+  width: 100px; height: 100px; color: var(--color-accent); pointer-events: none;
+  opacity: 0; transform: translateY(var(--gap-xs));
+  transition: opacity var(--arrow-duration) var(--ease-power2-inout), transform var(--arrow-duration) var(--ease-power2-inout);
+}
+.sticky-arrow[data-state="down"], .sticky-arrow[data-state="diagonal"] { opacity: 1; transform: none; }
+.sticky-arrow .icon-arrow { transition: transform var(--arrow-duration) var(--ease-power2-inout); }
+.sticky-arrow[data-state="diagonal"] .icon-arrow { transform: rotate(-45deg); }
 .icon-arrow { --icon: url(../assets/icons/arrow-down.svg); display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask: var(--icon) center/contain no-repeat; mask: var(--icon) center/contain no-repeat; }
-/* Obliqua (about, CV): ↘ lista chiusa, ↙ lista aperta (Figma 3:343) */
-.section-arrow--oblique { width: 73px; height: 73px; }
-.section-arrow--oblique .icon-arrow { --icon: url(../assets/icons/arrow-down-right.svg); }
-.is-expanded > .section-arrow--oblique .icon-arrow { --icon: url(../assets/icons/arrow-down-left.svg); }
-@media (max-width: 767px) { .section-arrow { width: 56px; height: 56px; } .section-arrow--oblique { width: 40px; height: 40px; } }
+@media (max-width: 767px) { .sticky-arrow { width: 56px; height: 56px; right: var(--gap-sm); bottom: var(--gap-sm); } }
+@media (prefers-reduced-motion: reduce) { .sticky-arrow, .sticky-arrow .icon-arrow { transition: none; } }
 
 /* Hero */
 .section--hero { min-height: 100svh; display: flex; align-items: center; }
