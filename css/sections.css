@@ -78,7 +78,9 @@
 .values__item:last-child { border-bottom: 0; padding-bottom: 0; }
 @media (max-width: 600px) { .values__item { grid-template-columns: 1fr; } }
 
-/* About + portfolio */
+/* About + portfolio: almeno alta quanto lo schermo, contenuto centrato in verticale */
+.section--about { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+.section--about > .grid { flex: 1; }
 .about-text { font-style: italic; }
 .about-text p + p { margin-top: 1.4em; } /* una riga vuota, come in Figma */
 .portfolio__item { padding-block: var(--gap-xs); border-bottom: 1px solid var(--color-text-secondary); }
