@@ -58,8 +58,10 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 ## Comportamenti (dai commenti sul prototipo)
 - **Temi**: Primitive → Palette (green, red, blue, peacock, grey; casuale a ogni refresh, mai uguale alla precedente; grey = cursor casuale tra gli altri 4) → Modes per sezione (Light/Dark/Accent). Script inline in `<head>`
 - **Cursor**: colore del cursore dei typewriter (confermato) e del cursore personalizzato desktop (cerchio pieno + cerchio esterno che si ingrandisce sui cliccabili; solo `hover:hover` + `pointer:fine`)
-- **Griglia** (proposta mia, Figma non ne ha): 12 col / margine 96 / gutter 48 da 1200px, 8 col da 768, 4 sotto. Span per sezione in `sections.css`; quadrettato visibile (colonne + righe con lo stesso passo → moduli quadrati) solo in hero, approccio, valori e testata privacy. Titoli: bordo d'allineamento sulla colonna, lato a bandiera può entrare nel gutter
-- **Sfondo**: body prende il Mode della sezione a metà schermo, dissolvenza 1200ms power2.inOut (dal riferimento cambio-sfondo)
+- **Griglia** (proposta mia, Figma non ne ha): 12 col / margine 96 / gutter 48 da 1200px, 8 col da 768, 4 sotto. Span per sezione in `sections.css`. Titoli: bordo d'allineamento sulla colonna, lato a bandiera può entrare nel gutter
+- **Griglia visibile**: livello fisso `.grid-bg` tra sfondo e testo (fermo mentre la pagina scorre). Colonne sulla griglia, righe a tutta larghezza con lo stesso passo. Spenta quando a metà schermo c'è una sezione `data-grid="off"` (bio, CV, footer)
+- **Sfondo**: body prende il Mode della sezione a metà schermo, dissolvenza 1200ms power2.inOut (dal riferimento cambio-sfondo). I contenuti di una sezione entrano solo a dissolvenza finita (`bgReady` in `main.js`)
+- **Bio**: almeno 100vh, contenuto centrato
 - **Freccia fissa**: `data-arrow` su ogni sezione (down / diagonal / hidden); About/CV espansi → torna ↓
 - **Entrate**: titoli con GSAP SplitText (`data-split`: righe che salgono da una maschera, poi HTML ripristinato), `.reveal`, `data-stagger`; typewriter hero (solo ultima parola, sempre su una riga sua; segnaposto in `CONFIG.heroWords`) e titolo footer → poi contatti
 - **Smooth scroll**: Lenis sincronizzato al ticker GSAP (`CONFIG.scrollLerp`)
