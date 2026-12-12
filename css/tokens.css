@@ -58,6 +58,11 @@
   --stagger-step: 80ms;       /* ritardo tra elementi in riga/colonna */
   --slider-duration: 1000ms;  /* scorrimento di un gruppo */
   --parallax-range: 0.12;     /* spostamento massimo: 12% dell'altezza (slider e foto grande) */
+  --cursor-dot: 8px;          /* cursore desktop: cerchio pieno */
+  --cursor-ring: 32px;        /* cerchio esterno (solo bordo) */
+  --cursor-ring-hover: 64px;  /* cerchio esterno sopra elementi cliccabili */
+  --cursor-border: 1.5px;
+  --cursor-duration: 300ms;
 
   /* Griglia visibile: opacità configurabili (scelte mie, non da Figma) */
   --grid-line-opacity-light: 0.10;

@@ -6,6 +6,7 @@ const CONFIG = {
   heroHold: 2600,       // ms di pausa con la parola completa
   revealMargin: '0px 0px -12% 0px', // quando un elemento "entra": un po' prima del fondo dello schermo
   sliderInterval: 5000, // ms tra un gruppo e il successivo
+  cursorFollow: 0.2,    // cursore: quanto il cerchio esterno insegue il mouse a ogni frame (1 = subito)
   scrollLerp: 0.1,      // smooth scroll: più basso = più morbido (Lenis, default 0.1)
 };
 
@@ -237,4 +238,33 @@ async function footerTypewriter(h2) {
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   update();
+})();
+
+// Cursore personalizzato (desktop con mouse): cerchio pieno + cerchio esterno che lo segue
+// e si ingrandisce sopra gli elementi cliccabili
+(() => {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  const dot = document.createElement('div'); dot.className = 'cursor-dot';
+  const ring = document.createElement('div'); ring.className = 'cursor-ring';
+  [dot, ring].forEach((el) => { el.setAttribute('aria-hidden', 'true'); document.body.append(el); });
+  root.classList.add('has-cursor');
+  const clickable = 'a, button, [role="button"], label, summary, input, select, textarea';
+  const follow = reducedMotion ? 1 : CONFIG.cursorFollow;
+  let mx = 0, my = 0, rx = 0, ry = 0, first = true;
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    if (first) { rx = mx; ry = my; first = false; }
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+    root.classList.add('cursor-visible');
+  }, { passive: true });
+  document.addEventListener('pointerover', (e) => root.classList.toggle('cursor-hover', !!e.target.closest?.(clickable)));
+  root.addEventListener('mouseleave', () => root.classList.remove('cursor-visible'));
+  const loop = () => {
+    rx += (mx - rx) * follow; ry += (my - ry) * follow;
+    ring.style.transform = `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
 })();

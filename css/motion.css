@@ -35,3 +35,20 @@
 .tw-char { visibility: hidden; }
 .tw-char.is-on { visibility: visible; }
 .js-anim [data-typewriter]:not(.tw-ready) { visibility: hidden; }
+
+/* Cursore personalizzato (solo desktop con mouse, creato da js/main.js), colore "Cursor" della palette */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.cursor-dot, .cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none;
+  translate: -50% -50%; border-radius: 50%; opacity: 0;
+  transition: opacity var(--cursor-duration) var(--ease-power2-out);
+}
+.cursor-dot { width: var(--cursor-dot); height: var(--cursor-dot); background: var(--color-cursor); }
+.cursor-ring {
+  width: var(--cursor-ring); height: var(--cursor-ring); border: var(--cursor-border) solid var(--color-cursor);
+  transition: opacity var(--cursor-duration) var(--ease-power2-out),
+    width var(--cursor-duration) var(--ease-power2-out), height var(--cursor-duration) var(--ease-power2-out);
+}
+.cursor-visible .cursor-dot, .cursor-visible .cursor-ring { opacity: 1; }
+.cursor-hover .cursor-ring { width: var(--cursor-ring-hover); height: var(--cursor-ring-hover); }
+@media (prefers-reduced-motion: reduce) { .cursor-dot, .cursor-ring { transition: none; } }
