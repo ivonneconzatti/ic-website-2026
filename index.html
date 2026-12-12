@@ -21,12 +21,18 @@
         root.style.setProperty('--palette-cursor', 'var(--c-' + cursors[Math.floor(Math.random() * cursors.length)] + ')');
       }
       try { localStorage.setItem('ic-palette', pick); } catch (e) {}
+      /* Animazioni d'entrata solo se il movimento non è ridotto; rete di sicurezza se il JS non parte */
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('js-anim');
+        setTimeout(function () { if (!window.icReady) root.classList.remove('js-anim'); }, 3000);
+      }
     })();
   </script>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -40,8 +46,8 @@
     <section class="section section--hero theme-light has-grid" data-arrow="down">
       <div class="grid">
         <div class="hero__content">
-          <p class="eyebrow">[ visual designer ]</p>
-          <h1 class="h1">progettazione, architettura,<br class="br-lg"> packaging, didattica,<br class="br-lg"> direzione artistica</h1>
+          <p class="eyebrow reveal">[ visual designer ]</p>
+          <h1 class="h1" data-roll aria-label="progettazione, architettura, packaging, didattica, direzione artistica">progettazione, architettura,<br class="br-lg"> packaging, didattica,<br class="br-lg"> <span class="hero__word" aria-hidden="true">direzione artistica</span></h1>
         </div>
       </div>
     </section>
@@ -49,15 +55,15 @@
     <section class="section section--approach theme-dark has-grid" id="approccio" data-arrow="hidden">
       <div class="grid">
         <div class="approach__head stack">
-          <p class="eyebrow">[ approccio ]</p>
-          <h2 class="h2">La mia ricerca si muove tra<br class="br-lg"> comunicazione visiva, spazio e didattica.</h2>
+          <p class="eyebrow reveal">[ approccio ]</p>
+          <h2 class="h2" data-roll>La mia ricerca si muove tra<br class="br-lg"> comunicazione visiva, spazio e didattica.</h2>
         </div>
-        <p class="body-lg approach__text">Affronto contesti complessi trasformando la multidisciplinarità in una regia capace di dare forma e sostanza a ogni idea progettuale.</p>
+        <p class="body-lg approach__text reveal">Affronto contesti complessi trasformando la multidisciplinarità in una regia capace di dare forma e sostanza a ogni idea progettuale.</p>
         <div class="approach__head approach__head--right stack">
-          <p class="eyebrow">[ come lavoro ]</p>
-          <h2 class="h2">Dare forma alla tua visione<br class="br-lg"> con unicità, autenticità e coerenza.</h2>
+          <p class="eyebrow reveal">[ come lavoro ]</p>
+          <h2 class="h2" data-roll>Dare forma alla tua visione<br class="br-lg"> con unicità, autenticità e coerenza.</h2>
         </div>
-        <p class="body-lg approach__text approach__text--right">Collaboro con realtà e professionisti per definire un’identità visiva su misura. L’intento è semplice: permetterti di esprimere ciò che ti rende unico con la massima chiarezza e coerenza su ogni supporto.</p>
+        <p class="body-lg approach__text approach__text--right reveal">Collaboro con realtà e professionisti per definire un’identità visiva su misura. L’intento è semplice: permetterti di esprimere ciò che ti rende unico con la massima chiarezza e coerenza su ogni supporto.</p>
       </div>
     </section>
 
@@ -70,8 +76,8 @@
     <section class="section section--values theme-light has-grid" data-arrow="down">
       <div class="grid">
         <div class="values-wrap">
-        <p class="eyebrow">[ valori ]</p>
-        <dl class="values">
+        <p class="eyebrow reveal">[ valori ]</p>
+        <dl class="values" data-stagger>
           <div class="values__item"><dt class="h3">equilibrio</dt><dd class="body-lg">Lavoro sull’essenziale, per far emergere l’identità.</dd></div>
           <div class="values__item"><dt class="h3">relazione</dt><dd class="body-lg">Lavoro come partner in coprogettazione, con un approccio fondato sul confronto.</dd></div>
           <div class="values__item"><dt class="h3">sinergia</dt><dd class="body-lg">Ogni progetto è unico e nasce dal dialogo e dalla condivisione.</dd></div>
@@ -84,16 +90,16 @@
     <section class="section section--about theme-dark" id="about" data-arrow="diagonal">
       <div class="grid">
         <div class="about__text-col">
-          <p class="eyebrow">[ about ]</p>
-          <div class="body-lg about-text">
+          <p class="eyebrow reveal">[ about ]</p>
+          <div class="body-lg about-text" data-stagger>
             <p>Laureata in architettura a Venezia, si appassiona al visual design e alla comunicazione visiva. Dal 2005 collabora con diverse realtà e istituzioni.</p>
             <p>Nel 2015 è co-fondatrice dello studio BarberiConzatti.design che si occupa di identità visiva, progetti espositivi, packaging e ricerca nel campo del design sostenibile e packaging responsabile.</p>
             <p>L’attività professionale è affiancata dalla didattica e dalla ricerca. Per diversi anni ha tenuto il corso di Graphic Design e di Visual design ed attualmente è docente in Laba del corso di Computer graphic 1 e Packaging.</p>
           </div>
         </div>
         <div class="col-portfolio">
-          <p class="eyebrow">[ portfolio ]</p>
-          <ul class="portfolio" data-collapsible data-visible="4">
+          <p class="eyebrow reveal">[ portfolio ]</p>
+          <ul class="portfolio" data-collapsible data-visible="4" data-stagger>
             <!-- portfolio-item: duplicare per ogni progetto -->
             <li class="portfolio__item"><p class="h4">Festival EDUCA 2026</p><p class="body-sm portfolio__info"><span class="text-secondary">2026</span><span>Identità visiva ed Exhibition design</span><span>Consorzio Sol.Co</span></p></li>
             <li class="portfolio__item"><p class="h4">Festival EDUCA 2026</p><p class="body-sm portfolio__info"><span class="text-secondary">2026</span><span>Identità visiva ed Exhibition design</span><span>Consorzio Sol.Co</span></p></li>
@@ -110,7 +116,7 @@
             <li class="portfolio__item"><p class="h4">Festival EDUCA 2026</p><p class="body-sm portfolio__info"><span class="text-secondary">2026</span><span>Identità visiva ed Exhibition design</span><span>Consorzio Sol.Co</span></p></li>
             <li class="portfolio__item"><p class="h4">Festival EDUCA 2026</p><p class="body-sm portfolio__info"><span class="text-secondary">2026</span><span>Identità visiva ed Exhibition design</span><span>Consorzio Sol.Co</span></p></li>
           </ul>
-          <button class="cta" type="button" data-toggle-more>carica più progetti</button>
+          <button class="cta reveal" type="button" data-toggle-more>carica più progetti</button>
         </div>
       </div>
     </section>
@@ -121,7 +127,7 @@
 
     <section class="section section--cv theme-dark" data-arrow="diagonal">
       <div class="grid cv-grid">
-        <div class="stack-lg">
+        <div class="stack-lg" data-stagger>
           <div class="cv-item">
             <p class="eyebrow">[ co-founder ]</p>
             <p class="body-lg"><strong class="fw-bold">Barbieri.Conzatti Design</strong><br>Visual + Product Design and more<br>Ivonne Conzatti + Luciano Barbieri</p>
@@ -139,10 +145,10 @@
             <p class="body-lg">Studio Out</p>
           </div>
         </div>
-        <div class="stack-lg">
+        <div class="stack-lg" data-stagger>
           <div class="cv-item">
             <p class="eyebrow">[ awards ]</p>
-            <ul class="info-list body-sm">
+            <ul class="info-list body-sm" data-stagger>
               <li><span class="text-secondary">2018</span> Programma GreenHouse – Progetto playde.it</li>
               <li><span class="text-secondary">2018</span> Ricerca Progettuale 'Artsana Chicco: Future Stores'</li>
               <li><span class="text-secondary">2018</span> Viverevenezia3_ in the labyrint</li>
@@ -156,7 +162,7 @@
           </div>
           <div class="cv-item">
             <p class="eyebrow">[ clienti ]</p>
-            <ul class="info-list body-sm">
+            <ul class="info-list body-sm" data-stagger>
               <li>Alcalá Oliva <span class="text-secondary">Spagna</span></li>
               <li>Cipriani Profilati <span class="text-secondary">Milano (MI)</span></li>
               <li>Con.Solida <span class="text-secondary">Trento (TN)</span></li>
@@ -179,8 +185,8 @@
           </div>
         </div>
         <div>
-          <p class="eyebrow">[ insegnamento ]</p>
-          <ul class="teaching body-sm" data-collapsible data-visible="6">
+          <p class="eyebrow reveal">[ insegnamento ]</p>
+          <ul class="teaching body-sm" data-collapsible data-visible="6" data-stagger>
             <li><span class="text-secondary">A.A. 2025/2026</span><br>LABA – Libera Accademia di Belle Arti<br><span class="text-secondary">ABPR19 Graphic Design 3 / Packaging workshop</span></li>
             <li><span class="text-secondary">A.A. 2025/2026</span><br>LABA – Libera Accademia di Belle Arti<br><span class="text-secondary">ABPR19 Graphic Design 3 / Packaging workshop</span></li>
             <li><span class="text-secondary">A.A. 2025/2026</span><br>LABA – Libera Accademia di Belle Arti<br><span class="text-secondary">ABPR19 Graphic Design 3 / Packaging workshop</span></li>
@@ -189,20 +195,20 @@
             <li><span class="text-secondary">A.A. 2025/2026</span><br>LABA – Libera Accademia di Belle Arti<br><span class="text-secondary">ABPR19 Graphic Design 3 / Packaging workshop</span></li>
             <li><span class="text-secondary">A.A. 2025/2026</span><br>LABA – Libera Accademia di Belle Arti<br><span class="text-secondary">ABPR19 Graphic Design 3 / Packaging workshop</span></li>
           </ul>
-          <button class="cta" type="button" data-toggle-more>carica più progetti</button>
+          <button class="cta reveal" type="button" data-toggle-more>carica più progetti</button>
         </div>
       </div>
     </section>
 
     <footer class="section section--contacts theme-accent" id="contatti" data-arrow="hidden">
       <div class="grid">
-        <h2 class="h2 contacts__title">Hai un’idea da mettere a fuoco?</h2>
-        <div class="contacts">
+        <h2 class="h2 contacts__title" data-typewriter>Hai un’idea da mettere a fuoco?</h2>
+        <div class="contacts" data-stagger data-stagger-manual>
           <div><p class="eyebrow">[ telefono ]</p><a class="h3" href="tel:+393483733673">+39 348 3733673</a></div>
           <div><p class="eyebrow">[ email ]</p><a class="h3" href="mailto:studio@ivonneconzatti.com">studio@ivonneconzatti.com</a></div>
           <div><p class="eyebrow">[ social ]</p><p class="body-lg social-links"><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">LinkedIn</a></p></div>
         </div>
-        <div class="contacts contacts--bottom">
+        <div class="contacts contacts--bottom" data-stagger data-stagger-manual>
           <address><p class="eyebrow">[ ufficio ]</p><p class="h3">MoM Officina</p><p class="body-lg">Via Lungo Leno Sinistro, 40<br>38066, Rovereto (TN)<br>Italia</p></address>
           <p class="body-sm"><a href="#">[ privacy e cookie policy ]</a> <span>Ivonne Conzatti © 2026</span></p>
         </div>

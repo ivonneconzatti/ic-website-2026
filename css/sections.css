@@ -18,9 +18,13 @@
 
 /* Hero */
 .section--hero { min-height: 100svh; display: flex; align-items: center; }
+.section--hero > .grid { flex: 1; } /* griglia a tutta larghezza anche dentro il flex */
 
 /* Hero */
-@media (min-width: 1200px) { .hero__content { grid-column: 2 / 12; } }
+@media (min-width: 1200px) {
+  .hero__content { grid-column: 2 / 12; }
+  .hero__content .h1 { margin-right: calc(-1 * var(--grid-gutter)); } /* lato a bandiera nel gutter */
+}
 
 /* Approccio: titoli col 2–11, paragrafi 5 colonne (2–6 e 7–11) */
 .approach__text { margin-top: var(--gap-md); }

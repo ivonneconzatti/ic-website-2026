@@ -45,11 +45,17 @@
   --grid-cols: 4;
   --grid-margin: var(--gap-sm);
   --grid-gutter: var(--gap-xs);
-  /* Movimento — dal riferimento "cambio sfondo": 1200 ms, GSAP power2.inOut */
+  /* Movimento — dal riferimento "cambio sfondo": 1200 ms, GSAP power2.inOut (= cubica) */
   --bg-fade-duration: 1200ms;
-  --ease-power2-inout: cubic-bezier(0.455, 0.03, 0.515, 0.955);
-  /* Scelte mie (non da Figma), configurabili */
+  --ease-power2-inout: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-power2-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  /* Scelte mie (non da Figma), configurabili — altri valori in js/main.js (CONFIG) */
   --arrow-duration: 400ms;
+  --roll-duration: 900ms;     /* rullo dei titoli, per riga */
+  --roll-stagger: 120ms;      /* ritardo tra una riga e la successiva */
+  --reveal-duration: 700ms;   /* entrata di testi ed elementi */
+  --reveal-distance: 16px;
+  --stagger-step: 80ms;       /* ritardo tra elementi in riga/colonna */
 
   /* Griglia visibile: opacità configurabili (scelte mie, non da Figma) */
   --grid-line-opacity-light: 0.10;

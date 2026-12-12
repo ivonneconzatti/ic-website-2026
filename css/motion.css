@@ -1,0 +1,39 @@
+/* Animazioni d'entrata — attive solo con html.js-anim (impostata in <head>, non con reduced motion).
+   Durate/curve: vedi tokens.css (le scelte non da Figma sono segnate lì). */
+
+/* Rullo: le righe dei titoli ruotano in posizione una dopo l'altra (js/main.js le divide) */
+.js-anim [data-roll]:not(.roll-ready) { visibility: hidden; }
+.roll-line { display: block; perspective: 800px; }
+.roll-line__inner {
+  display: block; transform-origin: 50% 100%;
+  opacity: 0; transform: translateY(0.3em) rotateX(-80deg);
+  transition:
+    transform var(--roll-duration) var(--ease-power2-out) calc(var(--i, 0) * var(--roll-stagger)),
+    opacity var(--roll-duration) var(--ease-power2-out) calc(var(--i, 0) * var(--roll-stagger));
+}
+.is-in > .roll-line > .roll-line__inner { opacity: 1; transform: none; }
+
+/* Entrata singola e stagger (elementi in riga o colonna uno dopo l'altro) */
+.js-anim .reveal,
+.js-anim [data-stagger] > * {
+  opacity: 0; transform: translateY(var(--reveal-distance));
+  transition:
+    opacity var(--reveal-duration) var(--ease-power2-out) calc(var(--i, 0) * var(--stagger-step)),
+    transform var(--reveal-duration) var(--ease-power2-out) calc(var(--i, 0) * var(--stagger-step));
+}
+.js-anim .reveal.is-in,
+.js-anim [data-stagger].is-in > *:not(.is-pre) { opacity: 1; transform: none; }
+
+/* Typewriter: cursore nel colore "Cursor" della palette */
+.caret {
+  display: inline-block; width: 0.06em; height: 0.75em; margin-left: 0.04em;
+  vertical-align: baseline; background: var(--color-cursor);
+  animation: caret-blink 1s steps(1) infinite;
+}
+.caret.is-typing { animation: none; }
+.caret.is-done { animation: caret-blink 1s steps(1) 2, caret-out 0s 2s forwards; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+@keyframes caret-out { to { opacity: 0; } }
+.tw-char { visibility: hidden; }
+.tw-char.is-on { visibility: visible; }
+.js-anim [data-typewriter]:not(.tw-ready) { visibility: hidden; }
