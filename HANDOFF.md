@@ -55,9 +55,21 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 - `ffe4225` Stili di testo solo da styleguide
 - `3aa221e` Spaziature come da Figma (altezze sezioni verificate al pixel a 1512)
 
+## Comportamenti (dai commenti sul prototipo)
+- **Temi**: Primitive → Palette (green, red, blue, peacock, grey; casuale a ogni refresh, mai uguale alla precedente; grey = cursor casuale tra gli altri 4) → Modes per sezione (Light/Dark/Accent). Script inline in `<head>`
+- **Cursor**: usato come colore del cursore dei typewriter (interpretazione mia, da confermare)
+- **Griglia** (proposta mia, Figma non ne ha): 12 col / margine 96 / gutter 48 da 1200px, 8 col da 768, 4 sotto. Span per sezione in `sections.css`; linee visibili solo in hero, approccio, valori. Titoli: bordo d'allineamento sulla colonna, lato a bandiera può entrare nel gutter
+- **Sfondo**: body prende il Mode della sezione a metà schermo, dissolvenza 1200ms power2.inOut (dal riferimento cambio-sfondo)
+- **Freccia fissa**: `data-arrow` su ogni sezione (down / diagonal / hidden); About/CV espansi → torna ↓
+- **Entrate**: rullo su h1/h2 (`data-roll`), `.reveal`, `data-stagger`; typewriter hero (solo ultima parola, segnaposto in `CONFIG.heroWords`) e titolo footer → poi contatti
+- **Slider**: foto elencate nell'HTML (un sito statico non può leggere la cartella), mescolate, gruppi da 3 / 1 su mobile
+- **Parallasse**: slider e foto grande, `--parallax-range`
+- Valori non da Figma: `tokens.css` (sezione movimento) e `CONFIG` in `js/main.js`
+- `prefers-reduced-motion`: niente animazioni, parallasse né autoplay; testi completi subito
+
 ## Da fare
-1. **Verifica con server locale**: il browser integrato apre `index.html` solo come snapshot `data:` (niente JS né icone mask) → serve `python3 -m http.server 8000` per testare "carica più progetti" e le frecce
-2. Domande per Ayla: accento corallo `#ff6f61` nello stato aperto del portfolio (la variabile Figma `Accent` oggi vale `#ff6f61`, il sito usa `#00d4c8`); logo header rosso sul footer turchese per via di `mix-blend-mode: difference` — voluto?
+1. Test con server locale: `python3 -m http.server 8000` (il file aperto direttamente non carica JS e icone)
+2. Domande aperte: logo header con `mix-blend-mode: difference` (cambia colore sul footer) — voluto? Uso di Cursor da confermare. Foto definitive dello slider da aggiungere in `index.html`
 3. Link Instagram/LinkedIn e pagina privacy/cookie: segnaposto `#`
 4. Contenuti: per ora quelli del Figma (portfolio, clienti, insegnamento sono ripetuti); **arriverà una tabella Excel** ordinata da cui sostituirli
 5. Valutare compressione ulteriore di `slider-02.webp` (~730 KB)
