@@ -7,6 +7,7 @@ document.querySelectorAll('[data-collapsible]').forEach((list) => {
   items.slice(visible).forEach((el) => el.classList.add('is-hidden'));
   btn?.addEventListener('click', () => {
     items.forEach((el) => el.classList.remove('is-hidden'));
+    list.closest('section')?.classList.add('is-expanded');
     btn.remove();
   });
 });

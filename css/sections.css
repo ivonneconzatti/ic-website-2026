@@ -4,10 +4,12 @@
 
 /* Freccia / plus in basso a destra */
 .section-arrow { position: absolute; right: var(--gap-md); bottom: var(--gap-md); width: 100px; height: 100px; color: var(--color-accent); }
-.icon-arrow, .icon-plus { display: block; width: 100%; height: 100%; background: currentColor; }
-.icon-arrow { -webkit-mask: url(../assets/icons/arrow-down.svg) center/contain no-repeat; mask: url(../assets/icons/arrow-down.svg) center/contain no-repeat; }
-.icon-plus { -webkit-mask: url(../assets/icons/plus.svg) center/contain no-repeat; mask: url(../assets/icons/plus.svg) center/contain no-repeat; }
-@media (max-width: 767px) { .section-arrow { width: 56px; height: 56px; } }
+.icon-arrow { --icon: url(../assets/icons/arrow-down.svg); display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask: var(--icon) center/contain no-repeat; mask: var(--icon) center/contain no-repeat; }
+/* Obliqua (about, CV): ↘ lista chiusa, ↙ lista aperta (Figma 3:343) */
+.section-arrow--oblique { width: 73px; height: 73px; }
+.section-arrow--oblique .icon-arrow { --icon: url(../assets/icons/arrow-down-right.svg); }
+.is-expanded > .section-arrow--oblique .icon-arrow { --icon: url(../assets/icons/arrow-down-left.svg); }
+@media (max-width: 767px) { .section-arrow { width: 56px; height: 56px; } .section-arrow--oblique { width: 40px; height: 40px; } }
 
 /* Hero */
 .section--hero { min-height: 100svh; display: flex; align-items: center; }
