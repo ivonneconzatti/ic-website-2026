@@ -1,0 +1,54 @@
+# Handoff — Sito Ivonne Conzatti (one-page)
+
+## Contesto
+One-page per Ivonne Conzatti, visual designer (Rovereto).
+Cartella locale: `~/Documents/Lavoro/Ivonne Conzatti/Website/ic-website-2026`
+Prototipo Figma: https://www.figma.com/design/NkVs5ZgBsorCccGorKIkyo/Ivonne-Conzatti?node-id=2-3
+- Pagina "Delivery": `Styleguide` (2:4), `Homepage` (3:107), stato aperto del portfolio `section_about_portfolio_open` (3:343)
+
+## Stack
+- HTML/CSS/JS statico, **nessuna build**
+- Versioning: GitHub (account di Ivonne; Ayla da invitare come collaboratrice) — **remote non ancora collegato**
+- Pubblicazione: Netlify (account di Ivonne), `netlify.toml` già presente (publish = `.`)
+
+## Regole di lavoro (OBBLIGATORIE)
+1. Si lavora in locale, **un commit per ogni modifica**
+2. **Push solo quando richiesto esplicitamente**
+3. **Mai usare account collegati ad Aperto Studio.** Prima di ogni operazione git/GitHub/Netlify verificare:
+   - `git config user.email` → deve essere `aylaparisidesign@gmail.com` (già impostato a livello di repo)
+   - `git config --global user.email` e `gh auth status` → segnalare se compare un account Aperto
+   - Figma: l'account `aylaparisi` è anche membro del team "Aperto": verificare che il file stia nel workspace personale
+
+## Struttura
+```
+index.html            tutte le sezioni (hero, approccio, gallery x3, valori, about+portfolio, gallery singola, CV, contatti/footer)
+css/fonts.css         @font-face Brockmann (400, 400i, 500, 600, 700)
+css/tokens.css        token da styleguide Figma (colori, gap, tipografia con clamp, container)
+css/base.css          reset, classi tipografiche (.h1-.h4, .body-lg/.body/.body-sm, .eyebrow, .cta), temi (.theme-light/-dark/-accent), layout
+css/sections.css      stili per sezione
+js/main.js            liste espandibili: [data-collapsible][data-visible="N"] + [data-toggle-more]
+assets/fonts/         woff2 + woff Brockmann
+assets/img/           WebP (versione piena + -sm a metà risoluzione) per srcset
+assets/icons/         arrow-down.svg, arrow-down-left.svg, arrow-down-right.svg (forniti), plus.svg (provvisorio, mio)
+font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG originali non vanno pubblicati)
+```
+
+## Token principali
+- Colori: accent `#00d4c8`, text primary `#181918`, text secondary `#898987`, bg `#ffffff`
+- Gap: 8 / 16 / 24 / 32 / 48 / 96 / 192
+- Font: Brockmann — h1 88/1.5 Medium, h2 60/1.1 Medium, h3 36/1.2 Medium, h4 22/1.4 SemiBold, body-lg 20, body-sm 13, eyebrow 17 Bold, cta 16 Bold uppercase tracking ampio
+- Container: 1320 / 1100 / 800 (desktop di riferimento 1512)
+
+## Stato (commit su `main`)
+- `838c08c` Scaffolding iniziale one-page da prototipo Figma
+- `0867f16` Font Brockmann, immagini WebP, icone SVG
+- `0a2b5db` Integra immagini e contenuti completi da Figma nell'HTML
+- (+ commit di questo HANDOFF.md)
+
+## Da fare
+1. **Verifica visiva** nel browser (`python3 -m http.server 8000` → http://localhost:8000) e rifinitura sezione per sezione vs Figma, desktop e mobile
+2. Chiedere ad Ayla dove vanno le frecce oblique (`arrow-down-left/right`) e l'SVG ufficiale del "+"
+3. Link Instagram/LinkedIn e pagina privacy/cookie: segnaposto `#`
+4. Contenuti: per ora quelli del Figma (portfolio, clienti, insegnamento sono ripetuti); **arriverà una tabella Excel** ordinata da cui sostituirli
+5. Valutare compressione ulteriore di `slider-02.webp` (~730 KB)
+6. Quando richiesto: collegare remote GitHub di Ivonne e fare push; poi collegare Netlify
