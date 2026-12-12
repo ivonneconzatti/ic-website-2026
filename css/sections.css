@@ -49,13 +49,17 @@
 .info-list .text-secondary:first-child { margin-right: var(--gap-xxs); }
 .teaching li + li { margin-top: var(--gap-sm); }
 
-/* Contatti */
+/* Contatti (Figma 4:798: padding 96, righe a 96, eyebrow→valore 24) */
+.section--contacts { padding-block: var(--gap-xl); }
 .contacts { display: grid; gap: var(--gap-lg); margin-top: var(--gap-xl); }
+.contacts .eyebrow { margin-bottom: var(--gap-sm); }
+.social-links { display: flex; gap: var(--gap-xs); }
 .contacts--bottom { align-items: end; }
 .contacts a:hover { text-decoration: underline; }
 .contacts--bottom .body-sm span { margin-left: var(--gap-sm); }
 address { font-style: normal; }
 address > * + * { margin-top: var(--gap-sm); }
+address > .eyebrow + * { margin-top: 0; }
 @media (min-width: 768px) {
   .contacts { grid-template-columns: repeat(3, 1fr); }
   .contacts > :last-child { justify-self: end; }

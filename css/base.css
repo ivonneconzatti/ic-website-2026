@@ -12,6 +12,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .h2 { font-size: var(--fs-h2); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
 .h3 { font-size: var(--fs-h3); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
 .h4 { font-size: var(--fs-h4); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
+.body-xl { font-size: var(--fs-body-xl); line-height: 1.4; letter-spacing: -0.02em; }
 .body-lg { font-size: var(--fs-body-lg); line-height: 1.4; letter-spacing: -0.01em; }
 .body { font-size: var(--fs-body); line-height: 1.4; }
 .body-sm { font-size: var(--fs-body-sm); line-height: 1.4; letter-spacing: -0.01em; }
