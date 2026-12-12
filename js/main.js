@@ -120,7 +120,7 @@ function rollIn(el) {
   });
 }
 
-// Typewriter della hero: cambia solo l'ultimo elemento (una o due parole)
+// Typewriter della hero: cambia solo l'ultimo elemento (una o due parole), sempre su una riga sua
 async function heroTypewriter(h1) {
   const word = h1.querySelector('.hero__word');
   if (!word) return;
