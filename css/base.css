@@ -12,12 +12,12 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .h2 { font-size: var(--fs-h2); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
 .h3 { font-size: var(--fs-h3); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
 .h4 { font-size: var(--fs-h4); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
-.body-xl { font-size: var(--fs-body-xl); line-height: 1.4; letter-spacing: -0.02em; }
 .body-lg { font-size: var(--fs-body-lg); line-height: 1.4; letter-spacing: -0.01em; }
-.body { font-size: var(--fs-body); line-height: 1.4; }
+.body { font-size: var(--fs-body); line-height: 1.4; letter-spacing: -0.01em; }
 .body-sm { font-size: var(--fs-body-sm); line-height: 1.4; letter-spacing: -0.01em; }
 .eyebrow { font-size: var(--fs-eyebrow); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--color-accent); margin-bottom: var(--gap-md); }
-.cta { font-size: var(--fs-cta); font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+.cta { font-size: var(--fs-cta); font-weight: 700; line-height: 1.4; letter-spacing: 0.13em; text-transform: uppercase; }
+.fw-bold { font-weight: 700; }
 .text-secondary { color: var(--color-text-secondary); }
 .text-narrow { max-width: 500px; }
 

@@ -1,6 +1,5 @@
 /* Header */
 .site-header { position: fixed; inset: 0 0 auto; padding: var(--gap-md); z-index: 10; mix-blend-mode: difference; color: #fff; }
-.site-header__logo { font-weight: 700; font-size: var(--fs-body-sm); text-transform: uppercase; letter-spacing: 0.05em; }
 
 /* Freccia / plus in basso a destra */
 .section-arrow { position: absolute; right: var(--gap-md); bottom: var(--gap-md); width: 100px; height: 100px; color: var(--color-accent); }
@@ -45,7 +44,7 @@
 /* CV */
 .cv-item > * + * { margin-top: var(--gap-xs); }
 .cv-item .eyebrow { margin-bottom: var(--gap-md); }
-.button { display: inline-block; padding: 14px 19px; border-radius: 999px; background: var(--color-accent); color: var(--color-text-primary); font-weight: 700; font-size: var(--fs-body-sm); }
+.button { display: inline-block; padding: 15px 19px; border-radius: 999px; background: var(--color-accent); color: var(--color-text-primary); }
 .info-list li + li { margin-top: var(--gap-xs); }
 .info-list .text-secondary:first-child { margin-right: var(--gap-xxs); }
 .teaching li + li { margin-top: var(--gap-sm); }
@@ -55,7 +54,7 @@
 .contacts { display: grid; gap: var(--gap-lg); margin-top: var(--gap-xl); }
 .contacts .eyebrow { margin-bottom: var(--gap-sm); }
 .social-links { display: flex; gap: var(--gap-xs); }
-.contacts .h3 { font-size: clamp(1.5rem, 2.4vw, 2.25rem); overflow-wrap: anywhere; }
+.contacts .h3 { overflow-wrap: anywhere; }
 .contacts--bottom { align-items: end; }
 .contacts a:hover { text-decoration: underline; }
 .contacts--bottom .body-sm span { margin-left: var(--gap-sm); }
