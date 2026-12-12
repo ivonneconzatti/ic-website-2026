@@ -4,12 +4,8 @@
 /* Titoli (GSAP SplitText, js/main.js): divisi in righe, ogni riga sale da dietro una maschera.
    Nascosti finché non sono divisi; a fine animazione l'HTML originale viene ripristinato. */
 .js-anim [data-split]:not(.split-ready) { visibility: hidden; }
-/* Stessa altezza del titolo intero: il rifilo (text-box) passa alla prima e all'ultima riga,
-   e la maschera lascia sporgere di poco accenti e discendenti */
+/* La maschera lascia sporgere di poco accenti e discendenti */
 .split-line-mask { overflow-clip-margin: 0.15em; }
-.split-line-mask:first-child { text-box: trim-start cap alphabetic; }
-.split-line-mask:last-child { text-box: trim-end cap alphabetic; }
-.split-line-mask:only-child { text-box: trim-both cap alphabetic; }
 
 /* Entrata singola e stagger (elementi in riga o colonna uno dopo l'altro) */
 .js-anim .reveal,

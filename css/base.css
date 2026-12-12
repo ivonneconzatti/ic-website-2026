@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { font-family: var(--font-base); color: var(--color-text-primary); background: var(--color-bg); -webkit-font-smoothing: antialiased; line-height: 1.4; }
+body { font-family: var(--font-base); color: var(--color-text-primary); background: var(--color-bg); -webkit-font-smoothing: antialiased; line-height: var(--u); }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
@@ -12,22 +12,30 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; }
 
-/* Tipografia — letter-spacing Figma in % → em (-3 = -0.03em) */
-.h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1.5; letter-spacing: -0.03em; }
-.h2 { font-size: var(--fs-h2); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
-.h3 { font-size: var(--fs-h3); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
-.h4 { font-size: var(--fs-h4); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
-.body-lg { font-size: var(--fs-body-lg); line-height: 1.4; letter-spacing: -0.01em; }
-.body { font-size: var(--fs-body); line-height: 1.4; letter-spacing: -0.01em; }
-.body-sm { font-size: var(--fs-body-sm); line-height: 1.4; letter-spacing: -0.01em; }
-.eyebrow { font-size: var(--fs-eyebrow); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--color-accent); margin-bottom: var(--gap-md); }
-.cta { font-size: var(--fs-cta); font-weight: 700; line-height: 1.4; letter-spacing: 0.13em; text-transform: uppercase; }
+/* Tipografia — letter-spacing Figma in % → em (-3 = -0.03em).
+   Interlinea: il multiplo della cella più vicino all'interlinea Figma (--lr), mai meno di una cella.
+   Ogni riga occupa quindi un numero intero di celle e la base del testo viene spostata sulla linea
+   più vicina della griglia (translate, non cambia l'impaginazione). */
+.h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .eyebrow, .cta {
+  --lh: max(var(--u), round(nearest, calc(var(--lr) * 1em), var(--u)));
+  --bl: calc(var(--lh) / 2 + var(--font-baseline-shift));
+  line-height: var(--lh);
+  translate: 0 calc(round(nearest, var(--bl), var(--u)) - var(--bl));
+}
+.h1 { --lr: 1.5; font-size: var(--fs-h1); font-weight: 500; letter-spacing: -0.03em; }
+.h2 { --lr: 1.1; font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.03em; }
+.h3 { --lr: 1.2; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.03em; }
+.h4 { --lr: 1.4; font-size: var(--fs-h4); font-weight: 600; letter-spacing: -0.02em; }
+.body-lg { --lr: 1.4; font-size: var(--fs-body-lg); letter-spacing: -0.01em; }
+.body { --lr: 1.4; font-size: var(--fs-body); letter-spacing: -0.01em; }
+.body-sm { --lr: 1.4; font-size: var(--fs-body-sm); letter-spacing: -0.01em; }
+.eyebrow { --lr: 1.4; font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: -0.01em; color: var(--color-accent); margin-bottom: var(--u); }
+.cta { --lr: 1.4; font-size: var(--fs-cta); font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+/* Testi dentro un testo (es. "Rovereto" in piccolo): non allargano la riga, così il ritmo resta intero */
+:is(.h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .eyebrow, .cta) :is(span, strong, a, em) { line-height: 0; }
 .fw-bold { font-weight: 700; }
 /* A capo espliciti come in Figma, solo da desktop */
 @media (max-width: 1199px) { .br-lg { display: none; } }
-/* Gap Figma misurati cap-height → baseline (text-box-trim): stesso modello in CSS.
-   Browser senza supporto (Firefox) mostrano solo spazi un po' più ampi. */
-.h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .eyebrow, .cta { text-box: trim-both cap alphabetic; }
 .text-secondary { color: var(--color-text-secondary); }
 
 /* Temi sezione — Figma, collezione "Modes" (Light / Dark / Accent) */
@@ -47,55 +55,47 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .js-bg.bg-instant body { transition: none; }
 @media (prefers-reduced-motion: reduce) { .js-bg body { transition: none; } }
 
-/* Griglia: ogni blocco occupa colonne (span definiti per sezione in sections.css) */
+/* Griglia: le colonne sono le celle del quadrettato (--n celle da --u, centrate).
+   Ogni blocco si dichiara in dodicesimi dell'area contenuti (--from / --to, compresi) e viene
+   arrotondato alle celle: inizia e finisce sempre su una linea verticale. */
 .grid {
+  --c: calc(var(--n) - 2 * var(--m) + var(--g)); /* area contenuti + un gutter */
   display: grid;
-  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
-  column-gap: var(--grid-gutter);
-  max-width: var(--grid-max);
-  margin-inline: auto;
-  padding-inline: var(--grid-margin);
+  grid-template-columns: repeat(var(--n), var(--u));
+  justify-content: center;
 }
-.grid > * { grid-column: 1 / -1; }
+/* .subgrid: blocco a tutta larghezza che passa le stesse celle ai figli */
+.grid > .subgrid { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+.grid > :where(:not(.subgrid)), .subgrid > * {
+  --from: 1; --to: 12;
+  grid-column:
+    calc(var(--m) + 1 + round(nearest, (var(--from) - 1) * var(--c) / 12, 1)) /
+    calc(var(--m) + 1 + round(nearest, var(--to) * var(--c) / 12, 1) - var(--g));
+}
 
-/* Griglia visibile: un livello fisso tra sfondo e testo (come un'immagine ferma sotto il contenuto),
-   stesse variabili di .grid. Colonne: bordi di ogni colonna; righe a tutta larghezza con lo stesso passo
-   (colonna + gutter), quindi moduli quadrati. Nascosta quando a metà schermo c'è una sezione
-   data-grid="off" (bio, CV, footer). Il colore delle linee segue il Mode con la stessa dissolvenza dello sfondo. */
-.page-wrapper { position: relative; z-index: 1; }
-.grid-bg {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none; container-type: inline-size;
-  --grid-line-opacity: var(--grid-line-opacity-light);
-  --grid-line: color-mix(in srgb, var(--color-text-primary) calc(var(--grid-line-opacity) * 100%), transparent);
-  --grid-pitch: calc((min(100cqw, var(--grid-max)) - 2 * var(--grid-margin) + var(--grid-gutter)) / var(--grid-cols));
-  transition: opacity var(--bg-fade-duration) var(--ease-power2-inout);
-}
-.theme-dark .grid-bg { --grid-line-opacity: var(--grid-line-opacity-dark); }
-.grid-off .grid-bg { opacity: 0; }
-.grid-bg::before, .grid-bg::after {
-  --grid-pair: linear-gradient(var(--grid-dir),
-    #000 0 1px, transparent 1px calc(100% - var(--grid-gutter) - 1px),
-    #000 calc(100% - var(--grid-gutter) - 1px) calc(100% - var(--grid-gutter)), transparent calc(100% - var(--grid-gutter)));
-  content: ""; position: absolute; inset: 0; background-color: var(--grid-line);
+/* Quadrettato visibile: linee singole ogni --u, orizzontali a tutta larghezza, a partire dall'alto
+   di ogni sezione (le sezioni hanno altezze intere in celle). Sta tra sfondo e testo; non su bio, CV,
+   footer (data-grid="off"). Il colore segue il Mode con la stessa dissolvenza dello sfondo. */
+.section { isolation: isolate; }
+.section:not([data-grid="off"])::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-color: color-mix(in srgb, var(--color-text-primary) calc(var(--grid-line-opacity) * 100%), transparent);
+  -webkit-mask:
+    linear-gradient(to right, #000 0 1px, transparent 1px) var(--gx) 0 / var(--u) 100% repeat-x,
+    linear-gradient(to bottom, #000 0 1px, transparent 1px) 0 0 / 100% var(--u) repeat-y;
+  mask:
+    linear-gradient(to right, #000 0 1px, transparent 1px) var(--gx) 0 / var(--u) 100% repeat-x,
+    linear-gradient(to bottom, #000 0 1px, transparent 1px) 0 0 / 100% var(--u) repeat-y;
   transition: background-color var(--bg-fade-duration) var(--ease-power2-inout);
 }
-.grid-bg::before { /* colonne */
-  --grid-dir: to right;
-  margin-inline: max(var(--grid-margin), (100% - var(--grid-max)) / 2 + var(--grid-margin));
-  -webkit-mask: var(--grid-pair) 0 0 / calc((100% + var(--grid-gutter)) / var(--grid-cols)) 100% repeat-x;
-  mask: var(--grid-pair) 0 0 / calc((100% + var(--grid-gutter)) / var(--grid-cols)) 100% repeat-x;
-}
-.grid-bg::after { /* righe a tutta larghezza */
-  --grid-dir: to bottom;
-  -webkit-mask: var(--grid-pair) 0 0 / 100% var(--grid-pitch) repeat-y;
-  mask: var(--grid-pair) 0 0 / 100% var(--grid-pitch) repeat-y;
-}
-.js-bg.bg-instant .grid-bg, .js-bg.bg-instant .grid-bg::before, .js-bg.bg-instant .grid-bg::after { transition: none; }
-@media (prefers-reduced-motion: reduce) { .grid-bg, .grid-bg::before, .grid-bg::after { transition: none; } }
+.theme-light { --grid-line-opacity: var(--grid-line-opacity-light); }
+.theme-dark  { --grid-line-opacity: var(--grid-line-opacity-dark); }
+.js-bg.bg-instant .section::before { transition: none; }
+@media (prefers-reduced-motion: reduce) { .section::before { transition: none; } }
 
-.section { position: relative; padding-block: var(--gap-xxl); }
-.stack > * + * { margin-top: var(--gap-md); }
-.stack-lg > * + * { margin-top: var(--gap-xl); }
+.section { position: relative; padding-block: calc(8 * var(--u)); }
+.stack > * + * { margin-top: var(--u); }
+.stack-lg > * + * { margin-top: calc(4 * var(--u)); }
 @media (max-width: 767px) {
-  .section { padding-block: var(--gap-xl); }
+  .section { padding-block: calc(4 * var(--u)); }
 }

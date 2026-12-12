@@ -58,8 +58,12 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 ## Comportamenti (dai commenti sul prototipo)
 - **Temi**: Primitive → Palette (green, red, blue, peacock, grey; casuale a ogni refresh, mai uguale alla precedente; grey = cursor casuale tra gli altri 4) → Modes per sezione (Light/Dark/Accent). Script inline in `<head>`
 - **Cursor**: colore del cursore dei typewriter (confermato) e del cursore personalizzato desktop (cerchio pieno + cerchio esterno che si ingrandisce sui cliccabili; solo `hover:hover` + `pointer:fine`)
-- **Griglia** (proposta mia, Figma non ne ha): 12 col / margine 96 / gutter 48 da 1200px, 8 col da 768, 4 sotto. Span per sezione in `sections.css`. Titoli: bordo d'allineamento sulla colonna, lato a bandiera può entrare nel gutter
-- **Griglia visibile**: livello fisso `.grid-bg` tra sfondo e testo (fermo mentre la pagina scorre). Colonne sulla griglia, righe a tutta larghezza con lo stesso passo. Spenta quando a metà schermo c'è una sezione `data-grid="off"` (bio, CV, footer)
+- **Griglia = base del layout** (proposta mia, Figma non ne ha): quadrettato uniforme di celle quadrate ~24px (`--u`), linee singole. Lo script in `<head>` calcola `--n` celle che riempiono la larghezza e `--u` intero; avanzo centrato (`--gx`)
+  - Orizzontale: colonne = celle. Ogni blocco si dichiara in dodicesimi dell'area contenuti (`--from` / `--to`, compresi) e la formula in `base.css` lo arrotonda alle celle. Margine `--m` (1/2/4 celle) e gutter `--g` (1/1/2). `.subgrid` per passare le celle ai figli (footer)
+  - Verticale: interlinee = multiplo di cella più vicino all'interlinea Figma; spaziature in multipli di `--u`; niente più text-box-trim. La base di ogni riga di testo è spostata sulla linea più vicina (`translate`, metrica Brockmann in `--font-baseline-shift`). Testi inline dentro un testo hanno interlinea 0 per non rompere il ritmo. Filetti disegnati sul primo pixel della cella
+  - Hero e bio: alte almeno lo schermo in celle intere, contenuto centrato su una riga (`data-snap-center`, `main.js`)
+  - Visibile su ogni `.section` tranne `data-grid="off"` (bio, CV, footer); scorre con la pagina, origine in cima a ogni sezione
+  - Verifica fatta a 375 / 900 / 1512: tutti i testi con base sulla linea e bordo su una linea verticale
 - **Sfondo**: body prende il Mode della sezione a metà schermo, dissolvenza 1200ms power2.inOut (dal riferimento cambio-sfondo). I contenuti di una sezione entrano solo a dissolvenza finita (`bgReady` in `main.js`)
 - **Bio**: almeno 100vh, contenuto centrato
 - **Freccia fissa**: `data-arrow` su ogni sezione (down / diagonal / hidden); About/CV espansi → torna ↓

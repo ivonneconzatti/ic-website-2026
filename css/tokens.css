@@ -39,12 +39,18 @@
   --fs-eyebrow: 1.0625rem; /* 17 */
   --fs-cta: 1rem;
 
-  /* Griglia (proposta, non da Figma): 12 col ≥1200, 8 col ≥768, 4 col sotto.
-     Desktop 1512: margine 96, gutter 48 → colonne da 66 (About cade già esatta su 6+6) */
-  --grid-max: 1512px;
-  --grid-cols: 4;
-  --grid-margin: var(--gap-sm);
-  --grid-gutter: var(--gap-xs);
+  /* Griglia (proposta, non da Figma): quadrettato uniforme, base di tutto il layout.
+     --u = lato della cella (~24px), --n = celle in larghezza: calcolati in <head> dalla larghezza
+     della finestra (valori qui = ripiego senza JS). --gx = avanzo centrato ai lati.
+     Margine (--m) e gutter (--g) in celle. Interlinee e spaziature verticali sono multipli di --u. */
+  --u: 24px;
+  --n: 16;
+  --gx: 0px;
+  --cell-target: 24;  /* lato desiderato della cella in px (letto dallo script in <head>) */
+  --m: 1;
+  --g: 1;
+  /* Metriche Brockmann (per 1em): metà di (ascendente − discendente), per portare la base sulla linea */
+  --font-baseline-shift: 0.356em;
   /* Movimento — dal riferimento "cambio sfondo": 1200 ms, GSAP power2.inOut (= cubica) */
   --bg-fade-duration: 1200ms;
   --ease-power2-inout: cubic-bezier(0.645, 0.045, 0.355, 1);
@@ -68,8 +74,8 @@
   --grid-line-opacity-light: 0.10;
   --grid-line-opacity-dark: 0.06;
 }
-@media (min-width: 768px)  { :root { --grid-cols: 8;  --grid-margin: var(--gap-lg); --grid-gutter: var(--gap-sm); } }
-@media (min-width: 1200px) { :root { --grid-cols: 12; --grid-margin: var(--gap-xl); --grid-gutter: var(--gap-lg); } }
+@media (min-width: 768px)  { :root { --m: 2; } }              /* margine 48 */
+@media (min-width: 1200px) { :root { --m: 4; --g: 2; } }      /* margine 96, gutter 48 come in Figma */
 
 /* Palette (Accent / Cursor). Grey: cursor casuale tra gli altri quattro, impostato via JS */
 [data-palette="green"]   { --palette-accent: var(--c-green);   --palette-cursor: var(--c-red); }

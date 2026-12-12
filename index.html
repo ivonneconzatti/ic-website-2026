@@ -21,6 +21,15 @@
         root.style.setProperty('--palette-cursor', 'var(--c-' + cursors[Math.floor(Math.random() * cursors.length)] + ')');
       }
       try { localStorage.setItem('ic-palette', pick); } catch (e) {}
+      /* Quadrettato: celle quadrate di ~24px che riempiono la larghezza (vedi tokens.css) */
+      function cells() {
+        var w = root.clientWidth, n = Math.max(12, Math.round(w / 24)), u = Math.floor(w / n);
+        root.style.setProperty('--n', n);
+        root.style.setProperty('--u', u + 'px');
+        root.style.setProperty('--gx', (w - n * u) / 2 + 'px');
+      }
+      cells();
+      if (window.ResizeObserver) new ResizeObserver(cells).observe(root); else window.addEventListener('resize', cells);
       /* Animazioni d'entrata solo se il movimento non è ridotto; rete di sicurezza se il JS non parte */
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         root.classList.add('js-anim');
@@ -35,7 +44,6 @@
   <link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
-  <div class="grid-bg" aria-hidden="true"></div>
   <header class="site-header">
     <a href="#top" class="site-header__logo cta">ivonne conzatti</a>
   </header>
@@ -44,7 +52,7 @@
 
   <main class="page-wrapper" id="top">
 
-    <section class="section section--hero theme-light" data-arrow="down">
+    <section class="section section--hero theme-light" data-snap-center data-arrow="down">
       <div class="grid">
         <div class="hero__content">
           <p class="eyebrow reveal">[ visual designer ]</p>
@@ -95,7 +103,7 @@
       </div>
     </section>
 
-    <section class="section section--about theme-dark" id="about" data-arrow="diagonal" data-grid="off">
+    <section class="section section--about theme-dark" data-snap-center id="about" data-arrow="diagonal" data-grid="off">
       <div class="grid">
         <div class="about__text-col">
           <p class="eyebrow reveal">[ about ]</p>
@@ -211,12 +219,12 @@
     <footer class="section section--contacts theme-accent" id="contatti" data-arrow="hidden" data-grid="off">
       <div class="grid">
         <h2 class="h2 contacts__title" data-typewriter>Hai un’idea da mettere a fuoco?</h2>
-        <div class="contacts" data-stagger data-stagger-manual>
+        <div class="subgrid contacts" data-stagger data-stagger-manual>
           <div><p class="eyebrow">[ telefono ]</p><a class="h3" href="tel:+393483733673">+39 348 3733673</a></div>
           <div><p class="eyebrow">[ email ]</p><a class="h3" href="mailto:studio@ivonneconzatti.com">studio@ivonneconzatti.com</a></div>
           <div><p class="eyebrow">[ social ]</p><p class="body-lg social-links"><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">LinkedIn</a></p></div>
         </div>
-        <div class="contacts contacts--bottom" data-stagger data-stagger-manual>
+        <div class="subgrid contacts contacts--bottom" data-stagger data-stagger-manual>
           <address><p class="eyebrow">[ ufficio ]</p><p class="h3">MoM Officina</p><p class="body-lg">Via Lungo Leno Sinistro, 40<br>38066, Rovereto (TN)<br>Italia</p></address>
           <p class="body-sm"><a href="privacy.html">[ privacy e cookie policy ]</a> <span>Ivonne Conzatti © 2026</span></p>
         </div>

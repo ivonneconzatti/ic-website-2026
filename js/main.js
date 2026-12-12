@@ -87,17 +87,25 @@ const bgReady = (() => {
   });
 })();
 
-// Griglia fissa: nascosta quando a metà schermo c'è una sezione data-grid="off" (bio, CV, footer)
-(() => {
-  const sections = [...document.querySelectorAll('.page-wrapper > section, .page-wrapper > footer')];
-  if (!sections.length || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) document.documentElement.classList.toggle('grid-off', e.target.dataset.grid === 'off');
-    });
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  sections.forEach((s) => io.observe(s));
-})();
+// Hero e bio: contenuto centrato in verticale ma su una riga del quadrettato,
+// sezione alta almeno quanto lo schermo e sempre un numero intero di celle
+const snapCenter = () => {
+  const u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')) || 24;
+  document.querySelectorAll('[data-snap-center]').forEach((sec) => {
+    sec.style.paddingTop = sec.style.paddingBottom = '';
+    const minPad = parseFloat(getComputedStyle(sec).paddingTop);
+    const h = Math.ceil(sec.firstElementChild.getBoundingClientRect().height / u - 0.01) * u;
+    const H = Math.max(Math.floor(innerHeight / u) * u, h + 2 * minPad);
+    const top = Math.round((H - h) / 2 / u) * u;
+    sec.style.paddingTop = `${top}px`;
+    sec.style.paddingBottom = `${H - h - top}px`;
+  });
+};
+snapCenter();
+document.fonts.ready.then(snapCenter);
+let snapRaf = 0;
+addEventListener('resize', () => { cancelAnimationFrame(snapRaf); snapRaf = requestAnimationFrame(snapCenter); });
+document.addEventListener('ic:expanded', snapCenter);
 
 // Freccia fissa: stato in base alla sezione a metà schermo (entrambe le direzioni di scroll)
 (() => {
