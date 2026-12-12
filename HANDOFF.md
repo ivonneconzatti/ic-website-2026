@@ -57,13 +57,17 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 
 ## Comportamenti (dai commenti sul prototipo)
 - **Temi**: Primitive → Palette (green, red, blue, peacock, grey; casuale a ogni refresh, mai uguale alla precedente; grey = cursor casuale tra gli altri 4) → Modes per sezione (Light/Dark/Accent). Script inline in `<head>`
-- **Cursor**: usato come colore del cursore dei typewriter (interpretazione mia, da confermare)
-- **Griglia** (proposta mia, Figma non ne ha): 12 col / margine 96 / gutter 48 da 1200px, 8 col da 768, 4 sotto. Span per sezione in `sections.css`; linee visibili solo in hero, approccio, valori. Titoli: bordo d'allineamento sulla colonna, lato a bandiera può entrare nel gutter
+- **Cursor**: colore del cursore dei typewriter (confermato) e del cursore personalizzato desktop (cerchio pieno + cerchio esterno che si ingrandisce sui cliccabili; solo `hover:hover` + `pointer:fine`)
+- **Griglia** (proposta mia, Figma non ne ha): 12 col / margine 96 / gutter 48 da 1200px, 8 col da 768, 4 sotto. Span per sezione in `sections.css`; quadrettato visibile (colonne + righe con lo stesso passo → moduli quadrati) solo in hero, approccio, valori e testata privacy. Titoli: bordo d'allineamento sulla colonna, lato a bandiera può entrare nel gutter
 - **Sfondo**: body prende il Mode della sezione a metà schermo, dissolvenza 1200ms power2.inOut (dal riferimento cambio-sfondo)
 - **Freccia fissa**: `data-arrow` su ogni sezione (down / diagonal / hidden); About/CV espansi → torna ↓
-- **Entrate**: rullo su h1/h2 (`data-roll`), `.reveal`, `data-stagger`; typewriter hero (solo ultima parola, segnaposto in `CONFIG.heroWords`) e titolo footer → poi contatti
+- **Entrate**: titoli con GSAP SplitText (`data-split`: righe che salgono da una maschera, poi HTML ripristinato), `.reveal`, `data-stagger`; typewriter hero (solo ultima parola, sempre su una riga sua; segnaposto in `CONFIG.heroWords`) e titolo footer → poi contatti
+- **Smooth scroll**: Lenis sincronizzato al ticker GSAP (`CONFIG.scrollLerp`)
+- **Librerie da CDN jsDelivr, versioni fisse**: gsap 3.15.1 (+ SplitText), lenis 1.3.30. Se il CDN non risponde i titoli compaiono senza animazione e lo scroll è quello nativo
 - **Slider**: foto elencate nell'HTML (un sito statico non può leggere la cartella), mescolate, gruppi da 3 / 1 su mobile
 - **Parallasse**: slider e foto grande, `--parallax-range`
+- **body-sm**: 14px (Figma 13, aumentato su richiesta)
+- **privacy.html**: pagina d'appoggio, testo da far verificare (P.IVA da inserire; cita Netlify come hosting)
 - Valori non da Figma: `tokens.css` (sezione movimento) e `CONFIG` in `js/main.js`
 - `prefers-reduced-motion`: niente animazioni, parallasse né autoplay; testi completi subito
 
