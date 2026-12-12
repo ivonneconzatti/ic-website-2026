@@ -18,11 +18,12 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .eyebrow { font-size: var(--fs-eyebrow); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--color-accent); margin-bottom: var(--gap-md); }
 .cta { font-size: var(--fs-cta); font-weight: 700; line-height: 1.4; letter-spacing: 0.13em; text-transform: uppercase; }
 .fw-bold { font-weight: 700; }
+/* A capo espliciti come in Figma, solo da desktop */
+@media (max-width: 1199px) { .br-lg { display: none; } }
 /* Gap Figma misurati cap-height → baseline (text-box-trim): stesso modello in CSS.
    Browser senza supporto (Firefox) mostrano solo spazi un po' più ampi. */
 .h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .eyebrow, .cta { text-box: trim-both cap alphabetic; }
 .text-secondary { color: var(--color-text-secondary); }
-.text-narrow { max-width: 500px; }
 
 /* Temi sezione — Figma, collezione "Modes" (Light / Dark / Accent) */
 .theme-light  { --color-text-primary: var(--c-black); --color-text-secondary: var(--c-grey);  --color-bg: var(--c-white);        --color-accent: var(--palette-accent); }
@@ -30,19 +31,36 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .theme-accent { --color-text-primary: var(--c-black); --color-text-secondary: var(--c-black); --color-bg: var(--palette-accent); --color-accent: var(--c-black); }
 .theme-light, .theme-dark, .theme-accent { background: var(--color-bg); color: var(--color-text-primary); }
 
-/* Layout */
-.container { width: 100%; margin-inline: auto; padding-inline: var(--gap-sm); }
-.container--lg { max-width: calc(var(--container-lg) + 2 * var(--gap-sm)); }
-.container--md { max-width: calc(var(--container-md) + 2 * var(--gap-sm)); }
-.container--sm { max-width: calc(var(--container-sm) + 2 * var(--gap-sm)); }
+/* Griglia: ogni blocco occupa colonne (span definiti per sezione in sections.css) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+.grid > * { grid-column: 1 / -1; }
+
+/* Griglia visibile (solo sezioni .has-grid): bordi delle colonne, stesse variabili di .grid */
+.has-grid { isolation: isolate; }
+.has-grid::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  --grid-w: min(100%, var(--grid-max));
+  --grid-line: color-mix(in srgb, var(--color-text-primary) calc(var(--grid-line-opacity) * 100%), transparent);
+  margin-inline: max(var(--grid-margin), (100% - var(--grid-max)) / 2 + var(--grid-margin));
+  background-image: linear-gradient(to right,
+    var(--grid-line) 0 1px, transparent 1px calc(100% - var(--grid-gutter) - 1px),
+    var(--grid-line) calc(100% - var(--grid-gutter) - 1px) calc(100% - var(--grid-gutter)), transparent calc(100% - var(--grid-gutter)));
+  background-size: calc((100% + var(--grid-gutter)) / var(--grid-cols)) 100%;
+  background-repeat: repeat-x;
+}
+.theme-light.has-grid { --grid-line-opacity: var(--grid-line-opacity-light); }
+.theme-dark.has-grid  { --grid-line-opacity: var(--grid-line-opacity-dark); }
+
 .section { position: relative; padding-block: var(--gap-xxl); }
 .stack > * + * { margin-top: var(--gap-md); }
 .stack-lg > * + * { margin-top: var(--gap-xl); }
-.grid-2, .grid-3 { display: grid; gap: var(--gap-lg) var(--gap-xl); }
-@media (min-width: 992px) {
-  .grid-2 { grid-template-columns: 1fr 1fr; column-gap: var(--gap-lg); }
-  .grid-3 { grid-template-columns: 315fr 453fr 360fr; }
-}
 @media (max-width: 767px) {
   .section { padding-block: var(--gap-xl); }
 }
