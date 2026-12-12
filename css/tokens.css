@@ -45,6 +45,10 @@
   --grid-cols: 4;
   --grid-margin: var(--gap-sm);
   --grid-gutter: var(--gap-xs);
+  /* Movimento — dal riferimento "cambio sfondo": 1200 ms, GSAP power2.inOut */
+  --bg-fade-duration: 1200ms;
+  --ease-power2-inout: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+
   /* Griglia visibile: opacità configurabili (scelte mie, non da Figma) */
   --grid-line-opacity-light: 0.10;
   --grid-line-opacity-dark: 0.06;

@@ -1,3 +1,26 @@
+// Dissolvenza sfondo Light ↔ Dark (riferimento "cambio sfondo"):
+// cambia quando una sezione attraversa la metà dello schermo, in entrambe le direzioni.
+(() => {
+  const root = document.documentElement;
+  const sections = [...document.querySelectorAll('.page-wrapper > .theme-light, .page-wrapper > .theme-dark')];
+  if (!sections.length || !('IntersectionObserver' in window)) return;
+  const modeOf = (el) => (el.classList.contains('theme-dark') ? 'theme-dark' : 'theme-light');
+  const setMode = (mode) => {
+    document.body.classList.remove('theme-light', 'theme-dark');
+    document.body.classList.add(mode);
+  };
+  // Stato iniziale senza transizione: la sezione che contiene la metà dello schermo
+  const mid = innerHeight / 2;
+  const start = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) || sections[0];
+  root.classList.add('js-bg', 'bg-instant');
+  setMode(modeOf(start));
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('bg-instant')));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) setMode(modeOf(e.target)); });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  sections.forEach((s) => io.observe(s));
+})();
+
 // Liste espandibili ("carica più progetti")
 document.querySelectorAll('[data-collapsible]').forEach((list) => {
   const visible = parseInt(list.dataset.visible, 10) || 4;
