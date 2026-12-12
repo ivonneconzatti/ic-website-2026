@@ -78,46 +78,16 @@ document.querySelectorAll('[data-collapsible]').forEach((list) => {
   document.addEventListener('ic:expanded', update);
 })();
 
-// Rullo: divide il titolo in righe, le fa ruotare in posizione, poi ripristina l'HTML originale
-function rollIn(el) {
-  return new Promise((resolve) => {
-    const original = el.innerHTML;
-    // Parole (e la parola variabile della hero) come unità misurabili
-    const units = [];
-    [...el.childNodes].forEach((node) => {
-      if (node.nodeType === Node.TEXT_NODE) {
-        node.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part.trim()) { units.push(document.createTextNode(part)); return; }
-          const w = document.createElement('span'); w.textContent = part; units.push(w);
-        });
-      } else units.push(node.cloneNode(true));
-    });
-    el.replaceChildren(...units);
-    const lines = [];
-    let top = null;
-    units.forEach((u) => {
-      if (!(u instanceof HTMLElement) || u.tagName === 'BR') return;
-      if (u.offsetTop !== top) { lines.push([]); top = u.offsetTop; }
-      lines[lines.length - 1].push(u);
-    });
-    el.replaceChildren(...lines.map((words, i) => {
-      const line = document.createElement('span'); line.className = 'roll-line';
-      const inner = document.createElement('span'); inner.className = 'roll-line__inner';
-      inner.style.setProperty('--i', i);
-      words.forEach((w, j) => { if (j) inner.append(' '); inner.append(w); });
-      line.append(inner); return line;
-    }));
-    el.classList.add('roll-ready');
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
-    const last = el.querySelector('.roll-line:last-child .roll-line__inner');
-    last.addEventListener('transitionend', function done(e) {
-      if (e.propertyName !== 'transform') return;
-      last.removeEventListener('transitionend', done);
-      el.innerHTML = original;
-      el.classList.remove('is-in');
-      resolve();
-    });
+// Titoli: GSAP SplitText divide in righe, ogni riga sale da dietro una maschera; poi si ripristina l'HTML
+const cssMs = (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) / 1000;
+async function splitIn(el) {
+  await document.fonts.ready; // righe misurate con il font definitivo
+  const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria: 'none' });
+  el.classList.add('split-ready');
+  await gsap.from(split.lines, {
+    yPercent: 100, duration: cssMs('--split-duration'), stagger: cssMs('--split-stagger'), ease: 'power2.out',
   });
+  split.revert();
 }
 
 // Typewriter della hero: cambia solo l'ultimo elemento (una o due parole), sempre su una riga sua
@@ -152,7 +122,7 @@ async function footerTypewriter(h2) {
   caret.classList.replace('is-typing', 'is-done');
 }
 
-// Entrate: rullo dei titoli, elementi singoli, stagger
+// Entrate: titoli a maschera, elementi singoli, stagger
 (() => {
   const stagger = [...document.querySelectorAll('[data-stagger]')];
   stagger.forEach((group) => [...group.children].forEach((el, i) => el.style.setProperty('--i', i)));
@@ -160,8 +130,10 @@ async function footerTypewriter(h2) {
   [...document.querySelectorAll('[data-stagger-manual] > *')].forEach((el, i) => el.style.setProperty('--i', i));
 
   if (!animate) return; // reduced motion o JS di sicurezza: tutto è già visibile
-  onEnter([...document.querySelectorAll('[data-roll]')], async (el) => {
-    await rollIn(el);
+  const titles = [...document.querySelectorAll('[data-split]')];
+  if (!window.gsap || !window.SplitText) titles.forEach((el) => el.classList.add('split-ready')); // CDN non raggiungibile
+  onEnter(titles, async (el) => {
+    if (window.gsap && window.SplitText) await splitIn(el);
     if (el.matches('.h1') && !reducedMotion) heroTypewriter(el);
   });
   onEnter([...document.querySelectorAll('.reveal')], (el) => el.classList.add('is-in'));

@@ -51,8 +51,8 @@
   --ease-power2-out: cubic-bezier(0.215, 0.61, 0.355, 1);
   /* Scelte mie (non da Figma), configurabili — altri valori in js/main.js (CONFIG) */
   --arrow-duration: 400ms;
-  --roll-duration: 900ms;     /* rullo dei titoli, per riga */
-  --roll-stagger: 120ms;      /* ritardo tra una riga e la successiva */
+  --split-duration: 900ms;    /* titoli: ogni riga sale da dietro la maschera */
+  --split-stagger: 120ms;     /* ritardo tra una riga e la successiva */
   --reveal-duration: 700ms;   /* entrata di testi ed elementi */
   --reveal-distance: 16px;
   --stagger-step: 80ms;       /* ritardo tra elementi in riga/colonna */
