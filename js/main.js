@@ -14,6 +14,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const animate = document.documentElement.classList.contains('js-anim');
 window.icReady = true;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const cssMs = (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) / 1000; // in secondi
 const onEnter = (els, fn, margin = CONFIG.revealMargin) => {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } });
@@ -47,24 +48,43 @@ document.querySelectorAll('[data-collapsible]').forEach((list) => {
 
 // Dissolvenza sfondo Light ↔ Dark (riferimento "cambio sfondo"):
 // cambia quando una sezione attraversa la metà dello schermo, in entrambe le direzioni.
-(() => {
+// bgReady(el): si risolve quando lo sfondo della sezione di el è arrivato (dissolvenza finita),
+// così il contenuto appare solo a sfondo cambiato.
+const bgReady = (() => {
+  const sectionSel = '.page-wrapper > .theme-light, .page-wrapper > .theme-dark';
+  const sections = [...document.querySelectorAll(sectionSel)];
+  if (!sections.length || !('IntersectionObserver' in window)) return () => Promise.resolve();
   const root = document.documentElement;
-  const sections = [...document.querySelectorAll('.page-wrapper > .theme-light, .page-wrapper > .theme-dark')];
-  if (!sections.length || !('IntersectionObserver' in window)) return;
+  const fade = reducedMotion ? 0 : cssMs('--bg-fade-duration') * 1000;
   const modeOf = (el) => (el.classList.contains('theme-dark') ? 'theme-dark' : 'theme-light');
-  const setMode = (mode) => {
+  let mode = null, fadeUntil = 0, waiters = [];
+  const setMode = (m, instant = false) => {
+    if (m === mode) return;
+    mode = m;
+    fadeUntil = instant ? 0 : performance.now() + fade;
     document.body.classList.remove('theme-light', 'theme-dark');
-    document.body.classList.add(mode);
+    document.body.classList.add(m);
+    const w = waiters; waiters = []; w.forEach((check) => check());
   };
   const mid = innerHeight / 2;
   const start = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) || sections[0];
   root.classList.add('js-bg', 'bg-instant');
-  setMode(modeOf(start));
+  setMode(modeOf(start), true);
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('bg-instant')));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) setMode(modeOf(e.target)); });
   }, { rootMargin: '-50% 0px -50% 0px' });
   sections.forEach((s) => io.observe(s));
+  return (el) => new Promise((resolve) => {
+    const section = el.closest(sectionSel);
+    if (!section) { resolve(); return; }
+    const check = () => {
+      if (mode !== modeOf(section)) { waiters.push(check); return; }
+      const left = fadeUntil - performance.now();
+      if (left > 0) setTimeout(check, left); else resolve();
+    };
+    check();
+  });
 })();
 
 // Griglia fissa: nascosta quando a metà schermo c'è una sezione data-grid="off" (bio, CV, footer)
@@ -99,7 +119,6 @@ document.querySelectorAll('[data-collapsible]').forEach((list) => {
 })();
 
 // Titoli: GSAP SplitText divide in righe, ogni riga sale da dietro una maschera; poi si ripristina l'HTML
-const cssMs = (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) / 1000;
 async function splitIn(el) {
   await document.fonts.ready; // righe misurate con il font definitivo
   const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria: 'none' });
@@ -153,11 +172,12 @@ async function footerTypewriter(h2) {
   const titles = [...document.querySelectorAll('[data-split]')];
   if (!window.gsap || !window.SplitText) titles.forEach((el) => el.classList.add('split-ready')); // CDN non raggiungibile
   onEnter(titles, async (el) => {
+    await bgReady(el);
     if (window.gsap && window.SplitText) await splitIn(el);
     if (el.matches('.h1') && !reducedMotion) heroTypewriter(el);
   });
-  onEnter([...document.querySelectorAll('.reveal')], (el) => el.classList.add('is-in'));
-  onEnter(stagger.filter((g) => !g.hasAttribute('data-stagger-manual')), (g) => g.classList.add('is-in'));
+  onEnter([...document.querySelectorAll('.reveal')], async (el) => { await bgReady(el); el.classList.add('is-in'); });
+  onEnter(stagger.filter((g) => !g.hasAttribute('data-stagger-manual')), async (g) => { await bgReady(g); g.classList.add('is-in'); });
   onEnter([...document.querySelectorAll('[data-typewriter]')], async (h2) => {
     await footerTypewriter(h2);
     document.querySelectorAll('[data-stagger-manual]').forEach((g) => g.classList.add('is-in'));
