@@ -149,3 +149,23 @@ address > .eyebrow + * { margin-top: 0; }
   .contacts--bottom > :nth-child(1) { grid-column: 1 / 5; }
   .contacts--bottom > :nth-child(2) { grid-column: 7 / 13; }
 }
+
+/* Pagina privacy e cookie policy (pagina d'appoggio, stessi elementi della home) */
+.section--legal-head { padding-bottom: var(--gap-xl); }
+.section--legal { padding-top: 0; }
+.legal > * + * { margin-top: var(--gap-xs); }
+.legal > .h4 { margin-top: var(--gap-lg); }
+.legal a { text-decoration: underline; text-underline-offset: 0.15em; }
+.legal__list li { padding-left: 1em; text-indent: -1em; }
+.legal__list li::before { content: "– "; }
+.legal__list li + li { margin-top: var(--gap-xxs); }
+.section--legal-foot .contacts { margin-top: 0; }
+@media (min-width: 768px) {
+  .legal__updated { grid-column: 1 / 3; }
+  .legal { grid-column: 3 / 9; }
+}
+@media (min-width: 1200px) {
+  .legal__head { grid-column: 2 / 12; }
+  .legal__updated { grid-column: 2 / 5; }
+  .legal { grid-column: 5 / 11; }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy e cookie policy — Ivonne Conzatti</title>
+  <meta name="description" content="Informativa sul trattamento dei dati personali e sull'uso dei cookie del sito di Ivonne Conzatti.">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="assets/fonts/brockmann-medium-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Stesso script della home: palette a ogni refresh, mai uguale alla precedente */
+    (function () {
+      var palettes = ['green', 'red', 'blue', 'peacock', 'grey'];
+      var last = null;
+      try { last = localStorage.getItem('ic-palette'); } catch (e) {}
+      var choices = palettes.filter(function (p) { return p !== last; });
+      var pick = choices[Math.floor(Math.random() * choices.length)];
+      var root = document.documentElement;
+      root.dataset.palette = pick;
+      if (pick === 'grey') {
+        var cursors = ['green', 'red', 'blue', 'peacock'];
+        root.style.setProperty('--palette-cursor', 'var(--c-' + cursors[Math.floor(Math.random() * cursors.length)] + ')');
+      }
+      try { localStorage.setItem('ic-palette', pick); } catch (e) {}
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('js-anim');
+        setTimeout(function () { if (!window.icReady) root.classList.remove('js-anim'); }, 3000);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="site-header__logo cta">ivonne conzatti</a>
+  </header>
+
+  <main class="page-wrapper" id="top">
+
+    <section class="section section--legal-head theme-light has-grid">
+      <div class="grid">
+        <div class="legal__head">
+          <p class="eyebrow reveal">[ informativa ]</p>
+          <h1 class="h2" data-split>Privacy e cookie policy</h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--legal theme-light">
+      <div class="grid">
+        <p class="eyebrow legal__updated">[ aggiornata il 12 dicembre 2026 ]</p>
+        <div class="legal">
+          <p class="body-lg">Questa pagina spiega quali dati vengono raccolti quando visiti questo sito, perché e come puoi esercitare i tuoi diritti, ai sensi del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003.</p>
+
+          <h2 class="h4">Titolare del trattamento</h2>
+          <p class="body">Ivonne Conzatti, Via Lungo Leno Sinistro, 40 — 38066 Rovereto (TN), Italia. P.IVA [da inserire].<br>Email: <a href="mailto:studio@ivonneconzatti.com">studio@ivonneconzatti.com</a></p>
+
+          <h2 class="h4">Dati di navigazione</h2>
+          <p class="body">Come ogni sito web, il server che lo ospita registra automaticamente alcuni dati tecnici delle visite: indirizzo IP, data e ora della richiesta, pagina visitata, tipo di browser e sistema operativo. Servono solo a far funzionare il sito e a proteggerlo da abusi; non vengono usati per identificarti né per profilarti. Base giuridica: legittimo interesse del titolare (art. 6.1.f GDPR).</p>
+
+          <h2 class="h4">Dati che ci invii tu</h2>
+          <p class="body">Il sito non contiene moduli. Se scrivi a un indirizzo email o chiami un numero indicato nel sito, i dati che comunichi (nome, recapiti, contenuto del messaggio) vengono usati solo per risponderti e per gestire un eventuale incarico. Base giuridica: misure precontrattuali e contrattuali (art. 6.1.b GDPR).</p>
+
+          <h2 class="h4">Cookie e memoria del browser</h2>
+          <p class="body">Questo sito non usa cookie di profilazione, di statistica o di terze parti. Salva soltanto nella memoria del tuo browser (localStorage) il nome dell'ultimo tema colore mostrato, per non ripeterlo alla visita successiva: è un dato tecnico, non personale, che non lascia il tuo dispositivo. Per questo non è richiesto il consenso. Puoi cancellarlo in qualsiasi momento dalle impostazioni del browser.</p>
+
+          <h2 class="h4">Fornitori esterni</h2>
+          <ul class="body legal__list">
+            <li>Hosting: Netlify, Inc. (Stati Uniti), che tratta i dati di navigazione per conto del titolare. Il trasferimento verso gli Stati Uniti avviene sulla base del Data Privacy Framework UE–USA e delle clausole contrattuali standard.</li>
+            <li>Librerie per le animazioni (GSAP, Lenis), caricate dalla rete jsDelivr: il tuo browser vi si collega e trasmette l'indirizzo IP necessario a ricevere i file.</li>
+            <li>I link a Instagram e LinkedIn portano a siti esterni, con proprie informative privacy. Nessun dato viene inviato a questi servizi finché non li apri.</li>
+          </ul>
+
+          <h2 class="h4">Conservazione</h2>
+          <p class="body">I dati di navigazione sono conservati dal fornitore di hosting per il tempo strettamente necessario alla sicurezza del servizio. Le comunicazioni ricevute sono conservate per il tempo necessario a gestire la richiesta o l'incarico e per gli obblighi di legge.</p>
+
+          <h2 class="h4">I tuoi diritti</h2>
+          <p class="body">Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti o riceverli in un formato portabile (artt. 15–22 GDPR), scrivendo a <a href="mailto:studio@ivonneconzatti.com">studio@ivonneconzatti.com</a>. Hai anche diritto di presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="section section--contacts section--legal-foot theme-accent">
+      <div class="grid">
+        <div class="contacts contacts--bottom">
+          <p class="cta"><a href="index.html">← torna alla home</a></p>
+          <p class="body-sm">Ivonne Conzatti © 2026</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
