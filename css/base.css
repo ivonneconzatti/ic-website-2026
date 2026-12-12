@@ -18,6 +18,9 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .eyebrow { font-size: var(--fs-eyebrow); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; color: var(--color-accent); margin-bottom: var(--gap-md); }
 .cta { font-size: var(--fs-cta); font-weight: 700; line-height: 1.4; letter-spacing: 0.13em; text-transform: uppercase; }
 .fw-bold { font-weight: 700; }
+/* Gap Figma misurati cap-height → baseline (text-box-trim): stesso modello in CSS.
+   Browser senza supporto (Firefox) mostrano solo spazi un po' più ampi. */
+.h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .eyebrow, .cta { text-box: trim-both cap alphabetic; }
 .text-secondary { color: var(--color-text-secondary); }
 .text-narrow { max-width: 500px; }
 
@@ -37,7 +40,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .stack-lg > * + * { margin-top: var(--gap-xl); }
 .grid-2, .grid-3 { display: grid; gap: var(--gap-lg) var(--gap-xl); }
 @media (min-width: 992px) {
-  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr 1fr; column-gap: var(--gap-lg); }
   .grid-3 { grid-template-columns: 315fr 453fr 360fr; }
 }
 @media (max-width: 767px) {
