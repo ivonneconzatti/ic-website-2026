@@ -67,6 +67,18 @@ document.querySelectorAll('[data-collapsible]').forEach((list) => {
   sections.forEach((s) => io.observe(s));
 })();
 
+// Griglia fissa: nascosta quando a metà schermo c'è una sezione data-grid="off" (bio, CV, footer)
+(() => {
+  const sections = [...document.querySelectorAll('.page-wrapper > section, .page-wrapper > footer')];
+  if (!sections.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) document.documentElement.classList.toggle('grid-off', e.target.dataset.grid === 'off');
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  sections.forEach((s) => io.observe(s));
+})();
+
 // Freccia fissa: stato in base alla sezione a metà schermo (entrambe le direzioni di scroll)
 (() => {
   const arrow = document.querySelector('.sticky-arrow');

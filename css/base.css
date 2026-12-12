@@ -58,27 +58,40 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 }
 .grid > * { grid-column: 1 / -1; }
 
-/* Griglia visibile (solo sezioni .has-grid): quadrettato modulare con le stesse variabili di .grid.
-   Colonne: bordi di ogni colonna. Righe: stesso passo (colonna + gutter) dall'alto della sezione,
-   quindi ogni modulo è un quadrato largo una colonna, separato dagli altri dal gutter. */
-.has-grid { isolation: isolate; container-type: inline-size; }
-.has-grid::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+/* Griglia visibile: un livello fisso tra sfondo e testo (come un'immagine ferma sotto il contenuto),
+   stesse variabili di .grid. Colonne: bordi di ogni colonna; righe a tutta larghezza con lo stesso passo
+   (colonna + gutter), quindi moduli quadrati. Nascosta quando a metà schermo c'è una sezione
+   data-grid="off" (bio, CV, footer). Il colore delle linee segue il Mode con la stessa dissolvenza dello sfondo. */
+.page-wrapper { position: relative; z-index: 1; }
+.grid-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; container-type: inline-size;
+  --grid-line-opacity: var(--grid-line-opacity-light);
   --grid-line: color-mix(in srgb, var(--color-text-primary) calc(var(--grid-line-opacity) * 100%), transparent);
   --grid-pitch: calc((min(100cqw, var(--grid-max)) - 2 * var(--grid-margin) + var(--grid-gutter)) / var(--grid-cols));
-  margin-inline: max(var(--grid-margin), (100% - var(--grid-max)) / 2 + var(--grid-margin));
-  background-image:
-    linear-gradient(to right,
-      var(--grid-line) 0 1px, transparent 1px calc(100% - var(--grid-gutter) - 1px),
-      var(--grid-line) calc(100% - var(--grid-gutter) - 1px) calc(100% - var(--grid-gutter)), transparent calc(100% - var(--grid-gutter))),
-    linear-gradient(to bottom,
-      var(--grid-line) 0 1px, transparent 1px calc(100% - var(--grid-gutter) - 1px),
-      var(--grid-line) calc(100% - var(--grid-gutter) - 1px) calc(100% - var(--grid-gutter)), transparent calc(100% - var(--grid-gutter)));
-  background-size: calc((100% + var(--grid-gutter)) / var(--grid-cols)) 100%, 100% var(--grid-pitch);
-  background-repeat: repeat-x, repeat-y;
+  transition: opacity var(--bg-fade-duration) var(--ease-power2-inout);
 }
-.theme-light.has-grid { --grid-line-opacity: var(--grid-line-opacity-light); }
-.theme-dark.has-grid  { --grid-line-opacity: var(--grid-line-opacity-dark); }
+.theme-dark .grid-bg { --grid-line-opacity: var(--grid-line-opacity-dark); }
+.grid-off .grid-bg { opacity: 0; }
+.grid-bg::before, .grid-bg::after {
+  --grid-pair: linear-gradient(var(--grid-dir),
+    #000 0 1px, transparent 1px calc(100% - var(--grid-gutter) - 1px),
+    #000 calc(100% - var(--grid-gutter) - 1px) calc(100% - var(--grid-gutter)), transparent calc(100% - var(--grid-gutter)));
+  content: ""; position: absolute; inset: 0; background-color: var(--grid-line);
+  transition: background-color var(--bg-fade-duration) var(--ease-power2-inout);
+}
+.grid-bg::before { /* colonne */
+  --grid-dir: to right;
+  margin-inline: max(var(--grid-margin), (100% - var(--grid-max)) / 2 + var(--grid-margin));
+  -webkit-mask: var(--grid-pair) 0 0 / calc((100% + var(--grid-gutter)) / var(--grid-cols)) 100% repeat-x;
+  mask: var(--grid-pair) 0 0 / calc((100% + var(--grid-gutter)) / var(--grid-cols)) 100% repeat-x;
+}
+.grid-bg::after { /* righe a tutta larghezza */
+  --grid-dir: to bottom;
+  -webkit-mask: var(--grid-pair) 0 0 / 100% var(--grid-pitch) repeat-y;
+  mask: var(--grid-pair) 0 0 / 100% var(--grid-pitch) repeat-y;
+}
+.js-bg.bg-instant .grid-bg, .js-bg.bg-instant .grid-bg::before, .js-bg.bg-instant .grid-bg::after { transition: none; }
+@media (prefers-reduced-motion: reduce) { .grid-bg, .grid-bg::before, .grid-bg::after { transition: none; } }
 
 .section { position: relative; padding-block: var(--gap-xxl); }
 .stack > * + * { margin-top: var(--gap-md); }
