@@ -12,7 +12,7 @@ Prototipo Figma: https://www.figma.com/design/NkVs5ZgBsorCccGorKIkyo/Ivonne-Conz
 - Pubblicazione: Netlify (account di Ivonne), `netlify.toml` già presente (publish = `.`)
 
 ## Regole di lavoro (OBBLIGATORIE)
-1. Si lavora in locale, **un commit per ogni modifica**
+1. Si lavora in locale, **un solo commit alla fine di ogni richiesta** (non uno per singola modifica)
 2. **Push solo quando richiesto esplicitamente**
 3. **Mai usare account collegati ad Aperto Studio.** Prima di ogni operazione git/GitHub/Netlify verificare:
    - `git config user.email` → deve essere `aylaparisidesign@gmail.com` (già impostato a livello di repo)
