@@ -49,6 +49,7 @@
   --cell-target: 24;  /* lato desiderato della cella in px (letto dallo script in <head>) */
   --m: 1;
   --g: 1;
+  --grid-step: 3;     /* modulo visibile = 3 celle (72px a 1512): linee del quadrettato e inizio dei blocchi */
   /* Metriche Brockmann (per 1em): metà di (ascendente − discendente), per portare la base sulla linea */
   --font-baseline-shift: 0.356em;
   /* Movimento — dal riferimento "cambio sfondo": 1200 ms, GSAP power2.inOut (= cubica) */

@@ -87,25 +87,55 @@ const bgReady = (() => {
   });
 })();
 
-// Hero e bio: contenuto centrato in verticale ma su una riga del quadrettato,
-// sezione alta almeno quanto lo schermo e sempre un numero intero di celle
-const snapCenter = () => {
-  const u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')) || 24;
+// Aggancio al quadrettato visibile (moduli da --grid-step celle):
+// 1) la prima riga di ogni blocco di testo viene spinta in basso finché la sua base cade su una linea
+//    del modulo (le righe successive restano sul ritmo da una cella);
+// 2) hero e bio: alte almeno lo schermo, contenuto centrato ma spostato di moduli interi.
+const TEXT = '.h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .eyebrow, .cta';
+const snapLayout = () => {
+  const cs = getComputedStyle(document.documentElement);
+  const u = parseFloat(cs.getPropertyValue('--u')) || 24;
+  const mod = u * (parseFloat(cs.getPropertyValue('--grid-step')) || 3);
+  const blocks = [...document.querySelectorAll(`.page-wrapper > .section :is(${TEXT})`)].filter((el) =>
+    !el.classList.contains('button') && !el.parentElement.closest(TEXT) &&
+    // inizio di un blocco: nessun testo prima, oppure affiancato in una griglia (es. termine | descrizione)
+    (!el.previousElementSibling?.matches(TEXT) || getComputedStyle(el.parentElement).display === 'grid'));
+  blocks.forEach((el) => { el.style.paddingTop = ''; });
+  document.querySelectorAll('[data-snap-center]').forEach((sec) => { sec.style.paddingTop = sec.style.paddingBottom = ''; });
+  // Misure senza le animazioni d'entrata (transform), poi si ripristinano senza transizioni
+  const noMove = document.createElement('style'); noMove.textContent = '*{transform:none!important;transition:none!important}';
+  const noTrans = document.createElement('style'); noTrans.textContent = '*{transition:none!important}';
+  document.head.append(noTrans, noMove);
+  blocks.forEach((el) => {
+    if (!el.getClientRects().length) return; // nascosto (liste chiuse)
+    const sec = el.closest('.section');
+    const probe = document.createElement('span');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.prepend(probe);
+    // Hero e bio vengono poi spostate di moduli interi: si misura dall'inizio del contenuto
+    const origin = sec.getBoundingClientRect().top + (sec.matches('[data-snap-center]') ? parseFloat(getComputedStyle(sec).paddingTop) : 0);
+    const base = probe.getBoundingClientRect().top - origin;
+    probe.remove();
+    const push = Math.round((Math.ceil(base / mod - 0.01) * mod - base) / u) * u;
+    if (push > 0) el.style.paddingTop = `${push}px`;
+  });
   document.querySelectorAll('[data-snap-center]').forEach((sec) => {
-    sec.style.paddingTop = sec.style.paddingBottom = '';
     const minPad = parseFloat(getComputedStyle(sec).paddingTop);
     const h = Math.ceil(sec.firstElementChild.getBoundingClientRect().height / u - 0.01) * u;
-    const H = Math.max(Math.floor(innerHeight / u) * u, h + 2 * minPad);
-    const top = Math.round((H - h) / 2 / u) * u;
+    const H = Math.max(Math.floor(innerHeight / mod) * mod, h + 2 * minPad);
+    const top = Math.max(Math.floor(minPad / mod) * mod, Math.round((H - h) / 2 / mod) * mod);
     sec.style.paddingTop = `${top}px`;
-    sec.style.paddingBottom = `${H - h - top}px`;
+    sec.style.paddingBottom = `${Math.max(minPad, H - h - top)}px`;
   });
+  noMove.remove();
+  getComputedStyle(document.body).transform; // applica prima di riattivare le transizioni
+  noTrans.remove();
 };
-snapCenter();
-document.fonts.ready.then(snapCenter);
+snapLayout();
+document.fonts.ready.then(snapLayout);
 let snapRaf = 0;
-addEventListener('resize', () => { cancelAnimationFrame(snapRaf); snapRaf = requestAnimationFrame(snapCenter); });
-document.addEventListener('ic:expanded', snapCenter);
+addEventListener('resize', () => { cancelAnimationFrame(snapRaf); snapRaf = requestAnimationFrame(snapLayout); });
+document.addEventListener('ic:expanded', () => requestAnimationFrame(snapLayout));
 
 // Freccia fissa: stato in base alla sezione a metà schermo (entrambe le direzioni di scroll)
 (() => {

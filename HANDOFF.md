@@ -58,12 +58,12 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 ## Comportamenti (dai commenti sul prototipo)
 - **Temi**: Primitive → Palette (green, red, blue, peacock, grey; casuale a ogni refresh, mai uguale alla precedente; grey = cursor casuale tra gli altri 4) → Modes per sezione (Light/Dark/Accent). Script inline in `<head>`
 - **Cursor**: colore del cursore dei typewriter (confermato) e del cursore personalizzato desktop (cerchio pieno + cerchio esterno che si ingrandisce sui cliccabili; solo `hover:hover` + `pointer:fine`)
-- **Griglia = base del layout** (Figma non ne ha; celle da 24px confermate il 14/12/2026): quadrettato uniforme di celle quadrate ~24px (`--u`), linee singole. Lo script in `<head>` calcola `--n` celle che riempiono la larghezza e `--u` intero; avanzo centrato (`--gx`)
-  - Orizzontale: colonne = celle. Ogni blocco si dichiara in dodicesimi dell'area contenuti (`--from` / `--to`, compresi) e la formula in `base.css` lo arrotonda alle celle. Margine `--m` (1/2/4 celle) e gutter `--g` (1/1/2). `.subgrid` per passare le celle ai figli (footer)
-  - Verticale: interlinee = multiplo di cella più vicino all'interlinea Figma; spaziature in multipli di `--u`; niente più text-box-trim. La base di ogni riga di testo è spostata sulla linea più vicina (`translate`, metrica Brockmann in `--font-baseline-shift`). Testi inline dentro un testo hanno interlinea 0 per non rompere il ritmo. Filetti disegnati sul primo pixel della cella
-  - Hero e bio: alte almeno lo schermo in celle intere, contenuto centrato su una riga (`data-snap-center`, `main.js`)
-  - Visibile su ogni `.section` tranne `data-grid="off"` (bio, CV, footer); scorre con la pagina, origine in cima a ogni sezione
-  - Verifica fatta a 375 / 900 / 1512: tutti i testi con base sulla linea e bordo su una linea verticale
+- **Griglia = base del layout** (Figma non ne ha): celle da 24px (`--u`, confermate il 14/12/2026) per il ritmo dei testi; **quadrettato visibile a moduli da 3 celle** (72px a 1512, `--grid-step`). Lo script in `<head>` calcola `--n` celle che riempiono la larghezza e `--u` intero; avanzo centrato (`--gx`)
+  - Orizzontale: ogni blocco si dichiara in dodicesimi dell'area contenuti (`--from` / `--to`, compresi) e la formula in `base.css` arrotonda l'inizio ai moduli. Margine `--m` (1/2/4 celle) e gutter `--g` (1/1/2). Le linee verticali partono dal margine. `.subgrid` per passare le celle ai figli (footer)
+  - Interlinee: una cella per i testi piccoli, multipli del modulo per i grandi (h1 144, h2/h3 72 a 1512), così nessuna linea taglia le lettere. Base di ogni riga spostata sulla linea più vicina (`translate`, metrica Brockmann in `--font-baseline-shift`). Testi inline dentro un testo con interlinea 0
+  - Verticale: `snapLayout` in `main.js` spinge in basso la prima riga di ogni blocco (e dei testi affiancati in griglia) finché la base cade su una linea del modulo; hero e bio centrate di moduli interi. Ricalcolato a caricamento, font, resize e liste aperte
+  - Filetti disegnati sul primo pixel della cella. Quadrettato visibile su ogni `.section` tranne `data-grid="off"` (bio, CV, footer); scorre con la pagina, origine in cima a ogni sezione
+  - Verifica fatta a 375 / 900 / 1512 (anche con le liste aperte): ritmo, inizio dei blocchi e interlinee sul modulo; eccezioni volute: social e privacy allineati a destra/in fondo nel footer
 - **Sfondo**: body prende il Mode della sezione a metà schermo, dissolvenza 1200ms power2.inOut (dal riferimento cambio-sfondo). I contenuti di una sezione entrano solo a dissolvenza finita (`bgReady` in `main.js`)
 - **Bio**: almeno 100vh, contenuto centrato
 - **Freccia fissa**: `data-arrow` su ogni sezione (down / diagonal / hidden); About/CV espansi → torna ↓

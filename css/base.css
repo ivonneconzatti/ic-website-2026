@@ -13,11 +13,13 @@ html.lenis, html.lenis body { height: auto; }
 button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; }
 
 /* Tipografia — letter-spacing Figma in % → em (-3 = -0.03em).
-   Interlinea: il multiplo della cella più vicino all'interlinea Figma (--lr), mai meno di una cella.
-   Ogni riga occupa quindi un numero intero di celle e la base del testo viene spostata sulla linea
+   Ogni riga occupa un numero intero di celle e la base del testo viene spostata sulla linea
    più vicina della griglia (translate, non cambia l'impaginazione). */
 .h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .eyebrow, .cta {
-  --lh: max(var(--u), round(nearest, calc(var(--lr) * 1em), var(--u)));
+  /* Interlinea: una cella per i testi piccoli; per i grandi un multiplo del modulo (così ogni riga
+     resta appoggiata a una linea visibile e nessuna linea taglia le lettere). Mai sotto 0.9em. */
+  --mod: calc(var(--grid-step) * var(--u));
+  --lh: max(var(--u), round(nearest, calc(var(--lr) * 1em), var(--mod)), round(up, max(0px, 0.9em - var(--u)), var(--mod)));
   --bl: calc(var(--lh) / 2 + var(--font-baseline-shift));
   line-height: var(--lh);
   translate: 0 calc(round(nearest, var(--bl), var(--u)) - var(--bl));
@@ -55,9 +57,10 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .js-bg.bg-instant body { transition: none; }
 @media (prefers-reduced-motion: reduce) { .js-bg body { transition: none; } }
 
-/* Griglia: le colonne sono le celle del quadrettato (--n celle da --u, centrate).
-   Ogni blocco si dichiara in dodicesimi dell'area contenuti (--from / --to, compresi) e viene
-   arrotondato alle celle: inizia e finisce sempre su una linea verticale. */
+/* Griglia: le colonne sono celle da --u (ritmo dei testi, 24px); il quadrettato visibile ha moduli
+   da --grid-step celle (72px), a partire dal margine. Ogni blocco si dichiara in dodicesimi
+   dell'area contenuti (--from / --to, compresi) e viene arrotondato ai moduli: inizia sempre
+   su una linea del quadrettato. */
 .grid {
   --c: calc(var(--n) - 2 * var(--m) + var(--g)); /* area contenuti + un gutter */
   display: grid;
@@ -69,23 +72,23 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .grid > :where(:not(.subgrid)), .subgrid > * {
   --from: 1; --to: 12;
   grid-column:
-    calc(var(--m) + 1 + round(nearest, (var(--from) - 1) * var(--c) / 12, 1)) /
-    calc(var(--m) + 1 + round(nearest, var(--to) * var(--c) / 12, 1) - var(--g));
+    calc(var(--m) + 1 + var(--grid-step) * round(nearest, (var(--from) - 1) * var(--c) / 12 / var(--grid-step), 1)) /
+    calc(var(--m) + 1 + min(var(--grid-step) * round(nearest, var(--to) * var(--c) / 12 / var(--grid-step), 1), var(--c)) - var(--g));
 }
 
-/* Quadrettato visibile: linee singole ogni --u, orizzontali a tutta larghezza, a partire dall'alto
-   di ogni sezione (le sezioni hanno altezze intere in celle). Sta tra sfondo e testo; non su bio, CV,
+/* Quadrettato visibile: linee singole ogni modulo (--grid-step celle), verticali a partire dal margine,
+   orizzontali a tutta larghezza dall'alto di ogni sezione. Sta tra sfondo e testo; non su bio, CV,
    footer (data-grid="off"). Il colore segue il Mode con la stessa dissolvenza dello sfondo. */
 .section { isolation: isolate; }
 .section:not([data-grid="off"])::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-color: color-mix(in srgb, var(--color-text-primary) calc(var(--grid-line-opacity) * 100%), transparent);
   -webkit-mask:
-    linear-gradient(to right, #000 0 1px, transparent 1px) var(--gx) 0 / var(--u) 100% repeat-x,
-    linear-gradient(to bottom, #000 0 1px, transparent 1px) 0 0 / 100% var(--u) repeat-y;
+    linear-gradient(to right, #000 0 1px, transparent 1px) calc(var(--gx) + var(--m) * var(--u)) 0 / calc(var(--grid-step) * var(--u)) 100% repeat-x,
+    linear-gradient(to bottom, #000 0 1px, transparent 1px) 0 0 / 100% calc(var(--grid-step) * var(--u)) repeat-y;
   mask:
-    linear-gradient(to right, #000 0 1px, transparent 1px) var(--gx) 0 / var(--u) 100% repeat-x,
-    linear-gradient(to bottom, #000 0 1px, transparent 1px) 0 0 / 100% var(--u) repeat-y;
+    linear-gradient(to right, #000 0 1px, transparent 1px) calc(var(--gx) + var(--m) * var(--u)) 0 / calc(var(--grid-step) * var(--u)) 100% repeat-x,
+    linear-gradient(to bottom, #000 0 1px, transparent 1px) 0 0 / 100% calc(var(--grid-step) * var(--u)) repeat-y;
   transition: background-color var(--bg-fade-duration) var(--ease-power2-inout);
 }
 .theme-light { --grid-line-opacity: var(--grid-line-opacity-light); }

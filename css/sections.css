@@ -70,7 +70,7 @@
 /* Valori: col 3–10; termine e descrizione a metà, sulla cella */
 @media (min-width: 1200px) { .values-wrap { --from: 3; --to: 10; } }
 .values__item {
-  display: grid; grid-template-columns: round(down, 50%, var(--u)) 1fr; align-items: start;
+  display: grid; grid-template-columns: round(down, 50%, calc(var(--grid-step) * var(--u))) 1fr; align-items: start;
   padding-block: var(--u);
 }
 /* Filetti: disegnati sul primo pixel della cella, cioè esattamente su una linea della griglia,
@@ -130,7 +130,7 @@
 .contacts { row-gap: calc(2 * var(--u)); margin-top: calc(4 * var(--u)); }
 .social-links a + a { margin-left: calc(2 * var(--u) / 3); }
 .contacts .h3 { display: block; overflow-wrap: anywhere; }
-.contacts--bottom { align-items: end; }
+.contacts--bottom { align-items: end; } /* privacy in fondo, sul ritmo dell'ultima riga dell'indirizzo */
 .contacts a:hover { text-decoration: underline; }
 .contacts--bottom .body-sm span { margin-left: var(--u); }
 address { font-style: normal; }
