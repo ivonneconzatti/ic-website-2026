@@ -47,10 +47,11 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .theme-light, .theme-dark, .theme-accent { background: var(--color-bg); color: var(--color-text-primary); }
 
 /* Dissolvenza sfondo (js/main.js): il body prende il Mode della sezione a metà schermo;
-   le sezioni Light/Dark diventano trasparenti ed ereditano. Il footer (Accent) resta pieno. */
+   le sezioni Light/Dark diventano trasparenti ed ereditano. Il footer (Accent) e le sezioni
+   data-bg="solid" (About e CV: scure subito, senza dissolvenza da Valori) restano piene. */
 .js-bg body { transition: background-color var(--bg-fade-duration) var(--ease-power2-inout), color var(--bg-fade-duration) var(--ease-power2-inout); }
-.js-bg .page-wrapper > .theme-light,
-.js-bg .page-wrapper > .theme-dark {
+.js-bg .page-wrapper > .theme-light:not([data-bg="solid"]),
+.js-bg .page-wrapper > .theme-dark:not([data-bg="solid"]) {
   background: transparent; color: inherit;
   --color-text-primary: inherit; --color-text-secondary: inherit; --color-bg: inherit; --color-accent: inherit;
 }

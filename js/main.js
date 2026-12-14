@@ -51,7 +51,7 @@ document.querySelectorAll('[data-collapsible]').forEach((list) => {
 // bgReady(el): si risolve quando lo sfondo della sezione di el è arrivato (dissolvenza finita),
 // così il contenuto appare solo a sfondo cambiato.
 const bgReady = (() => {
-  const sectionSel = '.page-wrapper > .theme-light, .page-wrapper > .theme-dark';
+  const sectionSel = '.page-wrapper > :is(.theme-light, .theme-dark):not([data-bg="solid"])';
   const sections = [...document.querySelectorAll(sectionSel)];
   if (!sections.length || !('IntersectionObserver' in window)) return () => Promise.resolve();
   const root = document.documentElement;
@@ -96,10 +96,15 @@ const snapLayout = () => {
   const cs = getComputedStyle(document.documentElement);
   const u = parseFloat(cs.getPropertyValue('--u')) || 24;
   const mod = u * (parseFloat(cs.getPropertyValue('--grid-step')) || 3);
-  const blocks = [...document.querySelectorAll(`.page-wrapper > .section :is(${TEXT})`)].filter((el) =>
-    !el.classList.contains('button') && !el.parentElement.closest(TEXT) &&
-    // inizio di un blocco: nessun testo prima, oppure affiancato in una griglia (es. termine | descrizione)
-    (!el.previousElementSibling?.matches(TEXT) || getComputedStyle(el.parentElement).display === 'grid'));
+  const big = (el) => el && parseFloat(getComputedStyle(el).lineHeight) >= mod - 0.5; // interlinea da modulo
+  const blocks = [...document.querySelectorAll(`.page-wrapper > .section :is(${TEXT})`)].filter((el) => {
+    if (el.classList.contains('button') || el.parentElement.closest(TEXT)) return false;
+    const prev = el.previousElementSibling;
+    // si aggancia: l'inizio di un blocco, ogni testo grande (tutte le sue righe stanno sulle linee),
+    // il testo subito dopo un testo grande, i testi affiancati in griglia (es. termine | descrizione).
+    // Testi piccoli consecutivi restano sul ritmo da una cella.
+    return !prev?.matches(TEXT) || big(el) || big(prev) || getComputedStyle(el.parentElement).display === 'grid';
+  });
   blocks.forEach((el) => { el.style.paddingTop = ''; });
   document.querySelectorAll('[data-snap-center]').forEach((sec) => { sec.style.paddingTop = sec.style.paddingBottom = ''; });
   // Misure senza le animazioni d'entrata (transform), poi si ripristinano senza transizioni
