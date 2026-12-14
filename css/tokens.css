@@ -21,9 +21,16 @@
   --color-accent: var(--palette-accent);
   --color-cursor: var(--palette-cursor);
 
-  /* Gap */
-  --gap-xxs: 8px;  --gap-xs: 16px; --gap-sm: 24px; --gap-md: 32px;
-  --gap-lg: 48px;  --gap-xl: 96px; --gap-xxl: 192px;
+  /* Gap — stessi nomi di Figma, valori agganciati alla griglia (vedi --u e --grid-step sotto).
+     Ogni token è la distanza minima: snapLayout poi porta l'inizio del blocco sulla linea del modulo.
+     Tra parentesi: valore in Figma → valore a 1512. */
+  --gap-xxs: calc(var(--u) / 3);            /* 8 → 8   solo in orizzontale (tra parole) */
+  --gap-xs:  calc(var(--u) * 2 / 3);        /* 16 → 16 solo in orizzontale */
+  --gap-sm:  var(--u);                      /* 24 → 24 una cella: dentro un blocco */
+  --gap-md:  var(--u);                      /* 32 → 24 una cella */
+  --gap-lg:  calc(2 * var(--u));            /* 48 → 48 due celle */
+  --gap-xl:  calc(var(--grid-step) * var(--u));      /* 96 → 72  un modulo: tra blocchi */
+  --gap-xxl: calc(3 * var(--grid-step) * var(--u));  /* 192 → 216 tre moduli: sezioni */
 
   /* Font — Brockmann, vedi fonts.css */
   --font-base: "Brockmann", "Helvetica Neue", Arial, sans-serif;
@@ -42,7 +49,7 @@
   /* Griglia (proposta, non da Figma): quadrettato uniforme, base di tutto il layout.
      --u = lato della cella (~24px), --n = celle in larghezza: calcolati in <head> dalla larghezza
      della finestra (valori qui = ripiego senza JS). --gx = avanzo centrato ai lati.
-     Margine (--m) e gutter (--g) in celle. Interlinee e spaziature verticali sono multipli di --u. */
+     Margine (--m) e gutter (--g) in celle. Interlinee e gap sono multipli di --u o del modulo. */
   --u: 24px;
   --n: 16;
   --gx: 0px;

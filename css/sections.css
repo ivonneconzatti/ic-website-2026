@@ -2,12 +2,12 @@
    spaziature verticali in multipli di --u, così ogni blocco parte da una linea del quadrettato. */
 
 /* Header e freccia: a una cella dal bordo */
-.site-header { position: fixed; inset: 0 0 auto; padding: var(--u) calc(var(--gx) + var(--u)); z-index: 10; mix-blend-mode: difference; color: #fff; }
+.site-header { position: fixed; inset: 0 0 auto; padding: var(--gap-sm) calc(var(--gx) + var(--gap-sm)); z-index: 10; mix-blend-mode: difference; color: #fff; }
 
 /* Freccia fissa in basso a destra: down = ↓ · diagonal = ↘ (↓ ruotata di 45°) · hidden.
    Lista About/CV espansa → torna ↓ */
 .sticky-arrow {
-  position: fixed; right: calc(var(--gx) + var(--u)); bottom: var(--u); z-index: 10;
+  position: fixed; right: calc(var(--gx) + var(--gap-sm)); bottom: var(--gap-sm); z-index: 10;
   width: calc(4 * var(--u)); height: calc(4 * var(--u)); color: var(--color-accent); pointer-events: none;
   opacity: 0; transform: translateY(calc(var(--u) / 2));
   transition: opacity var(--arrow-duration) var(--ease-power2-inout), transform var(--arrow-duration) var(--ease-power2-inout);
@@ -25,8 +25,8 @@
 @media (min-width: 1200px) { .hero__content { --from: 2; --to: 12; } }
 
 /* Approccio: titoli col 2–12 (il secondo allineato a destra), paragrafi 2–6 e 7–11 */
-.approach__text { margin-top: calc(2 * var(--u)); }
-.approach__head--right { margin-top: calc(8 * var(--u)); text-align: right; }
+.approach__text { margin-top: 0; } /* il paragrafo si appoggia alla linea subito sotto il titolo */
+.approach__head--right { margin-top: var(--gap-xxl); text-align: right; }
 .approach__text--right { text-align: right; }
 @media (min-width: 768px) {
   .approach__text { --from: 1; --to: 7; }
@@ -55,7 +55,7 @@
 .slider__page { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 2fr 1fr; height: 100%; }
 .slider__item { height: 100%; overflow: hidden; }
 .slider__item img { width: 100%; height: 100%; object-fit: cover; }
-.slider__dots { position: absolute; left: 0; right: 0; bottom: var(--u); display: flex; justify-content: center; gap: calc(var(--u) / 3); }
+.slider__dots { position: absolute; left: 0; right: 0; bottom: var(--gap-sm); display: flex; justify-content: center; gap: var(--gap-xxs); }
 .slider__dots:empty { display: none; }
 .slider__dot { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
 .slider__dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-white); opacity: 0.6; transition: opacity 200ms, background-color 200ms; }
@@ -71,7 +71,7 @@
 @media (min-width: 1200px) { .values-wrap { --from: 3; --to: 10; } }
 .values__item {
   display: grid; grid-template-columns: round(down, 50%, calc(var(--grid-step) * var(--u))) 1fr; align-items: start;
-  padding-block: var(--u);
+  padding-block: var(--gap-sm);
 }
 /* Filetti: disegnati sul primo pixel della cella, cioè esattamente su una linea della griglia,
    senza spostare l'impaginazione */
@@ -84,37 +84,37 @@
 
 /* About + portfolio */
 .about-text { font-style: italic; }
-.about-text p + p { margin-top: var(--u); } /* una riga vuota, come in Figma */
+.about-text p + p { margin-top: var(--gap-sm); } /* una riga vuota, come in Figma */
 .portfolio { position: relative; }
-.portfolio__item { --rule: var(--color-text-secondary); padding-block: var(--u); }
+.portfolio__item { --rule: var(--color-text-secondary); padding-block: var(--gap-sm); }
 .portfolio::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--color-text-secondary); }
 .portfolio__item:first-child { padding-top: 0; }
-.portfolio__info > * + * { margin-left: calc(var(--u) / 3); }
-.cta { margin-top: var(--u); }
+.portfolio__info > * + * { margin-left: var(--gap-xxs); }
+.cta { margin-top: var(--gap-sm); }
 /* About col 1–6, portfolio col 7–12 */
-.about__text-col + .col-portfolio { margin-top: calc(4 * var(--u)); }
+.about__text-col + .col-portfolio { margin-top: var(--gap-xl); }
 @media (min-width: 768px) {
   .about__text-col { --from: 1; --to: 6; }
   .col-portfolio { --from: 7; --to: 12; }
   .about__text-col + .col-portfolio { margin-top: 0; }
   /* Figma: colonna portfolio justify-between → CTA in fondo, allineato al testo about */
   .col-portfolio { display: flex; flex-direction: column; align-items: flex-start; }
-  .col-portfolio .portfolio { width: 100%; margin-bottom: var(--u); }
+  .col-portfolio .portfolio { width: 100%; margin-bottom: var(--gap-sm); }
   .col-portfolio .cta { margin-top: auto; }
 }
 [data-collapsible] > .is-hidden { display: none; }
 
 /* CV */
-.cv-item .eyebrow { margin-bottom: var(--u); }
+.cv-item .eyebrow { margin-bottom: var(--gap-sm); }
 .button {
-  display: flex; align-items: center; width: fit-content; height: calc(2 * var(--u)); padding-inline: var(--u);
+  display: flex; align-items: center; width: fit-content; height: calc(2 * var(--u)); padding-inline: var(--gap-sm);
   line-height: 1; translate: none; border-radius: 999px; background: var(--color-accent); color: var(--color-bg);
 }
-.cv-item > .button { margin-top: var(--u); }
-.info-list .text-secondary:first-child { margin-right: calc(var(--u) / 3); }
-.teaching li + li { margin-top: var(--u); }
+.cv-item > .button { margin-top: var(--gap-sm); }
+.info-list .text-secondary:first-child { margin-right: var(--gap-xxs); }
+.teaching li + li { margin-top: var(--gap-sm); }
 /* CV: col 1–4 / 5–8 / 9–12; tablet metà + metà e la terza a capo */
-.cv-grid { row-gap: calc(4 * var(--u)); }
+.cv-grid { row-gap: var(--gap-xl); }
 @media (min-width: 768px) {
   .cv-grid > :nth-child(odd) { --from: 1; --to: 6; }
   .cv-grid > :nth-child(even) { --from: 7; --to: 12; }
@@ -126,15 +126,15 @@
 }
 
 /* Contatti */
-.section--contacts { padding-block: calc(4 * var(--u)); }
-.contacts { row-gap: calc(2 * var(--u)); margin-top: calc(4 * var(--u)); }
-.social-links a + a { margin-left: calc(2 * var(--u) / 3); }
+.section--contacts { padding-block: var(--gap-xl); }
+.contacts { row-gap: var(--gap-lg); margin-top: var(--gap-xl); }
+.social-links a + a { margin-left: var(--gap-xs); }
 .contacts .h3 { display: block; overflow-wrap: anywhere; }
 .contacts--bottom { align-items: end; } /* privacy in fondo, sul ritmo dell'ultima riga dell'indirizzo */
 .contacts a:hover { text-decoration: underline; }
-.contacts--bottom .body-sm span { margin-left: var(--u); }
+.contacts--bottom .body-sm span { margin-left: var(--gap-sm); }
 address { font-style: normal; }
-address > .h3 + * { margin-top: var(--u); }
+address > .h3 + * { margin-top: var(--gap-sm); }
 /* tel 1–3, email 5–9, social 11–12 a destra; ufficio 1–4, privacy 7–12 a destra */
 @media (min-width: 768px) {
   .contacts > :nth-child(odd) { --from: 1; --to: 6; }
@@ -150,10 +150,10 @@ address > .h3 + * { margin-top: var(--u); }
 }
 
 /* Pagina privacy e cookie policy */
-.section--legal-head { padding-bottom: calc(4 * var(--u)); }
+.section--legal-head { padding-bottom: var(--gap-xl); }
 .section--legal { padding-top: 0; }
-.legal > * + * { margin-top: var(--u); }
-.legal > .h4 { margin-top: calc(2 * var(--u)); }
+.legal > * + * { margin-top: var(--gap-sm); }
+.legal > .h4 { margin-top: var(--gap-lg); }
 .legal a { text-decoration: underline; text-underline-offset: 0.15em; }
 .legal__list li { padding-left: 1em; text-indent: -1em; }
 .legal__list li::before { content: "– "; }

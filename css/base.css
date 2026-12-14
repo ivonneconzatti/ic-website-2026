@@ -31,7 +31,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .body-lg { --lr: 1.4; font-size: var(--fs-body-lg); letter-spacing: -0.01em; }
 .body { --lr: 1.4; font-size: var(--fs-body); letter-spacing: -0.01em; }
 .body-sm { --lr: 1.4; font-size: var(--fs-body-sm); letter-spacing: -0.01em; }
-.eyebrow { --lr: 1.4; font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: -0.01em; color: var(--color-accent); margin-bottom: var(--u); }
+.eyebrow { --lr: 1.4; font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: -0.01em; color: var(--color-accent); margin-bottom: var(--gap-sm); }
 .cta { --lr: 1.4; font-size: var(--fs-cta); font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
 /* Testi dentro un testo (es. "Rovereto" in piccolo): non allargano la riga, così il ritmo resta intero */
 :is(.h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .eyebrow, .cta) :is(span, strong, a, em) { line-height: 0; }
@@ -97,9 +97,9 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .js-bg.bg-instant .section::before { transition: none; }
 @media (prefers-reduced-motion: reduce) { .section::before { transition: none; } }
 
-.section { position: relative; padding-block: calc(8 * var(--u)); }
-.stack > * + * { margin-top: var(--u); }
-.stack-lg > * + * { margin-top: calc(4 * var(--u)); }
+.section { position: relative; padding-block: var(--gap-xxl); }
+.stack > * + * { margin-top: var(--gap-sm); }
+.stack-lg > * + * { margin-top: var(--gap-xl); }
 @media (max-width: 767px) {
-  .section { padding-block: calc(4 * var(--u)); }
+  .section { padding-block: var(--gap-xl); }
 }
