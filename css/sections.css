@@ -172,6 +172,9 @@
 /* Telefono ed email sono blocchi alti quanto l'interlinea: linea poco sotto la base, larga quanto il testo */
 .contacts a.h3 { width: fit-content; --ul-y: calc(var(--bl) + 0.12em); }
 .contacts a:hover, .contacts a:focus-visible { background-position: left var(--ul-y); background-size: 100% var(--ul-w); }
+/* Spessore: telefono ed email 2px, social 1.5px, privacy 1px */
+.social-links a { --ul-w: 1.5px; }
+.contacts--bottom a { --ul-w: 1px; }
 .contacts--bottom .body-sm span { margin-left: var(--gap-sm); }
 address { font-style: normal; }
 address > .h3 + * { margin-top: var(--gap-sm); }
