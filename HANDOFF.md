@@ -67,7 +67,8 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
   - Verifica fatta a 375 / 390 / 820 / 900 / 1180 / 1512 (anche con le liste aperte): ritmo, inizio dei blocchi e interlinee sul modulo; eccezioni volute: social e privacy allineati a destra/in fondo nel footer
 - **Sfondo**: About e CV hanno lo sfondo scuro pieno (`data-bg="solid"`), senza dissolvenza da Valori. Per le altre sezioni il body prende il Mode della sezione a metà schermo, dissolvenza 1200ms power2.inOut (dal riferimento cambio-sfondo). I contenuti di una sezione entrano solo a dissolvenza finita (`bgReady` in `main.js`)
 - **Bio**: almeno 100vh, contenuto centrato
-- **Freccia fissa**: `data-arrow` su ogni sezione (down / diagonal / hidden); About/CV espansi → torna ↓
+- **Freccia fissa**: `data-arrow` su ogni sezione (down / diagonal / hidden); About/CV espansi → torna ↓. Lo stato è quello della sezione sotto l'ultimo pixel della freccia (non più la sezione a metà schermo): cambia o scompare appena il bordo della sezione successiva la raggiunge
+- **Cursore sul footer** (sfondo Accent): bianco, anche il cursore del typewriter (`.theme-accent` / `.cursor-on-accent`)
 - **Entrate**: titoli con GSAP SplitText (`data-split`: righe che salgono da una maschera, poi HTML ripristinato), `.reveal`, `data-stagger`; typewriter hero (solo ultima parola, sempre su una riga sua; parole definitive di Ivonne in `CONFIG.heroWords`, senza quelle già fisse nel titolo) e titolo footer → poi contatti
 - **Smooth scroll**: Lenis sincronizzato al ticker GSAP (`CONFIG.scrollLerp`)
 - **Librerie da CDN jsDelivr, versioni fisse**: gsap 3.15.1 (+ SplitText), lenis 1.3.30. Se il CDN non risponde i titoli compaiono senza animazione e lo scroll è quello nativo

@@ -56,5 +56,7 @@
     width var(--cursor-duration) var(--ease-power2-out), height var(--cursor-duration) var(--ease-power2-out);
 }
 .cursor-visible .cursor-dot, .cursor-visible .cursor-ring { opacity: 1; }
+/* Sopra lo sfondo Accent (footer) il colore Cursor non si vedrebbe: bianco */
+.theme-accent, .cursor-on-accent .cursor-dot, .cursor-on-accent .cursor-ring { --color-cursor: var(--c-white); }
 .cursor-hover .cursor-ring { width: var(--cursor-ring-hover); height: var(--cursor-ring-hover); }
 @media (prefers-reduced-motion: reduce) { .cursor-dot, .cursor-ring { transition: none; } }

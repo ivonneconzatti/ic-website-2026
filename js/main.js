@@ -188,23 +188,27 @@ let snapRaf = 0;
 addEventListener('resize', () => { cancelAnimationFrame(snapRaf); snapRaf = requestAnimationFrame(snapLayout); });
 document.addEventListener('ic:expanded', () => requestAnimationFrame(snapLayout));
 
-// Freccia fissa: stato in base alla sezione a metà schermo (entrambe le direzioni di scroll)
+// Freccia fissa: stato della sezione su cui si trova la freccia. Cambia (o scompare) appena il suo
+// ultimo pixel in basso entra nella sezione successiva; in entrambe le direzioni di scroll.
 (() => {
   const arrow = document.querySelector('.sticky-arrow');
   const sections = [...document.querySelectorAll('section[data-arrow], footer[data-arrow]')];
-  if (!arrow || !sections.length || !('IntersectionObserver' in window)) return;
-  let active = null;
+  if (!arrow || !sections.length) return;
+  let raf = 0;
   const update = () => {
+    raf = 0;
+    const y = innerHeight - parseFloat(getComputedStyle(arrow).bottom) - 1; // ultimo pixel della freccia
+    const active = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
     if (!active) return;
     let state = active.dataset.arrow;
     if (state === 'diagonal' && active.classList.contains('is-expanded')) state = 'down';
     arrow.dataset.state = state;
   };
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { active = e.target; update(); } });
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  sections.forEach((s) => io.observe(s));
-  document.addEventListener('ic:expanded', update);
+  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  document.addEventListener('ic:expanded', queue);
+  update();
 })();
 
 // Titoli: GSAP SplitText divide in righe, ogni riga sale da dietro una maschera; poi si ripristina l'HTML
@@ -444,7 +448,10 @@ async function footerTypewriter(h2) {
     dot.style.transform = `translate(${mx}px, ${my}px)`;
     root.classList.add('cursor-visible');
   }, { passive: true });
-  document.addEventListener('pointerover', (e) => root.classList.toggle('cursor-hover', !!e.target.closest?.(clickable)));
+  document.addEventListener('pointerover', (e) => {
+    root.classList.toggle('cursor-hover', !!e.target.closest?.(clickable));
+    root.classList.toggle('cursor-on-accent', !!e.target.closest?.('.theme-accent')); // footer: cursore bianco
+  });
   root.addEventListener('mouseleave', () => root.classList.remove('cursor-visible'));
   const loop = () => {
     rx += (mx - rx) * follow; ry += (my - ry) * follow;
