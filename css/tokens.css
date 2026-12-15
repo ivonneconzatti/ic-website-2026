@@ -73,6 +73,7 @@
   --slider-duration: 1000ms;  /* scorrimento di un gruppo */
   --parallax-range: 0.12;     /* spostamento massimo: 12% dell'altezza (slider e foto grande) */
   --rule-duration: 1200ms;    /* filetti dei valori che crescono da sinistra (proposta, non da Figma) */
+  --underline-duration: 400ms; /* sottolineatura dei link al passaggio del mouse (proposta) */
   --cursor-dot: 8px;          /* cursore desktop: cerchio pieno */
   --cursor-ring: 32px;        /* cerchio esterno (solo bordo) */
   --cursor-ring-hover: 64px;  /* cerchio esterno sopra elementi cliccabili */

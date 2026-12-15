@@ -85,9 +85,10 @@
 .about-text { font-style: italic; }
 .about-text p + p { margin-top: var(--gap-sm); } /* una riga vuota, come in Figma */
 .portfolio { position: relative; }
-/* Ogni progetto: stessa distanza sopra e sotto (2 celle), alto 2 moduli → ogni titolo cade su una linea.
-   Il primo parte dall'occhiello (la distanza la dà l'aggancio al modulo), l'ultimo senza filetto sotto. */
-.portfolio__item { --rule: var(--color-text-secondary); padding-block: var(--gap-lg); }
+/* Ogni progetto alto 4 celle (titoli sul ritmo da una cella; la sezione non mostra il quadrettato).
+   Sopra ¾ e sotto 1¼ di cella: a occhio la stessa distanza (sopra conta lo spazio fino alle maiuscole,
+   sotto quello dalla base). Il primo parte dall'occhiello, l'ultimo senza filetto sotto. */
+.portfolio__item { --rule: var(--color-text-secondary); padding-block: calc(var(--u) * 0.75) calc(var(--u) * 1.25); }
 .portfolio__item:first-child { padding-top: 0; }
 .portfolio__item:last-child { padding-bottom: 0; }
 .portfolio__info > * + * { margin-left: var(--gap-xxs); }
@@ -132,7 +133,15 @@
 .social-links a + a { margin-left: var(--gap-xs); }
 .contacts .h3 { display: block; overflow-wrap: anywhere; }
 .contacts--bottom { align-items: end; } /* privacy in fondo, sul ritmo dell'ultima riga dell'indirizzo */
-.contacts a:hover { text-decoration: underline; }
+/* Sottolineatura al passaggio del mouse: cresce da sinistra a destra, si ritira verso destra */
+.contacts a {
+  --ul-y: 100%; /* link in riga: sotto il testo */
+  background: linear-gradient(currentColor, currentColor) right var(--ul-y) / 0% 1px no-repeat;
+  transition: background-size var(--underline-duration) var(--ease-power2-inout);
+}
+/* Telefono ed email sono blocchi alti quanto l'interlinea: linea poco sotto la base, larga quanto il testo */
+.contacts a.h3 { width: fit-content; --ul-y: calc(var(--bl) + 0.12em); }
+.contacts a:hover, .contacts a:focus-visible { background-position: left var(--ul-y); background-size: 100% 1px; }
 .contacts--bottom .body-sm span { margin-left: var(--gap-sm); }
 address { font-style: normal; }
 address > .h3 + * { margin-top: var(--gap-sm); }

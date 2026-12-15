@@ -71,11 +71,12 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 - **Entrate**: titoli con GSAP SplitText (`data-split`: righe che salgono da una maschera, poi HTML ripristinato), `.reveal`, `data-stagger`; typewriter hero (solo ultima parola, sempre su una riga sua; segnaposto in `CONFIG.heroWords`) e titolo footer → poi contatti
 - **Smooth scroll**: Lenis sincronizzato al ticker GSAP (`CONFIG.scrollLerp`)
 - **Librerie da CDN jsDelivr, versioni fisse**: gsap 3.15.1 (+ SplitText), lenis 1.3.30. Se il CDN non risponde i titoli compaiono senza animazione e lo scroll è quello nativo
-- **Slider**: foto elencate nell'HTML (un sito statico non può leggere la cartella), mescolate, gruppi da 3 / 1 su mobile
+- **Slider**: foto elencate nell'HTML (un sito statico non può leggere la cartella), gruppi da 3 / 1 su mobile, ad anello infinito (copie del primo e dell'ultimo gruppo ai lati; i pallini scelgono la via più breve). Ordine: mescolato a ogni visita evitando vicine o nella stessa schermata le foto dello stesso `data-gruppo` ("progetto/soggetto"); `data-ordine="fisso"` sulla sezione per usare l'ordine dell'HTML
 - **Parallasse**: slider e foto grande, `--parallax-range`
 - **Slider e foto grande** alti il 70% dello schermo (arrotondato alla cella). Pallini ravvicinati, quello attivo nel colore Cursor; swipe su tablet/mobile (oltre 40px in orizzontale)
 - **Valori**: i filetti crescono da sinistra a destra all'entrata (`--rule-duration`)
-- **Portfolio**: ogni progetto 2 celle sopra e sotto (alto 2 moduli, titoli sulle linee); il primo parte dall'occhiello, l'ultimo senza filetto
+- **Portfolio**: ogni progetto alto 4 celle, ¾ di cella sopra e 1¼ sotto (a occhio uguali). Lista a ritmo di cella (`data-rhythm="cell"`: si aggancia al modulo solo il primo progetto; la sezione non mostra il quadrettato). Il primo parte dall'occhiello, l'ultimo senza filetto
+- **Link al passaggio del mouse** (footer): sottolineatura che cresce da sinistra, `--underline-duration`
 - **body-sm**: 14px (Figma 13, aumentato su richiesta)
 - **privacy.html**: pagina d'appoggio, testo da far verificare (P.IVA da inserire; cita Netlify come hosting)
 - Valori non da Figma: `tokens.css` (sezione movimento) e `CONFIG` in `js/main.js`

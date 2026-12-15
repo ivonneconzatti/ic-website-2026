@@ -103,6 +103,9 @@ const snapLayout = () => {
     // si aggancia: l'inizio di un blocco, ogni testo grande (tutte le sue righe stanno sulle linee),
     // il testo subito dopo un testo grande, i testi affiancati in griglia (es. termine | descrizione).
     // Testi piccoli consecutivi restano sul ritmo da una cella.
+    // Liste a ritmo di cella (data-rhythm="cell"): si aggancia solo il primo elemento
+    const row = el.closest('[data-rhythm="cell"] > *');
+    if (row && row.previousElementSibling) return false;
     return !prev?.matches(TEXT) || big(el) || big(prev) || getComputedStyle(el.parentElement).display === 'grid';
   });
   blocks.forEach((el) => { el.style.paddingTop = ''; });
@@ -227,35 +230,73 @@ async function footerTypewriter(h2) {
   });
 })();
 
-// Slider: foto mescolate, gruppi da tre (uno su mobile) che entrano da destra, pallini, pausa al passaggio del mouse
+// Slider: gruppi da tre (uno su mobile) ad anello infinito, pallini, swipe, pausa al passaggio del mouse.
+// Ordine: mescolato a ogni visita evitando vicine le foto simili (data-gruppo "progetto/soggetto"),
+// oppure quello dell'HTML con data-ordine="fisso".
 (() => {
   const slider = document.querySelector('.slider');
   if (!slider) return;
   const track = slider.querySelector('.slider__track');
   const dotsWrap = slider.querySelector('.slider__dots');
-  const items = [...track.querySelectorAll('.slider__item')];
-  for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+  let items = [...track.querySelectorAll('.slider__item')];
   const mqDesktop = window.matchMedia('(min-width: 768px)');
-  let pages = 0, index = 0, timer = null, paused = false;
 
+  // Punteggio di un ordine (in anello): stesso gruppo vicino o nella stessa schermata da tre = grave,
+  // stesso progetto vicino o nella stessa schermata = lieve (così i progetti si distribuiscono). Si tiene il migliore fra molti mescolamenti casuali.
+  const score = (list) => {
+    const g = list.map((el) => el.dataset.gruppo || ''), p = g.map((x) => x.split('/')[0]);
+    let s = 0;
+    for (let i = 0; i < g.length; i++) {
+      const j = (i + 1) % g.length, k = (i + 2) % g.length;
+      if (g[i] && g[i] === g[j]) s += 100;
+      if (p[i] && p[i] === p[j]) s += 1;
+      if (i % 3 === 0) { // schermata da tre: prima e terza foto
+        if (g[i] && g[i] === g[k]) s += 50;
+        if (p[i] && p[i] === p[k]) s += 1;
+      }
+    }
+    return s;
+  };
+  if (slider.dataset.ordine !== 'fisso') {
+    let best = items, bestScore = Infinity;
+    for (let t = 0; t < 400 && bestScore > 0; t++) {
+      const c = [...items];
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      const sc = score(c);
+      if (sc < bestScore) { best = c; bestScore = sc; }
+    }
+    items = best;
+  }
+
+  // Anello: [copia dell'ultimo gruppo] gruppi… [copia del primo]. index va da -1 a pages;
+  // arrivati su una copia si salta senza animazione al gruppo vero.
+  let pages = 0, index = 0, timer = null, paused = false;
+  const mod = (i) => ((i % pages) + pages) % pages;
   const go = (i, instant = false) => {
     track.classList.toggle('is-instant', instant);
     index = i;
-    track.style.transform = `translateX(${-100 * index}%)`;
-    dotsWrap.querySelectorAll('.slider__dot').forEach((d, k) => d.setAttribute('aria-current', String(k === index % pages)));
+    track.style.transform = `translateX(${-100 * (index + 1)}%)`;
+    dotsWrap.querySelectorAll('.slider__dot').forEach((d, k) => d.setAttribute('aria-current', String(k === mod(index))));
+    if (instant) void track.offsetWidth; // applica subito, prima di un'eventuale animazione
   };
-  // Dopo l'ultimo gruppo si passa alla copia del primo, poi si torna all'originale senza animazione:
-  // così il gruppo successivo entra sempre da destra
   track.addEventListener('transitionend', (e) => {
-    if (e.target === track && index === pages) go(0, true);
+    if (e.target !== track) return;
+    if (index >= pages || index < 0) go(mod(index), true);
   });
-  const next = () => { if (pages > 1) go(index + 1, reducedMotion); };
-  // Indietro dal primo gruppo: salto senza animazione sulla copia in fondo, poi si scorre al precedente
-  const prev = () => {
+  // Verso un gruppo qualsiasi per la via più breve (anche attraverso la fine dell'anello)
+  const goTo = (k) => {
     if (pages < 2) return;
-    if (index === 0) { go(pages, true); void track.offsetWidth; }
-    go(index - 1, reducedMotion);
+    if (index >= pages || index < 0) go(mod(index), true);
+    let d = k - index;
+    if (d > pages / 2) d -= pages;
+    if (d < -pages / 2) d += pages;
+    let target = index + d;
+    if (target < -1) { go(index + pages, true); target += pages; }
+    if (target > pages) { go(index - pages, true); target -= pages; }
+    go(target, reducedMotion);
   };
+  const next = () => goTo(mod(index) + 1 === pages ? pages : mod(index) + 1);
+  const prev = () => goTo(mod(index) === 0 ? -1 : mod(index) - 1);
   const schedule = () => {
     clearInterval(timer);
     if (pages > 1 && !paused && !reducedMotion) timer = setInterval(next, CONFIG.sliderInterval);
@@ -270,13 +311,17 @@ async function footerTypewriter(h2) {
     for (let k = 0; lastGroup.length < per && groups.length > 1; k++) lastGroup.push(items[k].cloneNode(true));
     pages = groups.length;
     const pageEls = groups.map((g) => { const p = document.createElement('div'); p.className = 'slider__page'; p.append(...g); return p; });
-    if (pages > 1) { const clone = pageEls[0].cloneNode(true); clone.setAttribute('aria-hidden', 'true'); pageEls.push(clone); }
+    if (pages > 1) {
+      const head = pageEls[pages - 1].cloneNode(true), tail = pageEls[0].cloneNode(true);
+      [head, tail].forEach((c) => { c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('img').forEach((im) => { im.loading = 'lazy'; }); });
+      pageEls.unshift(head); pageEls.push(tail);
+    }
     track.replaceChildren(...pageEls);
     dotsWrap.replaceChildren(...(pages > 1 ? groups.map((g, k) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'slider__dot';
       b.setAttribute('aria-label', `Foto ${k + 1} di ${pages}`);
-      b.addEventListener('click', () => { go(k); schedule(); });
+      b.addEventListener('click', () => { goTo(k); schedule(); });
       return b;
     }) : []));
     go(0, true);
@@ -289,6 +334,7 @@ async function footerTypewriter(h2) {
     const k = (dots.indexOf(document.activeElement) + (e.key === 'ArrowRight' ? 1 : -1) + dots.length) % dots.length;
     dots[k].focus(); dots[k].click();
   });
+  const pause = (v) => { paused = v; schedule(); };
   // Swipe (tablet/mobile): orizzontale oltre 40px e più ampio dello spostamento verticale
   let sx = 0, sy = 0, swiping = false;
   slider.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; swiping = true; pause(true); }, { passive: true });
@@ -300,7 +346,6 @@ async function footerTypewriter(h2) {
   }, { passive: true });
   slider.addEventListener('touchcancel', () => { swiping = false; pause(false); });
   // Pausa al passaggio del mouse e con il focus dentro lo slider
-  const pause = (v) => { paused = v; schedule(); };
   slider.addEventListener('mouseenter', () => pause(true));
   slider.addEventListener('mouseleave', () => pause(false));
   slider.addEventListener('focusin', () => pause(true));
