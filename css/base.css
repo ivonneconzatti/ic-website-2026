@@ -92,6 +92,18 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
     linear-gradient(to bottom, #000 0 1px, transparent 1px) 0 0 / 100% calc(var(--grid-step) * var(--u)) repeat-y;
   transition: background-color var(--bg-fade-duration) var(--ease-power2-inout);
 }
+/* Slider e foto grande: stesso quadrettato, sopra le foto, in bianco */
+.slider, .gallery { isolation: isolate; }
+.slider::after, .gallery::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-color: color-mix(in srgb, var(--c-white) calc(var(--grid-line-opacity-photo) * 100%), transparent);
+  -webkit-mask:
+    linear-gradient(to right, #000 0 1px, transparent 1px) calc(var(--gx) + var(--m) * var(--u)) 0 / calc(var(--grid-step) * var(--u)) 100% repeat-x,
+    linear-gradient(to bottom, #000 0 1px, transparent 1px) 0 0 / 100% calc(var(--grid-step) * var(--u)) repeat-y;
+  mask:
+    linear-gradient(to right, #000 0 1px, transparent 1px) calc(var(--gx) + var(--m) * var(--u)) 0 / calc(var(--grid-step) * var(--u)) 100% repeat-x,
+    linear-gradient(to bottom, #000 0 1px, transparent 1px) 0 0 / 100% calc(var(--grid-step) * var(--u)) repeat-y;
+}
 .theme-light { --grid-line-opacity: var(--grid-line-opacity-light); }
 .theme-dark  { --grid-line-opacity: var(--grid-line-opacity-dark); }
 .js-bg.bg-instant .section::before { transition: none; }

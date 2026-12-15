@@ -40,7 +40,7 @@
 }
 
 /* Gallery singola (parallasse) */
-.gallery { display: grid; height: round(nearest, 70svh, var(--u)); } /* 70% dello schermo, sulla cella */
+.gallery { position: relative; display: grid; height: round(nearest, 70svh, var(--u)); } /* 70% dello schermo, sulla cella */
 .gallery__item { width: 100%; height: 100%; overflow: hidden; }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -55,7 +55,7 @@
 .slider__page { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 2fr 1fr; height: 100%; }
 .slider__item { height: 100%; overflow: hidden; }
 .slider__item img { width: 100%; height: 100%; object-fit: cover; }
-.slider__dots { position: absolute; left: 0; right: 0; bottom: var(--gap-sm); display: flex; justify-content: center; }
+.slider__dots { position: absolute; z-index: 2; left: 0; right: 0; bottom: var(--gap-sm); display: flex; justify-content: center; }
 .slider__dots:empty { display: none; }
 .slider__dot { width: var(--gap-xs); height: var(--gap-sm); display: grid; place-items: center; border-radius: 50%; }
 .slider__dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-white); opacity: 0.6; transition: opacity 200ms, background-color 200ms; }

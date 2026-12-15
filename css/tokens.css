@@ -81,8 +81,9 @@
   --cursor-duration: 300ms;
 
   /* Griglia visibile: opacità configurabili (scelte mie, non da Figma) */
-  --grid-line-opacity-light: 0.10;
-  --grid-line-opacity-dark: 0.06;
+  --grid-line-opacity-light: 0.06;  /* 60% del valore precedente (0.10) */
+  --grid-line-opacity-dark: 0.036;  /* 60% del valore precedente (0.06) */
+  --grid-line-opacity-photo: 0.12;  /* linee bianche sopra slider e foto grande (proposta) */
 }
 @media (min-width: 768px)  { :root { --m: 2; } }              /* margine 48 */
 @media (min-width: 1200px) { :root { --m: 4; --g: 2; } }      /* margine 96, gutter 48 come in Figma */
