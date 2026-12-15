@@ -1,6 +1,7 @@
 // Impostazioni configurabili — scelte mie, non da Figma (le durate CSS sono in tokens.css)
 const CONFIG = {
-  heroWords: ['direzione artistica', 'identità visiva', 'exhibition design', 'editoria', 'illustrazione'], // segnaposto
+  // Parole che cambiano nella hero (quelle già fisse nel titolo non vanno ripetute)
+  heroWords: ['visione', 'idee', 'racconto', 'illustrazione', 'geometria', 'forma', 'percorso', 'concezione', 'struttura', 'spazio', 'visual', 'equilibrio', 'interazione', 'voce', 'espressione', 'ricerca', 'consulenza', 'esplorazione', 'strategia', 'materiale', 'estetica', 'identità', 'soluzione', 'personale', 'design strategico', 'costruzione', 'workshop', 'laboratori', 'scambio', 'condivisione', 'sperimentazione', 'direzione artistica', 'cooperazione', 'trama', 'creatività', 'sistema'],
   typeSpeed: 70,        // ms per carattere (hero e footer)
   deleteSpeed: 40,      // ms per carattere cancellato (hero)
   heroHold: 2600,       // ms di pausa con la parola completa
@@ -241,25 +242,23 @@ async function footerTypewriter(h2) {
   let items = [...track.querySelectorAll('.slider__item')];
   const mqDesktop = window.matchMedia('(min-width: 768px)');
 
-  // Punteggio di un ordine (in anello): stesso gruppo vicino o nella stessa schermata da tre = grave,
-  // stesso progetto vicino o nella stessa schermata = lieve (così i progetti si distribuiscono). Si tiene il migliore fra molti mescolamenti casuali.
+  // Punteggio di un ordine (in anello): due foto dello stesso gruppo pesano tanto più quanto sono vicine
+  // (distanza 1 = accanto, 2 = stessa schermata o a cavallo, 3 = schermata successiva); stesso progetto
+  // accanto = lieve, così i progetti si distribuiscono. Si tiene il migliore fra molti mescolamenti casuali.
+  const NEAR = [0, 1000, 300, 60];
   const score = (list) => {
-    const g = list.map((el) => el.dataset.gruppo || ''), p = g.map((x) => x.split('/')[0]);
+    const g = list.map((el) => el.dataset.gruppo || ''), p = g.map((x) => x.split('/')[0]), n = g.length;
     let s = 0;
-    for (let i = 0; i < g.length; i++) {
-      const j = (i + 1) % g.length, k = (i + 2) % g.length;
-      if (g[i] && g[i] === g[j]) s += 100;
-      if (p[i] && p[i] === p[j]) s += 1;
-      if (i % 3 === 0) { // schermata da tre: prima e terza foto
-        if (g[i] && g[i] === g[k]) s += 50;
-        if (p[i] && p[i] === p[k]) s += 1;
-      }
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const d = Math.min(j - i, n - (j - i));
+      if (g[i] && g[i] === g[j] && d < NEAR.length) s += NEAR[d];
+      if (p[i] && p[i] === p[j] && d <= 2) s += 1;
     }
     return s;
   };
   if (slider.dataset.ordine !== 'fisso') {
     let best = items, bestScore = Infinity;
-    for (let t = 0; t < 400 && bestScore > 0; t++) {
+    for (let t = 0; t < 3000 && bestScore > 0; t++) {
       const c = [...items];
       for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
       const sc = score(c);
