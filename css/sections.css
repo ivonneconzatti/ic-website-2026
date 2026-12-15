@@ -23,8 +23,12 @@
    della griglia da js/main.js (data-snap-center) */
 .section--hero, .section--about { min-height: round(down, 100svh, var(--u)); }
 @media (min-width: 1200px) { .hero__content { --from: 2; --to: 12; } }
-/* Tablet: testo della hero un modulo più in alto rispetto al centro (letto da main.js) */
-@media (min-width: 768px) and (max-width: 1199px) { .section--hero { --snap-shift: -1; } }
+/* Tablet: testo della hero un modulo più in alto rispetto al centro; sotto solo 3 moduli invece del
+   resto dello schermo, e approccio parte a un modulo: il passaggio non è più una pagina vuota (main.js) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .section--hero { --snap-shift: -1; --snap-bottom: 3; }
+  .section--approach { padding-top: var(--gap-xl); }
+}
 
 /* Approccio: titoli col 2–12 (il secondo allineato a destra), paragrafi 2–6 e 7–11 */
 /* Titoli con interlinea naturale (non una riga per quadrato): la prima riga e il paragrafo

@@ -181,9 +181,12 @@ const snapLayout = () => {
     const H = Math.max(Math.floor(viewH() / mod) * mod, Math.ceil((h + 2 * minPad) / mod - 0.01) * mod);
     const shift = (parseFloat(getComputedStyle(sec).getPropertyValue('--snap-shift')) || 0) * mod; // in moduli (sections.css)
     const top = Math.max(Math.floor(minPad / mod) * mod, Math.round((H - h) / 2 / mod) * mod + shift);
-    sec.style.minHeight = `${H}px`; // alta un numero intero di moduli (la CSS arrotonda solo alla cella)
+    // --snap-bottom (moduli, sections.css): spazio fisso sotto il contenuto invece di riempire lo schermo
+    const tail = parseFloat(getComputedStyle(sec).getPropertyValue('--snap-bottom'));
+    const total = tail ? Math.ceil((top + h + tail * mod) / mod - 0.01) * mod : H;
+    sec.style.minHeight = `${total}px`; // alta un numero intero di moduli (la CSS arrotonda solo alla cella)
     sec.style.paddingTop = `${top}px`;
-    sec.style.paddingBottom = `${Math.max(minPad, H - h - top)}px`;
+    sec.style.paddingBottom = `${tail ? total - h - top : Math.max(minPad, H - h - top)}px`;
   });
   noMove.remove();
   getComputedStyle(document.body).transform; // applica prima di riattivare le transizioni
