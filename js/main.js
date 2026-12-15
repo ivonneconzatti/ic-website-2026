@@ -188,17 +188,21 @@ let snapRaf = 0;
 addEventListener('resize', () => { cancelAnimationFrame(snapRaf); snapRaf = requestAnimationFrame(snapLayout); });
 document.addEventListener('ic:expanded', () => requestAnimationFrame(snapLayout));
 
-// Freccia fissa: stato della sezione su cui si trova la freccia. Cambia (o scompare) appena il suo
-// ultimo pixel in basso entra nella sezione successiva; in entrambe le direzioni di scroll.
+// Freccia fissa: stato della sezione su cui si trova la freccia. Cambia (o scompare) quando anche il suo
+// ultimo pixel ha superato il bordo, cioè quando sta tutta nella sezione nuova; in entrambe le direzioni.
 (() => {
   const arrow = document.querySelector('.sticky-arrow');
   const sections = [...document.querySelectorAll('section[data-arrow], footer[data-arrow]')];
   if (!arrow || !sections.length) return;
-  let raf = 0;
+  let raf = 0, active = null;
+  const at = (y) => sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
   const update = () => {
     raf = 0;
-    const y = innerHeight - parseFloat(getComputedStyle(arrow).bottom) - 1; // ultimo pixel della freccia
-    const active = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    const bottom = innerHeight - parseFloat(getComputedStyle(arrow).bottom) - 1; // fondo della freccia
+    const top = bottom + 1 - arrow.offsetHeight; // cima (offsetHeight non risente della traslazione)
+    const a = at(top), b = at(bottom);
+    if (a && a === b) active = a; // tutta dentro una sezione: è quella
+    else if (!active) active = b || a; // al caricamento, a cavallo di un bordo
     if (!active) return;
     let state = active.dataset.arrow;
     if (state === 'diagonal' && active.classList.contains('is-expanded')) state = 'down';
