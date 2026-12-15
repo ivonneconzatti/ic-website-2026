@@ -14,6 +14,13 @@ const CONFIG = {
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const animate = document.documentElement.classList.contains('js-anim');
 window.icReady = true;
+// Altezza dello schermo stabile (100svh: con le barre del browser visibili). innerHeight su mobile
+// cambia quando la barra di Chrome/Safari si nasconde e farebbe saltare l'impaginazione.
+const svhProbe = document.createElement('div');
+svhProbe.setAttribute('aria-hidden', 'true');
+svhProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+document.body.append(svhProbe);
+const viewH = () => svhProbe.offsetHeight || innerHeight;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const cssMs = (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) / 1000; // in secondi
 const onEnter = (els, fn, margin = CONFIG.revealMargin) => {
@@ -171,7 +178,7 @@ const snapLayout = () => {
   document.querySelectorAll('[data-snap-center]').forEach((sec) => {
     const minPad = parseFloat(getComputedStyle(sec).paddingTop);
     const h = Math.ceil(sec.firstElementChild.getBoundingClientRect().height / u - 0.01) * u;
-    const H = Math.max(Math.floor(innerHeight / mod) * mod, Math.ceil((h + 2 * minPad) / mod - 0.01) * mod);
+    const H = Math.max(Math.floor(viewH() / mod) * mod, Math.ceil((h + 2 * minPad) / mod - 0.01) * mod);
     const shift = (parseFloat(getComputedStyle(sec).getPropertyValue('--snap-shift')) || 0) * mod; // in moduli (sections.css)
     const top = Math.max(Math.floor(minPad / mod) * mod, Math.round((H - h) / 2 / mod) * mod + shift);
     sec.style.minHeight = `${H}px`; // alta un numero intero di moduli (la CSS arrotonda solo alla cella)
@@ -185,7 +192,14 @@ const snapLayout = () => {
 snapLayout();
 document.fonts.ready.then(snapLayout);
 let snapRaf = 0;
-addEventListener('resize', () => { cancelAnimationFrame(snapRaf); snapRaf = requestAnimationFrame(snapLayout); });
+// Solo quando cambia la larghezza: su mobile lo scroll nasconde/mostra la barra del browser e cambia
+// l'altezza, ma l'impaginazione non deve muoversi
+let snapW = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === snapW) return;
+  snapW = innerWidth;
+  cancelAnimationFrame(snapRaf); snapRaf = requestAnimationFrame(snapLayout);
+});
 document.addEventListener('ic:expanded', () => requestAnimationFrame(snapLayout));
 
 // Freccia fissa: stato della sezione su cui si trova la freccia. Cambia (o scompare) quando anche il suo
@@ -422,8 +436,9 @@ async function footerTypewriter(h2) {
     ticking = false;
     targets.forEach((el) => {
       const r = el.getBoundingClientRect();
+      const vh = viewH(); // stabile: la barra del browser che si nasconde non sposta le foto
       if (r.bottom < 0 || r.top > innerHeight) return;
-      const progress = (innerHeight - r.top) / (innerHeight + r.height); // 0 → 1 mentre attraversa lo schermo
+      const progress = (vh - r.top) / (vh + r.height); // 0 → 1 mentre attraversa lo schermo
       el.style.setProperty('--py', `${((progress - 0.5) * range * r.height).toFixed(1)}px`);
     });
   };
