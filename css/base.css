@@ -70,7 +70,8 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 }
 /* .subgrid: blocco a tutta larghezza che passa le stesse celle ai figli */
 .grid > .subgrid { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-.grid > :where(:not(.subgrid)), .subgrid > * {
+/* (anche le voci del CV, quando su tablet le colonne si sciolgono) */
+.grid > :where(:not(.subgrid)), .subgrid > *, .cv-grid > .stack-lg > * {
   --from: 1; --to: 12;
   grid-column:
     calc(var(--m) + 1 + var(--grid-step) * round(nearest, (var(--from) - 1) * var(--c) / 12 / var(--grid-step), 1)) /

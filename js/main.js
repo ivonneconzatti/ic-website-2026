@@ -17,10 +17,15 @@ window.icReady = true;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const cssMs = (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) / 1000; // in secondi
 const onEnter = (els, fn, margin = CONFIG.revealMargin) => {
+  // Un elemento senza box (display: contents, es. colonne del CV su tablet) si osserva dal primo figlio
+  const owner = new Map();
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } });
+    entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fn(owner.get(e.target)); } });
   }, { rootMargin: margin });
-  els.forEach((el) => io.observe(el));
+  els.forEach((el) => {
+    const target = (getComputedStyle(el).display === 'contents' && el.firstElementChild) || el;
+    owner.set(target, el); io.observe(target);
+  });
 };
 
 // Smooth scroll (Lenis), sincronizzato con GSAP; anche i link interni (#top) scorrono morbidi
@@ -115,6 +120,10 @@ const snapLayout = () => {
   const noMove = document.createElement('style'); noMove.textContent = '*{transform:none!important;transition:none!important}';
   const noTrans = document.createElement('style'); noTrans.textContent = '*{transition:none!important}';
   document.head.append(noTrans, noMove);
+  // Nell'ordine in cui si vedono (con order, es. footer su tablet/mobile, l'HTML non basta):
+  // spingere un blocco sposta solo quelli che vengono dopo
+  const pos = new Map(blocks.map((el) => { const r = el.getBoundingClientRect(); return [el, [r.top, r.left]]; }));
+  blocks.sort((a, b) => pos.get(a)[0] - pos.get(b)[0] || pos.get(a)[1] - pos.get(b)[1]);
   blocks.forEach((el) => {
     if (!el.getClientRects().length) return; // nascosto (liste chiuse)
     const sec = el.closest('.section');
@@ -143,7 +152,8 @@ const snapLayout = () => {
     const minPad = parseFloat(getComputedStyle(sec).paddingTop);
     const h = Math.ceil(sec.firstElementChild.getBoundingClientRect().height / u - 0.01) * u;
     const H = Math.max(Math.floor(innerHeight / mod) * mod, h + 2 * minPad);
-    const top = Math.max(Math.floor(minPad / mod) * mod, Math.round((H - h) / 2 / mod) * mod);
+    const shift = (parseFloat(getComputedStyle(sec).getPropertyValue('--snap-shift')) || 0) * mod; // in moduli (sections.css)
+    const top = Math.max(Math.floor(minPad / mod) * mod, Math.round((H - h) / 2 / mod) * mod + shift);
     sec.style.paddingTop = `${top}px`;
     sec.style.paddingBottom = `${Math.max(minPad, H - h - top)}px`;
   });
@@ -179,12 +189,18 @@ document.addEventListener('ic:expanded', () => requestAnimationFrame(snapLayout)
 // Titoli: GSAP SplitText divide in righe, ogni riga sale da dietro una maschera; poi si ripristina l'HTML
 async function splitIn(el) {
   await document.fonts.ready; // righe misurate con il font definitivo
+  // Gli a capo nascosti (br-lg su tablet/mobile) SplitText li conterebbe lo stesso: le righe
+  // nascerebbero spezzate come su desktop e poi si riassesterebbero. Si tolgono durante l'entrata.
+  const html = el.innerHTML;
+  const hiddenBr = [...el.querySelectorAll('br')].filter((br) => getComputedStyle(br).display === 'none');
+  hiddenBr.forEach((br) => br.remove());
   const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line', aria: 'none' });
   el.classList.add('split-ready');
   await gsap.from(split.lines, {
     yPercent: 100, duration: cssMs('--split-duration'), stagger: cssMs('--split-stagger'), ease: 'power2.out',
   });
   split.revert();
+  if (hiddenBr.length) el.innerHTML = html; // a capo di nuovo disponibili (es. girando il tablet)
 }
 
 // Typewriter della hero: cambia solo l'ultimo elemento (una o due parole), sempre su una riga sua
@@ -238,11 +254,13 @@ async function footerTypewriter(h2) {
   onEnter(stagger.filter((g) => !g.hasAttribute('data-stagger-manual')), async (g) => { await bgReady(g); g.classList.add('is-in'); });
   onEnter([...document.querySelectorAll('[data-typewriter]')], async (h2) => {
     await footerTypewriter(h2);
+    const els = [...document.querySelectorAll('[data-stagger-manual] > *')].map((el) => [el, el.getBoundingClientRect()]);
+    els.sort((a, b) => a[1].top - b[1].top || a[1].left - b[1].left).forEach(([el], i) => el.style.setProperty('--i', i));
     document.querySelectorAll('[data-stagger-manual]').forEach((g) => g.classList.add('is-in'));
   });
 })();
 
-// Slider: gruppi da tre (uno su mobile) ad anello infinito, pallini, swipe, pausa al passaggio del mouse.
+// Slider: gruppi da tre (uno su tablet e mobile) ad anello infinito, pallini, swipe, pausa al passaggio del mouse.
 // Ordine: mescolato a ogni visita evitando vicine le foto simili (data-gruppo "progetto/soggetto"),
 // oppure quello dell'HTML con data-ordine="fisso".
 (() => {
@@ -251,7 +269,7 @@ async function footerTypewriter(h2) {
   const track = slider.querySelector('.slider__track');
   const dotsWrap = slider.querySelector('.slider__dots');
   let items = [...track.querySelectorAll('.slider__item')];
-  const mqDesktop = window.matchMedia('(min-width: 768px)');
+  const mqDesktop = window.matchMedia('(min-width: 1200px)');
 
   // Punteggio di un ordine (in anello): due foto dello stesso gruppo pesano tanto più quanto sono vicine
   // (distanza 1 = accanto, 2 = stessa schermata o a cavallo, 3 = schermata successiva); stesso progetto
