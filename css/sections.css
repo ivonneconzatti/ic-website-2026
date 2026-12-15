@@ -30,9 +30,8 @@
 /* Titoli con interlinea naturale (non una riga per quadrato): la prima riga e il paragrafo
    sotto restano agganciati al quadrettato da main.js */
 .approach__head .h2 { --lh: calc(var(--lr) * 1em); translate: none; }
-/* Paragrafi: interlinea naturale 1.4 (come in Figma) e un quadrato in più sotto il titolo:
-   main.js porta poi la prima riga sulla linea successiva */
-.approach__text { --lh: calc(var(--lr) * 1em); translate: none; margin-top: var(--gap-xl); }
+/* Paragrafi: liberi dal quadrettato (data-snap="off"), un modulo e mezza cella sotto il titolo */
+.approach__text { margin-top: calc(var(--gap-xl) + var(--u) / 2); }
 .approach__head--right { margin-top: var(--gap-xxl); text-align: right; }
 .approach__text--right { text-align: right; }
 @media (min-width: 768px) {
@@ -91,7 +90,7 @@
 
 /* About + portfolio */
 .about-text { font-style: italic; }
-.about-text p + p { margin-top: var(--gap-sm); } /* una riga vuota, come in Figma */
+.about-text p + p { margin-top: var(--lh); } /* una riga vuota, come in Figma */
 .portfolio { position: relative; }
 /* Ogni progetto alto 4 celle (titoli sul ritmo da una cella; la sezione non mostra il quadrettato).
    Sopra ¾ e sotto 1¼ di cella: a occhio la stessa distanza (sopra conta lo spazio fino alle maiuscole,
@@ -144,7 +143,8 @@
 .contacts { row-gap: var(--gap-lg); margin-top: var(--gap-xl); }
 .social-links a + a { margin-left: var(--gap-xs); }
 .contacts .h3 { display: block; overflow-wrap: anywhere; }
-.contacts--bottom { align-items: end; } /* privacy in fondo, sul ritmo dell'ultima riga dell'indirizzo */
+.contacts--bottom { align-items: last baseline; }
+.contacts--bottom > p { translate: none; } /* senza spostamento, la base coincide davvero */ /* privacy sulla stessa base dell'ultima riga dell'indirizzo */
 /* Sottolineatura al passaggio del mouse: cresce da sinistra a destra, si ritira verso destra */
 .contacts a {
   --ul-y: 100%; /* link in riga: sotto il testo */

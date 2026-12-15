@@ -104,9 +104,11 @@ const snapLayout = () => {
   const mod = u * (parseFloat(cs.getPropertyValue('--grid-step')) || 3);
   const big = (el) => el && parseFloat(getComputedStyle(el).lineHeight) >= mod - 0.5; // interlinea da modulo
   // interlinea libera (es. titoli di Approccio): righe fuori dal ritmo da una cella
-  const free = (el) => { const lh = el && parseFloat(getComputedStyle(el).lineHeight); return !!lh && Math.abs(lh / u - Math.round(lh / u)) > 0.01; };
+  const lhOf = (el) => parseFloat(getComputedStyle(el).lineHeight);
+  const free = (el) => { const lh = el && lhOf(el); return !!lh && Math.abs(lh / u - Math.round(lh / u)) > 0.01; };
+  const step = new Map(); // a quale griglia si aggancia ogni testo: modulo o cella
   const blocks = [...document.querySelectorAll(`.page-wrapper > .section :is(${TEXT})`)].filter((el) => {
-    if (el.classList.contains('button') || el.parentElement.closest(TEXT)) return false;
+    if (el.classList.contains('button') || el.parentElement.closest(TEXT) || el.matches('[data-snap="off"]')) return false;
     const prev = el.previousElementSibling;
     // si aggancia: l'inizio di un blocco, ogni testo grande (tutte le sue righe stanno sulle linee),
     // il testo subito dopo un testo grande, i testi affiancati in griglia (es. termine | descrizione).
@@ -114,7 +116,13 @@ const snapLayout = () => {
     // Liste a ritmo di cella (data-rhythm="cell"): si aggancia solo il primo elemento
     const row = el.closest('[data-rhythm="cell"] > *');
     if (row && row.previousElementSibling) return false;
-    return !prev?.matches(TEXT) || big(el) || big(prev) || free(el) || free(prev) || getComputedStyle(el.parentElement).display === 'grid';
+    // Testi a interlinea libera (body-lg, titoli di Approccio): un titolo si aggancia al modulo; un testo
+    // che segue un testo libero di interlinea diversa torna sul ritmo da una cella; due testi uguali
+    // consecutivi (es. righe del CV) restano alla loro interlinea, senza salti
+    if (!prev?.matches(TEXT) || big(el) || big(prev) || (free(el) && el.matches('.h1, .h2, .h3'))
+      || getComputedStyle(el.parentElement).display === 'grid') { step.set(el, mod); return true; }
+    if (free(prev) && lhOf(prev) !== lhOf(el)) { step.set(el, u); return true; }
+    return false;
   });
   blocks.forEach((el) => { el.style.paddingTop = ''; });
   document.querySelectorAll('[data-snap-center]').forEach((sec) => { sec.style.paddingTop = sec.style.paddingBottom = ''; });
@@ -137,7 +145,8 @@ const snapLayout = () => {
     const base = probe.getBoundingClientRect().top - origin;
     probe.remove();
     // spinta esatta: dopo un titolo a interlinea libera la distanza non è più un numero intero di celle
-    const push = Math.round(Math.ceil(base / mod - 0.01) * mod - base);
+    const g = step.get(el);
+    const push = Math.round(Math.ceil(base / g - 0.01) * g - base);
     if (push > 0) el.style.paddingTop = `${push}px`;
   });
   // Filetti dei valori: sulla linea del modulo subito sopra il termine (non sul bordo della riga)
