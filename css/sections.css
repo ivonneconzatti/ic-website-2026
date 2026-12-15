@@ -124,7 +124,7 @@
 .cv-item > .button { margin-top: var(--gap-sm); }
 .info-list .text-secondary:first-child { margin-right: var(--gap-xxs); }
 .teaching li + li { margin-top: var(--gap-sm); }
-/* CV: desktop col 1–4 / 5–8 / 9–12. Tablet: le colonne si sciolgono (display: contents) e le voci
+/* CV: desktop tre colonne sul contenuto (sotto). Tablet: le colonne si sciolgono (display: contents) e le voci
    vanno in righe: co-founder · collaborazioni principali | precedenti · awards · clienti · insegnamento.
    Mobile: una colonna nello stesso ordine. */
 .cv-grid { row-gap: var(--gap-xl); }
@@ -134,10 +134,14 @@
   .cv-grid > .stack-lg:first-child > :nth-child(2) { --from: 1; --to: 6; }
   .cv-grid > .stack-lg:first-child > :nth-child(3) { --from: 7; --to: 12; }
 }
+/* Desktop: tre colonne larghe quanto il loro contenuto (al massimo), distribuite nell'area contenuti
+   con lo spazio avanzato diviso in parti uguali: il vuoto tra un testo e l'altro sembra lo stesso */
 @media (min-width: 1200px) {
-  .cv-grid > :nth-child(1) { --from: 1; --to: 4; }
-  .cv-grid > :nth-child(2) { --from: 5; --to: 8; }
-  .cv-grid > :nth-child(3) { --from: 9; --to: 12; }
+  .cv-grid {
+    grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: var(--gap-xl);
+    width: calc((var(--n) - 2 * var(--m)) * var(--u)); margin-inline: auto;
+  }
+  .cv-grid > * { grid-column: auto; }
 }
 
 /* Contatti */
