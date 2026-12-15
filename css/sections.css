@@ -22,7 +22,7 @@
 /* Hero e bio: alte almeno quanto lo schermo (in celle intere), contenuto centrato su una riga
    della griglia da js/main.js (data-snap-center) */
 .section--hero, .section--about { min-height: round(down, 100svh, var(--u)); }
-@media (min-width: 1200px) { .hero__content { --from: 2; --to: 12; } }
+/* Testo della hero dal margine sinistro (col 1–12) anche su desktop, allineato al logo */
 /* Tablet: testo della hero un modulo più in alto rispetto al centro; sotto solo 3 moduli invece del
    resto dello schermo, e approccio parte a un modulo: il passaggio non è più una pagina vuota (main.js) */
 @media (min-width: 768px) and (max-width: 1199px) {
@@ -165,12 +165,13 @@
 /* Sottolineatura al passaggio del mouse: cresce da sinistra a destra, si ritira verso destra */
 .contacts a {
   --ul-y: 100%; /* link in riga: sotto il testo */
-  background: linear-gradient(currentColor, currentColor) right var(--ul-y) / 0% 1px no-repeat;
+  --ul-w: 2px;  /* spessore della sottolineatura */
+  background: linear-gradient(currentColor, currentColor) right var(--ul-y) / 0% var(--ul-w) no-repeat;
   transition: background-size var(--underline-duration) var(--ease-power2-inout);
 }
 /* Telefono ed email sono blocchi alti quanto l'interlinea: linea poco sotto la base, larga quanto il testo */
 .contacts a.h3 { width: fit-content; --ul-y: calc(var(--bl) + 0.12em); }
-.contacts a:hover, .contacts a:focus-visible { background-position: left var(--ul-y); background-size: 100% 1px; }
+.contacts a:hover, .contacts a:focus-visible { background-position: left var(--ul-y); background-size: 100% var(--ul-w); }
 .contacts--bottom .body-sm span { margin-left: var(--gap-sm); }
 address { font-style: normal; }
 address > .h3 + * { margin-top: var(--gap-sm); }
