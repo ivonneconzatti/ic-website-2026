@@ -103,6 +103,8 @@ const snapLayout = () => {
   const u = parseFloat(cs.getPropertyValue('--u')) || 24;
   const mod = u * (parseFloat(cs.getPropertyValue('--grid-step')) || 3);
   const big = (el) => el && parseFloat(getComputedStyle(el).lineHeight) >= mod - 0.5; // interlinea da modulo
+  // interlinea libera (es. titoli di Approccio): righe fuori dal ritmo da una cella
+  const free = (el) => { const lh = el && parseFloat(getComputedStyle(el).lineHeight); return !!lh && Math.abs(lh / u - Math.round(lh / u)) > 0.01; };
   const blocks = [...document.querySelectorAll(`.page-wrapper > .section :is(${TEXT})`)].filter((el) => {
     if (el.classList.contains('button') || el.parentElement.closest(TEXT)) return false;
     const prev = el.previousElementSibling;
@@ -112,7 +114,7 @@ const snapLayout = () => {
     // Liste a ritmo di cella (data-rhythm="cell"): si aggancia solo il primo elemento
     const row = el.closest('[data-rhythm="cell"] > *');
     if (row && row.previousElementSibling) return false;
-    return !prev?.matches(TEXT) || big(el) || big(prev) || getComputedStyle(el.parentElement).display === 'grid';
+    return !prev?.matches(TEXT) || big(el) || big(prev) || free(el) || free(prev) || getComputedStyle(el.parentElement).display === 'grid';
   });
   blocks.forEach((el) => { el.style.paddingTop = ''; });
   document.querySelectorAll('[data-snap-center]').forEach((sec) => { sec.style.paddingTop = sec.style.paddingBottom = ''; });
@@ -134,7 +136,8 @@ const snapLayout = () => {
     const origin = sec.getBoundingClientRect().top + (sec.matches('[data-snap-center]') ? parseFloat(getComputedStyle(sec).paddingTop) : 0);
     const base = probe.getBoundingClientRect().top - origin;
     probe.remove();
-    const push = Math.round((Math.ceil(base / mod - 0.01) * mod - base) / u) * u;
+    // spinta esatta: dopo un titolo a interlinea libera la distanza non è più un numero intero di celle
+    const push = Math.round(Math.ceil(base / mod - 0.01) * mod - base);
     if (push > 0) el.style.paddingTop = `${push}px`;
   });
   // Filetti dei valori: sulla linea del modulo subito sopra il termine (non sul bordo della riga)

@@ -27,6 +27,9 @@
 @media (min-width: 768px) and (max-width: 1199px) { .section--hero { --snap-shift: -1; } }
 
 /* Approccio: titoli col 2–12 (il secondo allineato a destra), paragrafi 2–6 e 7–11 */
+/* Titoli con interlinea naturale (non una riga per quadrato): la prima riga e il paragrafo
+   sotto restano agganciati al quadrettato da main.js */
+.approach__head .h2 { --lh: calc(var(--lr) * 1em); translate: none; }
 .approach__text { margin-top: 0; } /* il paragrafo si appoggia alla linea subito sotto il titolo */
 .approach__head--right { margin-top: var(--gap-xxl); text-align: right; }
 .approach__text--right { text-align: right; }
