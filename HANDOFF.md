@@ -80,8 +80,8 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 
 ## Da fare
 1. Test con server locale: `python3 -m http.server 8000` (il file aperto direttamente non carica JS e icone)
-2. Domande aperte: logo header con `mix-blend-mode: difference` (cambia colore sul footer) — voluto? Uso di Cursor da confermare. Foto definitive dello slider da aggiungere in `index.html`
+2. Domande aperte: logo header con `mix-blend-mode: difference` (cambia colore sul footer) — voluto? Uso di Cursor da confermare
 3. Link Instagram/LinkedIn e pagina privacy/cookie: segnaposto `#`
-4. Contenuti: per ora quelli del Figma (portfolio, clienti, insegnamento sono ripetuti); **arriverà una tabella Excel** ordinata da cui sostituirli
-5. Valutare compressione ulteriore di `slider-02.webp` (~730 KB)
+4. Contenuti inseriti dalla tabella `content/Elenco_Clienti.xlsx` (15/12/2026): portfolio = prima tabella di "Elenco progetti", awards in ordine di anno con il riconoscimento in grigio, clienti, insegnamento (un elemento per anno e istituto), co-founder corretto in BarberiConzatti.Design / barbericonzatti.design. Da confermare con Ivonne: Corte Scaletta 2025 o 2026 (le due tabelle non coincidono), "Bjiouets" (refuso?), gruppo di lavoro dei progetti non mostrato, foglio "Cestino" ignorato
+5. Foto: originali in `content/` (non pubblicata, in `.gitignore`); per il sito in `assets/img/slider/` (WebP 1600px + -sm 800px, ~2,5 MB in tutto). La foto grande resta `single-image`. Foto di APT Garda (ph. Prugnola): verificare se serve il credito
 6. Quando richiesto: collegare remote GitHub di Ivonne e fare push; poi collegare Netlify. ⚠️ `gh` ha anche l'account `apertostudio` autenticato (non attivo): verificare `gh auth status` prima di ogni operazione

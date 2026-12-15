@@ -7,3 +7,6 @@ node_modules/
 /font/
 /images/
 /svg/
+
+# Materiale originale consegnato (foto in alta risoluzione ed Excel): non pubblicare
+/content/
