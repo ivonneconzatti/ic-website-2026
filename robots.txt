@@ -1,0 +1,5 @@
+# Indirizzo del sito: da aggiornare al collegamento del dominio (vedi HANDOFF.md, "Messa online")
+User-agent: *
+Allow: /
+
+Sitemap: https://ic-website-2026.netlify.app/sitemap.xml

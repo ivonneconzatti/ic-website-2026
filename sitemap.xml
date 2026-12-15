@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Indirizzo del sito: da aggiornare al collegamento del dominio (vedi HANDOFF.md, "Messa online").
+     La privacy non è inclusa: resta fuori dai motori di ricerca (noindex) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ic-website-2026.netlify.app/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+</urlset>

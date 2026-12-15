@@ -101,3 +101,16 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 5. Foto: originali in `content/` (non pubblicata, in `.gitignore`); per il sito in `assets/img/slider/` (WebP 1600px + -sm 800px, ~2,5 MB in tutto). La foto grande resta `single-image`. Foto di APT Garda (ph. Prugnola): credito non necessario. La foto del lago resta sia nello slider sia come foto grande (confermato)
 6. Remote collegato (15/12/2026): `origin` = https://github.com/ivonneconzatti/ic-website-2026 (privato, branch `main`), push fatto con l'account `aylaparisi`. Netlify collegato al repository (ogni push pubblica https://ic-website-2026.netlify.app); per ora nessun dominio proprio ⚠️ `gh` ha anche l'account `apertostudio` autenticato (non attivo): verificare `gh auth status` prima di ogni operazione
 7. Messa online (decisioni del 15/12/2026): resta su Netlify senza dominio proprio; **nascosto ai motori di ricerca** (meta robots in `index.html` e privacy, header `X-Robots-Tag` in `netlify.toml`) finché Ayla non dice di aprirlo; nessuna statistica delle visite (niente banner cookie)
+
+## Messa online (pronto dal 15/12/2026)
+
+Già fatto: librerie GSAP/SplitText/Lenis copiate in `assets/vendor/` (nessuna richiesta esterna, la privacy lo dice); favicon GIF animata (cerchietto come il centro del cursore nei 4 colori Cursor, rigenerabile con `python3 tools/favicon_gif.py favicon.gif`) + `favicon.ico` statico, `apple-touch-icon.png`, icone in `assets/icons/`, `site.webmanifest`; meta SEO, Open Graph (`assets/img/og-image.jpg`, 1200×630), dati strutturati Person (JSON-LD in `index.html`); `robots.txt`, `sitemap.xml`; `404.html` (percorsi assoluti); `netlify.toml` con header di sicurezza, cache, file interni (HANDOFF, README, tools/) bloccati con 404.
+
+### Correzioni di testo (feedback di Ivonne)
+Tutti i testi sono in `index.html` (privacy in `privacy.html`): si cambiano direttamente lì, il layout si adatta da solo (griglia ricalcolata da `snapLayout`). Se cambia la descrizione in apertura, aggiornare anche `description`, `og:description` e il JSON-LD nel `<head>`. Se cambia la data dell'informativa, aggiornare `[ aggiornata il … ]` in privacy.
+
+### Collegare il dominio (quando deciso)
+1. Netlify › sito › Domain management › Add a domain: inserire il dominio e seguire le istruzioni DNS (record del registrar o name server Netlify); HTTPS si attiva da solo
+2. Sostituire `https://ic-website-2026.netlify.app` con il nuovo indirizzo in: `index.html` (canonical, og:url, og:image, JSON-LD url/image), `robots.txt`, `sitemap.xml` → `grep -rn "ic-website-2026.netlify.app" .`
+3. Aprire ai motori di ricerca: togliere `<meta name="robots" content="noindex">` da `index.html` (lasciarlo in privacy e 404) e la riga `X-Robots-Tag` in `netlify.toml`
+4. Commit, push (pubblica), poi Google Search Console: aggiungere il dominio e inviare `sitemap.xml`

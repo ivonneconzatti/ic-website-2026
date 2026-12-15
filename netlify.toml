@@ -1,13 +1,57 @@
+# Sito statico: nessuna build, si pubblica la cartella così com'è
 [build]
   publish = "."
 
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+# File di lavoro che stanno nel repository ma non devono essere visibili online
+[[redirects]]
+  from = "/HANDOFF.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
 
-# Prima del lancio: nessuna pagina indicizzata dai motori di ricerca (togliere al lancio, insieme al meta robots in index.html)
+# Sicurezza di base per tutte le pagine
 [[headers]]
   for = "/*"
   [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    # Prima del lancio: nessuna pagina indicizzata dai motori di ricerca.
+    # Al lancio togliere questa riga, insieme al meta robots in index.html
     X-Robots-Tag = "noindex"
+
+# Cache. Font e librerie non cambiano mai (le librerie hanno la versione nel nome): un anno.
+# Foto e icone possono essere sostituite con lo stesso nome: un giorno, poi il browser ricontrolla.
+# HTML, CSS e JS: comportamento standard di Netlify (sempre aggiornati dopo ogni pubblicazione).
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+[[headers]]
+  for = "/assets/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

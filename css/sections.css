@@ -205,6 +205,7 @@ address > .h3 + * { margin-top: var(--gap-sm); }
 
 /* Pagina privacy e cookie policy */
 .section--legal-head { padding-bottom: var(--gap-xl); }
+.section--404 { min-height: round(down, 100svh, var(--u)); } /* pagina 404: un solo blocco, alto lo schermo */
 .section--legal { padding-top: 0; }
 .legal > * + * { margin-top: var(--gap-sm); }
 .legal > .h4 { margin-top: var(--gap-lg); }

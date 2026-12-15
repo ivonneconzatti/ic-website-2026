@@ -3,10 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ivonne Conzatti — Visual designer</title>
-  <meta name="description" content="Ivonne Conzatti, visual designer a Rovereto: progettazione, architettura, packaging, didattica, direzione artistica.">
+  <title>Ivonne Conzatti — Visual designer a Rovereto</title>
+  <meta name="description" content="Ivonne Conzatti, visual designer a Rovereto (TN): identità visiva, exhibition design, packaging, progettazione didattica e direzione artistica.">
   <!-- Prima del lancio: nascosto ai motori di ricerca. Al lancio togliere questa riga e l'header X-Robots-Tag in netlify.toml -->
   <meta name="robots" content="noindex">
+  <!-- Indirizzo del sito: https://ic-website-2026.netlify.app/ compare qui, in sitemap.xml e robots.txt.
+       Al collegamento del dominio va sostituito ovunque (vedi HANDOFF.md, "Messa online") -->
+  <link rel="canonical" href="https://ic-website-2026.netlify.app/">
+  <meta name="author" content="Ivonne Conzatti">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon: cerchietto come il centro del cursore, nei colori della palette (GIF animata, generata da tools/favicon_gif.py) -->
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.gif" type="image/gif" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <!-- Anteprima quando il link viene condiviso (WhatsApp, LinkedIn, Facebook, X…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Ivonne Conzatti">
+  <meta property="og:title" content="Ivonne Conzatti — Visual designer a Rovereto">
+  <meta property="og:description" content="Identità visiva, exhibition design, packaging, progettazione didattica e direzione artistica.">
+  <meta property="og:url" content="https://ic-website-2026.netlify.app/">
+  <meta property="og:image" content="https://ic-website-2026.netlify.app/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ivonne Conzatti, visual designer: progettazione, architettura, packaging, didattica">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Dati strutturati per Google: chi è, cosa fa, contatti -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ivonne Conzatti",
+    "jobTitle": "Visual designer",
+    "description": "Visual designer a Rovereto: identità visiva, exhibition design, packaging, progettazione didattica e direzione artistica.",
+    "url": "https://ic-website-2026.netlify.app/",
+    "image": "https://ic-website-2026.netlify.app/assets/img/og-image.jpg",
+    "email": "mailto:studio@ivonneconzatti.com",
+    "telephone": "+39 348 3733673",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via Lungo Leno Sinistro, 40",
+      "postalCode": "38066",
+      "addressLocality": "Rovereto",
+      "addressRegion": "TN",
+      "addressCountry": "IT"
+    },
+    "sameAs": [
+      "https://www.instagram.com/ivonne_conzatti/",
+      "https://www.linkedin.com/in/ivonne-conzatti/",
+      "https://www.barbericonzatti.design/"
+    ]
+  }
+  </script>
   <link rel="preload" href="assets/fonts/brockmann-medium-webfont.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     /* Palette a ogni refresh, mai uguale alla precedente (Figma: collezione "Palette") */
@@ -256,11 +305,11 @@
       </div>
     </footer>
   </main>
-  <!-- GSAP + SplitText (titoli che entrano da una maschera, riga per riga) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+  <!-- GSAP + SplitText (titoli che entrano da una maschera, riga per riga), copiati in assets/vendor: nessun servizio esterno -->
+  <script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
+  <script src="assets/vendor/splittext-3.15.1.min.js" defer></script>
   <!-- Lenis: smooth scroll (non attivo con riduci movimento) -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script src="assets/vendor/lenis-1.3.30.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

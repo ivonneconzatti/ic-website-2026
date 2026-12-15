@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagina non trovata — Ivonne Conzatti</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.gif" type="image/gif" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/brockmann-medium-webfont.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Pagina 404 (Netlify la mostra per ogni indirizzo inesistente): percorsi assoluti, così funziona a qualsiasi profondità.
+       Stesso script della home: palette a ogni refresh, mai uguale alla precedente */
+    (function () {
+      var palettes = ['green', 'red', 'blue', 'peacock', 'grey'];
+      var last = null;
+      try { last = localStorage.getItem('ic-palette'); } catch (e) {}
+      var choices = palettes.filter(function (p) { return p !== last; });
+      var pick = choices[Math.floor(Math.random() * choices.length)];
+      var root = document.documentElement;
+      root.dataset.palette = pick;
+      if (pick === 'grey') {
+        var cursors = ['green', 'red', 'blue', 'peacock'];
+        root.style.setProperty('--palette-cursor', 'var(--c-' + cursors[Math.floor(Math.random() * cursors.length)] + ')');
+      }
+      try { localStorage.setItem('ic-palette', pick); } catch (e) {}
+      /* Quadrettato: celle quadrate di ~24px che riempiono la larghezza del sito, al massimo 1440px
+         (--site-max in tokens.css); oltre, il contenuto resta centrato e lo spazio ai lati va in --gx */
+      function cells() {
+        var W = root.clientWidth, w = Math.min(W, 1440), n = Math.max(12, Math.round(w / 24)), u = Math.floor(w / n);
+        root.style.setProperty('--n', n);
+        root.style.setProperty('--u', u + 'px');
+        root.style.setProperty('--gx', (W - n * u) / 2 + 'px');
+      }
+      cells();
+      if (window.ResizeObserver) new ResizeObserver(cells).observe(root); else window.addEventListener('resize', cells);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('js-anim');
+        setTimeout(function () { if (!window.icReady) root.classList.remove('js-anim'); }, 3000);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/sections.css">
+  <link rel="stylesheet" href="/css/motion.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="site-header__logo cta">ivonne conzatti</a>
+  </header>
+
+  <main class="page-wrapper" id="top">
+    <section class="section section--legal-head section--404 theme-light" data-snap-center>
+      <div class="grid">
+        <div class="legal__head">
+          <p class="eyebrow reveal">[ 404 ]</p>
+          <h1 class="h2" data-split>Questa pagina non esiste.</h1>
+          <p class="cta reveal"><a href="/">← torna alla home</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/assets/vendor/gsap-3.15.1.min.js" defer></script>
+  <script src="/assets/vendor/splittext-3.15.1.min.js" defer></script>
+  <script src="/assets/vendor/lenis-1.3.30.min.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
