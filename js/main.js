@@ -128,6 +128,17 @@ const snapLayout = () => {
     const push = Math.round((Math.ceil(base / mod - 0.01) * mod - base) / u) * u;
     if (push > 0) el.style.paddingTop = `${push}px`;
   });
+  // Filetti dei valori: sulla linea del modulo subito sopra il termine (non sul bordo della riga)
+  document.querySelectorAll('.values__item + .values__item').forEach((item) => {
+    const dt = item.firstElementChild;
+    if (!dt || !item.getClientRects().length) return;
+    const probe = document.createElement('span');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    dt.prepend(probe);
+    const y = probe.getBoundingClientRect().top - mod - item.getBoundingClientRect().top;
+    probe.remove();
+    item.style.setProperty('--rule-y', `${Math.round(y)}px`);
+  });
   document.querySelectorAll('[data-snap-center]').forEach((sec) => {
     const minPad = parseFloat(getComputedStyle(sec).paddingTop);
     const h = Math.ceil(sec.firstElementChild.getBoundingClientRect().height / u - 0.01) * u;

@@ -74,8 +74,9 @@
 }
 /* Filetti: disegnati sul primo pixel della cella, cioè esattamente su una linea della griglia,
    senza spostare l'impaginazione */
-.values__item + .values__item,
 .portfolio__item + .portfolio__item { background: linear-gradient(var(--rule), var(--rule)) left top / 100% 1px no-repeat; }
+/* Valori: il filetto sta sulla linea del quadrettato un modulo sopra il termine; --rule-y calcolato in main.js */
+.values__item + .values__item { background: linear-gradient(var(--rule), var(--rule)) left var(--rule-y, 0px) / 100% 1px no-repeat; }
 .values__item { --rule: currentColor; }
 .values__item:first-child { padding-top: 0; }
 .values__item:last-child { padding-bottom: 0; }

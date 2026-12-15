@@ -74,7 +74,7 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 - **Slider**: foto elencate nell'HTML (un sito statico non può leggere la cartella), gruppi da 3 / 1 su mobile, ad anello infinito (copie del primo e dell'ultimo gruppo ai lati; i pallini scelgono la via più breve). Ordine: **fisso** (`data-ordine="fisso"`), scelto da Ivonne numerando le foto in `content/` 01–12 (la seconda foto del laboratorio è esclusa). Senza l'attributo le foto si mescolano a ogni visita tenendo lontane (almeno 4 posti in anello) quelle dello stesso `data-gruppo` ("progetto/soggetto")
 - **Parallasse**: slider e foto grande, `--parallax-range`
 - **Slider e foto grande** alti il 70% dello schermo (arrotondato alla cella). Pallini ravvicinati, quello attivo nel colore Cursor; swipe su tablet/mobile (oltre 40px in orizzontale)
-- **Valori**: i filetti crescono da sinistra a destra all'entrata (`--rule-duration`)
+- **Valori**: i filetti stanno sulla linea del quadrettato un modulo sopra ogni termine (`--rule-y`, calcolato in `snapLayout`) e crescono da sinistra a destra all'entrata (`--rule-duration`)
 - **Portfolio**: ogni progetto alto 4 celle, ¾ di cella sopra e 1¼ sotto (a occhio uguali). Lista a ritmo di cella (`data-rhythm="cell"`: si aggancia al modulo solo il primo progetto; la sezione non mostra il quadrettato). Il primo parte dall'occhiello, l'ultimo senza filetto
 - **Link al passaggio del mouse** (footer): sottolineatura che cresce da sinistra, `--underline-duration`
 - **body-sm**: 14px (Figma 13, aumentato su richiesta)
