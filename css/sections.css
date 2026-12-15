@@ -33,7 +33,7 @@
 /* Approccio: titoli col 2–12 (il secondo allineato a destra), paragrafi 2–6 e 7–11 */
 /* Titoli con interlinea naturale (non una riga per quadrato): la prima riga e il paragrafo
    sotto restano agganciati al quadrettato da main.js */
-.approach__head .h2 { --lh: calc(var(--lr) * 1em); translate: none; }
+.approach__head .h2 { --lh: calc(var(--lr) * 1em); translate: none; text-wrap: balance; } /* righe di lunghezza simile, niente parole sole */
 /* Paragrafi: liberi dal quadrettato (data-snap="off"); la prima riga parte circa a metà del
    quadrato sotto il titolo (indicazione di Ivonne su tablet) */
 .approach__text { margin-top: calc(var(--gap-xl) - var(--u) * 3 / 4); }
@@ -43,6 +43,13 @@
 @media (min-width: 768px) {
   .approach__text { --from: 1; --to: 10; }
   .approach__text--right { --from: 3; --to: 12; }
+}
+/* Tablet orizzontale: righe più corte (titoli 10/12, paragrafi poco più di metà) */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: landscape) {
+  .approach__head { --from: 1; --to: 10; }
+  .approach__head--right { --from: 3; --to: 12; }
+  .approach__text { --from: 1; --to: 7; }
+  .approach__text--right { --from: 6; --to: 12; }
 }
 @media (min-width: 1200px) {
   .approach__head { --from: 2; --to: 12; }
