@@ -13,7 +13,7 @@ Prototipo Figma: https://www.figma.com/design/NkVs5ZgBsorCccGorKIkyo/Ivonne-Conz
 
 ## Regole di lavoro (OBBLIGATORIE)
 1. Si lavora in locale, **un solo commit alla fine di ogni richiesta** (non uno per singola modifica)
-2. **Push solo quando richiesto esplicitamente**
+2. **Push solo quando richiesto esplicitamente** (ogni push pubblica il sito su Netlify)
 3. **Mai usare account collegati ad Aperto Studio.** Prima di ogni operazione git/GitHub/Netlify verificare:
    - `git config user.email` → deve essere `aylaparisidesign@gmail.com` (già impostato a livello di repo)
    - `git config --global user.email` e `gh auth status` → segnalare se compare un account Aperto
@@ -58,7 +58,7 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 ## Comportamenti (dai commenti sul prototipo)
 - **Temi**: Primitive → Palette (green, red, blue, peacock, grey; casuale a ogni refresh, mai uguale alla precedente; grey = cursor casuale tra gli altri 4) → Modes per sezione (Light/Dark/Accent). Script inline in `<head>`
 - **Cursor**: colore del cursore dei typewriter (confermato) e del cursore personalizzato desktop (cerchio pieno + cerchio esterno che si ingrandisce sui cliccabili; solo `hover:hover` + `pointer:fine`)
-- **Griglia = base del layout** (Figma non ne ha): celle da 24px (`--u`, confermate il 14/12/2026) per il ritmo dei testi; **quadrettato visibile a moduli da 3 celle** (72px a 1512, `--grid-step`). Lo script in `<head>` calcola `--n` celle che riempiono la larghezza e `--u` intero; avanzo centrato (`--gx`)
+- **Griglia = base del layout** (Figma non ne ha): celle da 24px (`--u`, confermate il 14/12/2026) per il ritmo dei testi; **quadrettato visibile a moduli da 3 celle** (72px a 1512, `--grid-step`). Lo script in `<head>` calcola `--n` celle che riempiono la larghezza del sito, **al massimo 1440px** (`--site-max`), e `--u` intero; avanzo e spazio oltre i 1440 centrati (`--gx`). Slider e foto grande restano a tutta larghezza; il quadrettato continua ai lati allineato
   - Orizzontale: ogni blocco si dichiara in dodicesimi dell'area contenuti (`--from` / `--to`, compresi) e la formula in `base.css` arrotonda l'inizio ai moduli. Margine `--m` (1/2/4 celle) e gutter `--g` (1/1/2). Le linee verticali partono dal margine. `.subgrid` per passare le celle ai figli (footer)
   - Interlinee: una cella per i testi piccoli, multipli del modulo per i grandi (h1 144, h2/h3 72 a 1512), così nessuna linea taglia le lettere. Base di ogni riga spostata sulla linea più vicina (`translate`, metrica Brockmann in `--font-baseline-shift`). Testi inline dentro un testo con interlinea 0
   - Verticale: `snapLayout` in `main.js` spinge in basso finché la base cade su una linea del modulo: l'inizio di ogni blocco, ogni testo grande (interlinea da modulo, quindi tutte le sue righe), il testo subito dopo un testo grande, i testi affiancati in griglia. Testi piccoli consecutivi restano sul ritmo da 24. Hero e bio centrate di moduli interi. Ricalcolato a caricamento, font, resize e liste aperte

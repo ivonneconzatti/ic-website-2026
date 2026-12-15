@@ -21,12 +21,13 @@
         root.style.setProperty('--palette-cursor', 'var(--c-' + cursors[Math.floor(Math.random() * cursors.length)] + ')');
       }
       try { localStorage.setItem('ic-palette', pick); } catch (e) {}
-      /* Quadrettato: celle quadrate di ~24px che riempiono la larghezza (vedi tokens.css) */
+      /* Quadrettato: celle quadrate di ~24px che riempiono la larghezza del sito, al massimo 1440px
+         (--site-max in tokens.css); oltre, il contenuto resta centrato e lo spazio ai lati va in --gx */
       function cells() {
-        var w = root.clientWidth, n = Math.max(12, Math.round(w / 24)), u = Math.floor(w / n);
+        var W = root.clientWidth, w = Math.min(W, 1440), n = Math.max(12, Math.round(w / 24)), u = Math.floor(w / n);
         root.style.setProperty('--n', n);
         root.style.setProperty('--u', u + 'px');
-        root.style.setProperty('--gx', (w - n * u) / 2 + 'px');
+        root.style.setProperty('--gx', (W - n * u) / 2 + 'px');
       }
       cells();
       if (window.ResizeObserver) new ResizeObserver(cells).observe(root); else window.addEventListener('resize', cells);

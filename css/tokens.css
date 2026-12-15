@@ -53,6 +53,7 @@
   --u: 24px;
   --n: 16;
   --gx: 0px;
+  --site-max: 1440px;  /* larghezza massima del contenuto (le foto a tutta larghezza no); il valore usato è nello script in <head> */
   --cell-target: 24;  /* lato desiderato della cella in px (letto dallo script in <head>) */
   --m: 1;
   --g: 1;
