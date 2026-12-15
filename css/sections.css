@@ -40,7 +40,7 @@
 }
 
 /* Gallery singola (parallasse) */
-.gallery { display: grid; height: clamp(360px, 46vw, 700px); }
+.gallery { display: grid; height: round(nearest, 70svh, var(--u)); } /* 70% dello schermo, sulla cella */
 .gallery__item { width: 100%; height: 100%; overflow: hidden; }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -48,21 +48,20 @@
 [data-parallax] img, .slider__item img { transform: translateY(var(--py, 0px)) scale(calc(1 + var(--parallax-range))); will-change: transform; }
 
 /* Slider: gruppi da tre (1/4 – 1/2 – 1/4) che entrano da destra; una foto per volta su mobile */
-.slider { position: relative; height: clamp(360px, 46vw, 700px); }
-.slider__viewport { height: 100%; overflow: hidden; }
+.slider { position: relative; height: round(nearest, 70svh, var(--u)); }
+.slider__viewport { height: 100%; overflow: hidden; touch-action: pan-y; } /* swipe orizzontale gestito in main.js */
 .slider__track { display: flex; height: 100%; transition: transform var(--slider-duration) var(--ease-power2-inout); }
 .slider__track.is-instant { transition: none; }
 .slider__page { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 2fr 1fr; height: 100%; }
 .slider__item { height: 100%; overflow: hidden; }
 .slider__item img { width: 100%; height: 100%; object-fit: cover; }
-.slider__dots { position: absolute; left: 0; right: 0; bottom: var(--gap-sm); display: flex; justify-content: center; gap: var(--gap-xxs); }
+.slider__dots { position: absolute; left: 0; right: 0; bottom: var(--gap-sm); display: flex; justify-content: center; }
 .slider__dots:empty { display: none; }
-.slider__dot { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; }
+.slider__dot { width: var(--gap-xs); height: var(--gap-sm); display: grid; place-items: center; border-radius: 50%; }
 .slider__dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-white); opacity: 0.6; transition: opacity 200ms, background-color 200ms; }
-.slider__dot[aria-current="true"]::before { opacity: 1; background: var(--palette-accent); }
+.slider__dot[aria-current="true"]::before { opacity: 1; background: var(--color-cursor); }
 .slider__dot:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
 @media (max-width: 767px) {
-  .slider { height: auto; aspect-ratio: 4 / 5; }
   .slider__page { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .slider__track { transition: none; } }
@@ -76,7 +75,7 @@
 /* Filetti: disegnati sul primo pixel della cella, cioè esattamente su una linea della griglia,
    senza spostare l'impaginazione */
 .values__item + .values__item,
-.portfolio__item + .portfolio__item { background: linear-gradient(var(--rule), var(--rule)) top / 100% 1px no-repeat; }
+.portfolio__item + .portfolio__item { background: linear-gradient(var(--rule), var(--rule)) left top / 100% 1px no-repeat; }
 .values__item { --rule: currentColor; }
 .values__item:first-child { padding-top: 0; }
 .values__item:last-child { padding-bottom: 0; }
@@ -86,9 +85,11 @@
 .about-text { font-style: italic; }
 .about-text p + p { margin-top: var(--gap-sm); } /* una riga vuota, come in Figma */
 .portfolio { position: relative; }
-.portfolio__item { --rule: var(--color-text-secondary); padding-block: var(--gap-sm); }
-.portfolio::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--color-text-secondary); }
+/* Ogni progetto: stessa distanza sopra e sotto (2 celle), alto 2 moduli → ogni titolo cade su una linea.
+   Il primo parte dall'occhiello (la distanza la dà l'aggancio al modulo), l'ultimo senza filetto sotto. */
+.portfolio__item { --rule: var(--color-text-secondary); padding-block: var(--gap-lg); }
 .portfolio__item:first-child { padding-top: 0; }
+.portfolio__item:last-child { padding-bottom: 0; }
 .portfolio__info > * + * { margin-left: var(--gap-xxs); }
 .cta { margin-top: var(--gap-sm); }
 /* About col 1–6, portfolio col 7–12 */

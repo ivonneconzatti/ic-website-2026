@@ -250,6 +250,12 @@ async function footerTypewriter(h2) {
     if (e.target === track && index === pages) go(0, true);
   });
   const next = () => { if (pages > 1) go(index + 1, reducedMotion); };
+  // Indietro dal primo gruppo: salto senza animazione sulla copia in fondo, poi si scorre al precedente
+  const prev = () => {
+    if (pages < 2) return;
+    if (index === 0) { go(pages, true); void track.offsetWidth; }
+    go(index - 1, reducedMotion);
+  };
   const schedule = () => {
     clearInterval(timer);
     if (pages > 1 && !paused && !reducedMotion) timer = setInterval(next, CONFIG.sliderInterval);
@@ -283,6 +289,16 @@ async function footerTypewriter(h2) {
     const k = (dots.indexOf(document.activeElement) + (e.key === 'ArrowRight' ? 1 : -1) + dots.length) % dots.length;
     dots[k].focus(); dots[k].click();
   });
+  // Swipe (tablet/mobile): orizzontale oltre 40px e più ampio dello spostamento verticale
+  let sx = 0, sy = 0, swiping = false;
+  slider.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; swiping = true; pause(true); }, { passive: true });
+  slider.addEventListener('touchend', (e) => {
+    if (!swiping) return; swiping = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : prev)();
+    pause(false);
+  }, { passive: true });
+  slider.addEventListener('touchcancel', () => { swiping = false; pause(false); });
   // Pausa al passaggio del mouse e con il focus dentro lo slider
   const pause = (v) => { paused = v; schedule(); };
   slider.addEventListener('mouseenter', () => pause(true));

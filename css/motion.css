@@ -18,6 +18,16 @@
 .js-anim .reveal.is-in,
 .js-anim [data-stagger].is-in > *:not(.is-pre) { opacity: 1; transform: none; }
 
+/* Valori: i filetti crescono da sinistra a destra (0 → 100%), insieme all'entrata della riga */
+.js-anim .values[data-stagger] > .values__item + .values__item {
+  background-size: 0% 1px;
+  transition:
+    opacity var(--reveal-duration) var(--ease-power2-out) calc(var(--i, 0) * var(--stagger-step)),
+    transform var(--reveal-duration) var(--ease-power2-out) calc(var(--i, 0) * var(--stagger-step)),
+    background-size var(--rule-duration) var(--ease-power2-inout) calc(var(--i, 0) * var(--stagger-step));
+}
+.js-anim .values[data-stagger].is-in > .values__item + .values__item { background-size: 100% 1px; }
+
 /* Typewriter: cursore nel colore "Cursor" della palette */
 .caret {
   display: inline-block; width: 0.06em; height: 0.75em; margin-left: 0.04em;
