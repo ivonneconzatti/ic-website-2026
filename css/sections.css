@@ -30,13 +30,15 @@
 /* Titoli con interlinea naturale (non una riga per quadrato): la prima riga e il paragrafo
    sotto restano agganciati al quadrettato da main.js */
 .approach__head .h2 { --lh: calc(var(--lr) * 1em); translate: none; }
-/* Paragrafi: liberi dal quadrettato (data-snap="off"), un modulo e mezza cella sotto il titolo */
-.approach__text { margin-top: calc(var(--gap-xl) + var(--u) / 2); }
+/* Paragrafi: liberi dal quadrettato (data-snap="off"); la prima riga parte circa a metà del
+   quadrato sotto il titolo (indicazione di Ivonne su tablet) */
+.approach__text { margin-top: calc(var(--gap-xl) - var(--u) * 3 / 4); }
 .approach__head--right { margin-top: var(--gap-xxl); text-align: right; }
 .approach__text--right { text-align: right; }
+/* Tablet: paragrafi più stretti del titolo, fino a circa l'80% della larghezza */
 @media (min-width: 768px) {
-  .approach__text { --from: 1; --to: 7; }
-  .approach__text--right { --from: 6; --to: 12; }
+  .approach__text { --from: 1; --to: 10; }
+  .approach__text--right { --from: 3; --to: 12; }
 }
 @media (min-width: 1200px) {
   .approach__head { --from: 2; --to: 12; }

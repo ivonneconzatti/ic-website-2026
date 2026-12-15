@@ -125,7 +125,8 @@ const snapLayout = () => {
     return false;
   });
   blocks.forEach((el) => { el.style.paddingTop = ''; });
-  document.querySelectorAll('[data-snap-center]').forEach((sec) => { sec.style.paddingTop = sec.style.paddingBottom = ''; });
+  document.querySelectorAll('.page-wrapper > .section').forEach((sec) => { sec.style.paddingBottom = ''; });
+  document.querySelectorAll('[data-snap-center]').forEach((sec) => { sec.style.paddingTop = ''; });
   // Misure senza le animazioni d'entrata (transform), poi si ripristinano senza transizioni
   const noMove = document.createElement('style'); noMove.textContent = '*{transform:none!important;transition:none!important}';
   const noTrans = document.createElement('style'); noTrans.textContent = '*{transition:none!important}';
@@ -160,12 +161,20 @@ const snapLayout = () => {
     probe.remove();
     item.style.setProperty('--rule-y', `${Math.round(y)}px`);
   });
+  // Sezioni col quadrettato alte un numero intero di moduli: la sezione dopo riparte sulla stessa
+  // linea, senza salti nella griglia (es. privacy: intestazione → testo)
+  document.querySelectorAll('.page-wrapper > .section:not([data-grid="off"]):not([data-snap-center])').forEach((sec) => {
+    const h = sec.getBoundingClientRect().height;
+    const extra = Math.ceil(h / mod - 0.01) * mod - h;
+    if (extra > 0.5) sec.style.paddingBottom = `${parseFloat(getComputedStyle(sec).paddingBottom) + extra}px`;
+  });
   document.querySelectorAll('[data-snap-center]').forEach((sec) => {
     const minPad = parseFloat(getComputedStyle(sec).paddingTop);
     const h = Math.ceil(sec.firstElementChild.getBoundingClientRect().height / u - 0.01) * u;
-    const H = Math.max(Math.floor(innerHeight / mod) * mod, h + 2 * minPad);
+    const H = Math.max(Math.floor(innerHeight / mod) * mod, Math.ceil((h + 2 * minPad) / mod - 0.01) * mod);
     const shift = (parseFloat(getComputedStyle(sec).getPropertyValue('--snap-shift')) || 0) * mod; // in moduli (sections.css)
     const top = Math.max(Math.floor(minPad / mod) * mod, Math.round((H - h) / 2 / mod) * mod + shift);
+    sec.style.minHeight = `${H}px`; // alta un numero intero di moduli (la CSS arrotonda solo alla cella)
     sec.style.paddingTop = `${top}px`;
     sec.style.paddingBottom = `${Math.max(minPad, H - h - top)}px`;
   });
