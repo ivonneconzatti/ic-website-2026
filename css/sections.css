@@ -30,7 +30,9 @@
 /* Titoli con interlinea naturale (non una riga per quadrato): la prima riga e il paragrafo
    sotto restano agganciati al quadrettato da main.js */
 .approach__head .h2 { --lh: calc(var(--lr) * 1em); translate: none; }
-.approach__text { margin-top: 0; } /* il paragrafo si appoggia alla linea subito sotto il titolo */
+/* Paragrafi: interlinea naturale 1.4 (come in Figma) e un quadrato in più sotto il titolo:
+   main.js porta poi la prima riga sulla linea successiva */
+.approach__text { --lh: calc(var(--lr) * 1em); translate: none; margin-top: var(--gap-xl); }
 .approach__head--right { margin-top: var(--gap-xxl); text-align: right; }
 .approach__text--right { text-align: right; }
 @media (min-width: 768px) {
