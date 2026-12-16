@@ -2,8 +2,12 @@
    spaziature verticali in multipli di --u, così ogni blocco parte da una linea del quadrettato. */
 
 /* Header e freccia: a una cella dal bordo */
-.site-header { position: fixed; inset: 0 0 auto; padding: var(--gap-sm) calc(var(--gx) + var(--gap-sm)); z-index: 10; mix-blend-mode: difference; color: #fff;
+/* Colore: il testo (--color-text-primary) del theme della sezione che passa sotto l'header
+   (data-theme, js/main.js), con la stessa dissolvenza dello sfondo */
+.site-header { position: fixed; inset: 0 0 auto; padding: var(--gap-sm) calc(var(--gx) + var(--gap-sm)); z-index: 10;
+  color: var(--color-text-primary); transition: color var(--bg-fade-duration) var(--ease-power2-inout);
   display: flex; justify-content: space-between; align-items: flex-start; }
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
 
 /* Menu (feedback Ivonne 16/12): Home | Approach | About | Projects, in riga accanto al logo da 768px.
    Stesse misure del logo (una cella), minuscole/maiuscole come scritte, separatori "|" */
@@ -19,7 +23,7 @@
 .site-nav a:hover, .site-nav a:focus-visible,
 .site-header__home:hover, .site-header__home:focus-visible { background-position: left 100%; background-size: 100% 1px; }
 
-/* Hamburger (solo mobile): due linee in una cella; bianco con il blend dell'header come il logo */
+/* Hamburger (solo mobile): due linee in una cella, stesso colore del logo */
 .site-nav__toggle { display: none; width: var(--u); height: var(--u); margin-top: var(--gap-sm); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; position: relative; }
 .site-nav__toggle span { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; }
 .site-nav__toggle span:first-child { top: calc(var(--u) * 0.3); }

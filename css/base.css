@@ -43,9 +43,9 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .text-secondary { color: var(--color-text-secondary); }
 
 /* Temi sezione — Figma, collezione "Modes" (Light / Dark / Accent) */
-.theme-light  { --color-text-primary: var(--c-black); --color-text-secondary: var(--c-grey);  --color-bg: var(--c-white);        --color-accent: var(--palette-accent); }
-.theme-dark   { --color-text-primary: var(--c-white); --color-text-secondary: var(--c-grey);  --color-bg: var(--c-black);        --color-accent: var(--palette-accent); }
-.theme-accent { --color-text-primary: var(--c-black); --color-text-secondary: var(--c-black); --color-bg: var(--palette-accent); --color-accent: var(--c-black); }
+.theme-light, .site-header[data-theme="theme-light"] { --color-text-primary: var(--c-black); --color-text-secondary: var(--c-grey);  --color-bg: var(--c-white);        --color-accent: var(--palette-accent); }
+.theme-dark, .site-header[data-theme="theme-dark"] { --color-text-primary: var(--c-white); --color-text-secondary: var(--c-grey);  --color-bg: var(--c-black);        --color-accent: var(--palette-accent); }
+.theme-accent, .site-header[data-theme="theme-accent"] { --color-text-primary: var(--c-black); --color-text-secondary: var(--c-black); --color-bg: var(--palette-accent); --color-accent: var(--c-black); }
 .theme-light, .theme-dark, .theme-accent { background: var(--color-bg); color: var(--color-text-primary); }
 
 /* Dissolvenza sfondo (js/main.js): il body prende il Mode della sezione a metà schermo;

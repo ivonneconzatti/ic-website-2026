@@ -95,7 +95,7 @@ font/ images/ svg/    sorgenti consegnati — in .gitignore (licenza font e PNG 
 
 ## Da fare
 1. Test con server locale: `python3 -m http.server 8000` (il file aperto direttamente non carica JS e icone)
-2. Logo header con `mix-blend-mode: difference`: confermato da Ayla il 15/12/2026
+2. Logo header con `mix-blend-mode: difference`: confermato da Ayla il 15/12/2026, sostituito il 16/12/2026 dal colore testo del theme (vedi sotto)
 3. Link social inseriti (instagram.com/ivonne_conzatti, linkedin.com/in/ivonne-conzatti); P.IVA in privacy (02360770222)
 4. Contenuti inseriti dalla tabella `content/Elenco_Clienti.xlsx` (15/12/2026): portfolio = prima tabella di "Elenco progetti", awards in ordine di anno con il riconoscimento in grigio, clienti, insegnamento (un elemento per anno e istituto), co-founder corretto in BarberiConzatti.Design / barbericonzatti.design. Confermati il 15/12/2026: Corte Scaletta 2026, "Bjiouets" corretto così, gruppo di lavoro dei progetti non mostrato; foglio "Cestino" ignorato
 5. Foto: originali in `content/` (non pubblicata, in `.gitignore`); per il sito in `assets/img/slider/` (WebP 1600px + -sm 800px, ~2,5 MB in tutto). La foto grande resta `single-image`. Foto di APT Garda (ph. Prugnola): credito non necessario. La foto del lago resta sia nello slider sia come foto grande (confermato)
@@ -116,7 +116,7 @@ Tutti i testi sono in `index.html` (privacy in `privacy.html`): si cambiano dire
 4. Commit, push (pubblica), poi Google Search Console: aggiungere il dominio e inviare `sitemap.xml`
 
 ## Feedback di Ivonne (16/12/2026)
-- **Menu**: Home | Approccio | About | Portfolio in alto a destra (stessa riga del logo, stesso blend), link alle sezioni (`#top`, `#approccio`, `#about`, `#progetti` = colonna portfolio, con `scroll-margin-top` di due moduli). Sotto 768px hamburger che apre `#menu-mobile`: pannello a tutto schermo, fondo `--palette-cursor`, testo nero, voci in `.h2`, "chiudi" ed Esc, Lenis fermo mentre è aperto (js/main.js). Privacy e 404: solo "Home" a destra, niente hamburger
+- **Menu**: Home | Approccio | About | Portfolio in alto a destra (stessa riga del logo, stesso colore), link alle sezioni (`#top`, `#approccio`, `#about`, `#progetti` = colonna portfolio, con `scroll-margin-top` di due moduli). Sotto 768px hamburger che apre `#menu-mobile`: pannello a tutto schermo, fondo `--palette-cursor`, testo nero, voci in `.h2`, "chiudi" ed Esc, Lenis fermo mentre è aperto (js/main.js). Privacy e 404: solo "Home" a destra, niente hamburger
 - About: testo nuovo (dal PDF di Ivonne); Alcalá Oliva: "Identità visiva e packaging per i mercati internazionali" al posto di "Brand design"
 - CV: "Ivonne Conzatti + Luciano Barberi" in piccolo (`.cv-names`); awards: premio e istituzione di nuovo in riga col concorso (a capo naturali, senza vedove); clienti: luogo mai spezzato (`.clients-list`); insegnamento: aggiunto A.A. 2026/2027, Accademia di Belle Arti statale di Verona
 - Valori: gli a capo restano automatici (dipendono dalla larghezza dello schermo)
@@ -126,3 +126,4 @@ Tutti i testi sono in `index.html` (privacy in `privacy.html`): si cambiano dire
 - **Hero su mobile**: testo un modulo (un quadrotto) più in basso rispetto al centro (`--snap-shift: 1` sotto 768px)
 - **About / portfolio**: il primo progetto non si aggancia al modulo (`snapLayout` lo salta), così parte sulla stessa riga del testo about in corsivo; stessa distanza dal titoletto in tutte le larghezze
 - **Footer desktop**: privacy e copyright allineati al margine destro, sotto i social (`justify-self: end`)
+- **Header senza negativo**: tolto `mix-blend-mode: difference`; logo, menu e hamburger prendono `--color-text-primary` del theme della sezione sotto l'header (`data-theme` impostato da js/main.js, regole in base.css accanto ai `.theme-*`), con la stessa dissolvenza dello sfondo. Sulle sezioni che sfumano e sulle foto vale il Mode del body

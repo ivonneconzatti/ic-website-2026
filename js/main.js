@@ -157,6 +157,30 @@ const bgReady = (() => {
   });
 })();
 
+// Header: prende il theme della sezione che gli passa sotto (colore testo, base.css). Sulle sezioni
+// trasparenti (sfondo che sfuma, immagini) vale il Mode del body; footer Accent e sezioni piene il loro.
+(() => {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const themes = ['theme-light', 'theme-dark', 'theme-accent'];
+  const own = (el) => themes.find((t) => el.classList.contains(t));
+  const parts = [...document.querySelectorAll('.page-wrapper > *')];
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const y = header.offsetHeight / 2;
+    const under = parts.find((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    const solid = under && own(under) && (!document.documentElement.classList.contains('js-bg')
+      || under.matches('.theme-accent, [data-bg="solid"]'));
+    header.dataset.theme = (solid ? own(under) : own(document.body)) || (under && own(under)) || 'theme-light';
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  new MutationObserver(queue).observe(document.body, { attributes: true, attributeFilter: ['class'] }); // cambio di Mode
+  update();
+})();
+
 // Aggancio al quadrettato visibile (moduli da --grid-step celle):
 // 1) la prima riga di ogni blocco di testo viene spinta in basso finché la sua base cade su una linea
 //    del modulo (le righe successive restano sul ritmo da una cella);
