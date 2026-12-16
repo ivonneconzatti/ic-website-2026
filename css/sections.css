@@ -257,7 +257,7 @@ address > .h3 + * { margin-top: var(--gap-sm); }
   .contacts > :nth-child(2) { --from: 5; --to: 9; }
   .contacts > :nth-child(3) { --from: 11; --to: 12; justify-self: end; white-space: nowrap; }
   .contacts--bottom > :nth-child(1) { --from: 1; --to: 4; }
-  .contacts--bottom > :nth-child(2) { --from: 7; --to: 12; }
+  .contacts--bottom > :nth-child(2) { --from: 7; --to: 12; justify-self: end; } /* privacy e copyright sul margine destro, sotto i social */
 }
 
 /* Pagina privacy e cookie policy */
