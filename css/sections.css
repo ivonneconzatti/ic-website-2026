@@ -66,6 +66,8 @@
    della griglia da js/main.js (data-snap-center) */
 .section--hero, .section--about { min-height: round(down, 100svh, var(--u)); }
 /* Testo della hero dal margine sinistro (col 1–12) anche su desktop, allineato al logo */
+/* Mobile: testo della hero un modulo (un quadrotto del quadrettato) più in basso rispetto al centro */
+@media (max-width: 767px) { .section--hero { --snap-shift: 1; } }
 /* Tablet: testo della hero un modulo più in alto rispetto al centro; sotto solo 3 moduli invece del
    resto dello schermo, e approccio parte a un modulo: il passaggio non è più una pagina vuota (main.js) */
 @media (min-width: 768px) and (max-width: 1199px) {

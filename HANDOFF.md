@@ -123,3 +123,4 @@ Tutti i testi sono in `index.html` (privacy in `privacy.html`): si cambiano dire
 - **Niente vedove** (js/main.js, in cima): in `main`, l'ultima parola di ogni paragrafo, voce o titolo (e di ogni riga chiusa da `<br>`) è legata alla precedente con uno spazio non divisibile: a capo vanno sempre almeno due parole. Esclusa la hero. Vale anche per i testi aggiunti in futuro, senza fare nulla
 - **Scorrimento orizzontale su mobile**: lo causava il pulsante "www.barbericonzatti.design", più largo della colonna sui telefoni stretti. Ora `.button` ha `max-width: 100%` e sotto 768px il testo scala (`min(--fs-body-lg, 5.2vw)`)
 - **Footer su mobile più compatto**: i contatti non si agganciano ai moduli (`snapLayout`, il quadrettato lì non si vede), due celle tra un contatto e l'altro, meno spazio sotto, copyright su una riga sua
+- **Hero su mobile**: testo un modulo (un quadrotto) più in basso rispetto al centro (`--snap-shift: 1` sotto 768px)
