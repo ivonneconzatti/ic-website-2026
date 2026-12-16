@@ -176,6 +176,10 @@
   line-height: 1; translate: none; border-radius: 999px; background: var(--color-accent); color: var(--color-bg);
 }
 .cv-item > .button { margin-top: var(--gap-sm); }
+/* Su telefoni stretti il link al sito dello studio usciva dallo schermo e la pagina scorreva di lato:
+   il testo si rimpicciolisce quanto basta per stare nella colonna */
+.button { max-width: 100%; white-space: nowrap; }
+@media (max-width: 767px) { .button.body-lg { font-size: min(var(--fs-body-lg), 5.2vw); } }
 .info-list .text-secondary:first-child { margin-right: var(--gap-xxs); }
 .teaching li + li { margin-top: var(--gap-sm); }
 /* CV: desktop tre colonne sul contenuto (sotto). Tablet: le colonne si sciolgono (display: contents) e le voci
@@ -233,6 +237,14 @@ address > .h3 + * { margin-top: var(--gap-sm); }
   .contacts--bottom > :nth-child(1) { order: 3; }
   .contacts:not(.contacts--bottom) > :nth-child(3) { order: 4; }
   .contacts--bottom > :nth-child(2) { order: 5; }
+}
+/* Mobile: footer più compatto. I contatti non si agganciano ai moduli (js/main.js, snapLayout):
+   due celle tra un contatto e l'altro, invece di arrotondare al modulo successivo */
+@media (max-width: 767px) {
+  .section--contacts { padding-bottom: var(--gap-lg); }
+  .contacts__title { margin-bottom: calc(var(--gap-lg) - var(--gap-sm)); }
+  /* copyright su una riga sua, invece di spezzarsi accanto alla privacy */
+  .contacts--bottom .body-sm span { display: block; margin-left: 0; line-height: var(--lh); }
 }
 @media (min-width: 768px) and (max-width: 1199px) {
   .contacts:not(.contacts--bottom) > :nth-child(odd), .contacts--bottom > :nth-child(1) { --from: 1; --to: 6; }

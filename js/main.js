@@ -11,6 +11,27 @@ const CONFIG = {
   scrollLerp: 0.1,      // smooth scroll: più basso = più morbido (Lenis, default 0.1)
 };
 
+// Niente vedove: l'ultima parola di ogni paragrafo (e di ogni riga chiusa da un <br>) è legata alla
+// precedente con uno spazio non divisibile, così a capo ne vanno sempre almeno due.
+// Esclusi la hero (parola che cambia) e menu/pulsanti, che stanno fuori da <main> o non sono testo.
+(() => {
+  const ws = /^[ \t\n\r]*$/;
+  const lastSpace = /([^ \t\n\r])[ \t\n\r]+([^ \t\n\r]+[ \t\n\r]*)$/;
+  const done = new WeakSet();
+  document.querySelectorAll('main :is(p, li, h2, h3, h4, dd, figcaption):not(.h1, .h1 *)').forEach((block) => {
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+      (n) => (n.nodeType === 3 || n.nodeName === 'BR' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP));
+    const items = [];
+    while (walker.nextNode()) items.push(walker.currentNode);
+    items.forEach((node, i) => {
+      if (node.nodeType !== 3 || done.has(node) || ws.test(node.data)) return;
+      for (let j = i + 1; j < items.length && items[j].nodeName !== 'BR'; j++) if (!ws.test(items[j].data)) return; // non è la fine della riga
+      done.add(node);
+      node.data = node.data.replace(lastSpace, '$1 $2');
+    });
+  });
+})();
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const animate = document.documentElement.classList.contains('js-anim');
 window.icReady = true;
@@ -150,8 +171,11 @@ const snapLayout = () => {
   const lhOf = (el) => parseFloat(getComputedStyle(el).lineHeight);
   const free = (el) => { const lh = el && lhOf(el); return !!lh && Math.abs(lh / u - Math.round(lh / u)) > 0.01; };
   const step = new Map(); // a quale griglia si aggancia ogni testo: modulo o cella
+  const narrow = matchMedia('(max-width: 767px)').matches;
   const blocks = [...document.querySelectorAll(`.page-wrapper > .section :is(${TEXT})`)].filter((el) => {
     if (el.classList.contains('button') || el.parentElement.closest(TEXT) || el.matches('[data-snap="off"]')) return false;
+    // Footer su mobile: il quadrettato non si vede e l'aggancio ai moduli lascerebbe troppo vuoto tra i contatti
+    if (narrow && el.closest('.contacts')) return false;
     const prev = el.previousElementSibling;
     // si aggancia: l'inizio di un blocco, ogni testo grande (tutte le sue righe stanno sulle linee),
     // il testo subito dopo un testo grande, i testi affiancati in griglia (es. termine | descrizione).
