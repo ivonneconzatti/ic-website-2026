@@ -26,11 +26,14 @@
 /* Hamburger (solo mobile): due linee in una cella, stesso colore del logo */
 .site-nav__toggle { display: none; width: var(--u); height: var(--u); margin-top: var(--gap-sm); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; position: relative; }
 .site-nav__toggle span { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; }
-.site-nav__toggle span:first-child { top: calc(var(--u) * 0.3); }
-.site-nav__toggle span:last-child { bottom: calc(var(--u) * 0.3); }
+/* Linee alte quanto le maiuscole del logo: in alto all'altezza delle maiuscole, in basso sulla linea di base */
+.site-nav__toggle span:first-child { top: 50%; }
+.site-nav__toggle span:last-child { bottom: 0; }
 @media (max-width: 767px) {
   .site-nav { display: none; }
   .site-nav__toggle { display: block; }
+  /* Navigazione una cella più in alto (anche nel pannello aperto, così logo e "chiudi" non saltano) */
+  .site-header, .site-header + .mobile-menu { padding-top: 0; }
 }
 
 /* Pannello del menu su mobile: fondo colore Cursor della palette, testo nero */

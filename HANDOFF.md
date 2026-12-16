@@ -127,3 +127,4 @@ Tutti i testi sono in `index.html` (privacy in `privacy.html`): si cambiano dire
 - **About / portfolio**: il primo progetto non si aggancia al modulo (`snapLayout` lo salta), così parte sulla stessa riga del testo about in corsivo; stessa distanza dal titoletto in tutte le larghezze
 - **Footer desktop**: privacy e copyright allineati al margine destro, sotto i social (`justify-self: end`)
 - **Header senza negativo**: tolto `mix-blend-mode: difference`; logo, menu e hamburger prendono `--color-text-primary` del theme della sezione sotto l'header (`data-theme` impostato da js/main.js, regole in base.css accanto ai `.theme-*`), con la stessa dissolvenza dello sfondo. Sulle sezioni che sfumano e sulle foto vale il Mode del body
+- **Navigazione su mobile**: una cella più in alto (header e pannello senza padding sopra); linee del burger alte quanto le maiuscole del logo (dalla loro sommità alla linea di base)
