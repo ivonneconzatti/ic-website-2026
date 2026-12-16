@@ -124,3 +124,4 @@ Tutti i testi sono in `index.html` (privacy in `privacy.html`): si cambiano dire
 - **Scorrimento orizzontale su mobile**: lo causava il pulsante "www.barbericonzatti.design", più largo della colonna sui telefoni stretti. Ora `.button` ha `max-width: 100%` e sotto 768px il testo scala (`min(--fs-body-lg, 5.2vw)`)
 - **Footer su mobile più compatto**: i contatti non si agganciano ai moduli (`snapLayout`, il quadrettato lì non si vede), due celle tra un contatto e l'altro, meno spazio sotto, copyright su una riga sua
 - **Hero su mobile**: testo un modulo (un quadrotto) più in basso rispetto al centro (`--snap-shift: 1` sotto 768px)
+- **About / portfolio**: il primo progetto non si aggancia al modulo (`snapLayout` lo salta), così parte sulla stessa riga del testo about in corsivo; stessa distanza dal titoletto in tutte le larghezze

@@ -176,6 +176,8 @@ const snapLayout = () => {
     if (el.classList.contains('button') || el.parentElement.closest(TEXT) || el.matches('[data-snap="off"]')) return false;
     // Footer su mobile: il quadrettato non si vede e l'aggancio ai moduli lascerebbe troppo vuoto tra i contatti
     if (narrow && el.closest('.contacts')) return false;
+    // Primo progetto del portfolio: parte sulla stessa riga del testo about, senza spinta in basso
+    if (el.matches('.portfolio__item:first-child > .h4')) return false;
     const prev = el.previousElementSibling;
     // si aggancia: l'inizio di un blocco, ogni testo grande (tutte le sue righe stanno sulle linee),
     // il testo subito dopo un testo grande, i testi affiancati in griglia (es. termine | descrizione).
