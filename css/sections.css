@@ -2,7 +2,50 @@
    spaziature verticali in multipli di --u, così ogni blocco parte da una linea del quadrettato. */
 
 /* Header e freccia: a una cella dal bordo */
-.site-header { position: fixed; inset: 0 0 auto; padding: var(--gap-sm) calc(var(--gx) + var(--gap-sm)); z-index: 10; mix-blend-mode: difference; color: #fff; }
+.site-header { position: fixed; inset: 0 0 auto; padding: var(--gap-sm) calc(var(--gx) + var(--gap-sm)); z-index: 10; mix-blend-mode: difference; color: #fff;
+  display: flex; justify-content: space-between; align-items: flex-start; }
+
+/* Menu (feedback Ivonne 16/12): Home | Approach | About | Projects, in riga accanto al logo da 768px.
+   Stesse misure del logo (una cella), minuscole/maiuscole come scritte, separatori "|" */
+.site-nav__list { display: flex; list-style: none; margin: 0; padding: 0; }
+.site-nav__list li + li::before { content: "|"; margin: 0 0.9em; }
+/* Stessa riga del logo: classe .cta (margine e aggancio alla griglia), ma peso medio e senza maiuscolo */
+.site-nav__list.cta, .site-header__home.cta { font-weight: 500; text-transform: none; }
+.site-nav a,
+.site-header__home {
+  background: linear-gradient(currentColor, currentColor) right 100% / 0% 1px no-repeat;
+  transition: background-size var(--underline-duration) var(--ease-power2-inout);
+}
+.site-nav a:hover, .site-nav a:focus-visible,
+.site-header__home:hover, .site-header__home:focus-visible { background-position: left 100%; background-size: 100% 1px; }
+
+/* Hamburger (solo mobile): due linee in una cella; bianco con il blend dell'header come il logo */
+.site-nav__toggle { display: none; width: var(--u); height: var(--u); margin-top: var(--gap-sm); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; position: relative; }
+.site-nav__toggle span { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; }
+.site-nav__toggle span:first-child { top: calc(var(--u) * 0.3); }
+.site-nav__toggle span:last-child { bottom: calc(var(--u) * 0.3); }
+@media (max-width: 767px) {
+  .site-nav { display: none; }
+  .site-nav__toggle { display: block; }
+}
+
+/* Pannello del menu su mobile: fondo colore Cursor della palette, testo nero */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 30; background: var(--palette-cursor); color: var(--c-black);
+  padding: var(--gap-sm) calc(var(--gx) + var(--gap-sm)); display: flex; flex-direction: column;
+  opacity: 0; transition: opacity 0.3s var(--ease-power2-inout);
+}
+.mobile-menu[hidden] { display: none; }
+.mobile-menu.is-open { opacity: 1; }
+.mobile-menu__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.mobile-menu__top { margin-top: var(--gap-sm); }
+.mobile-menu__top .cta { margin-top: 0; }
+.mobile-menu__close { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.mobile-menu__list { list-style: none; margin: auto 0; padding: 0; }
+.mobile-menu__list a { display: block; translate: none; --lh: calc(var(--lr) * 1em); line-height: var(--lh); padding: calc(var(--u) / 2) 0; }
+.mobile-menu__list a:focus-visible { text-decoration: underline; text-underline-offset: 0.12em; text-decoration-thickness: 2px; }
+.mobile-menu-open { overflow: hidden; }
+
 
 /* Freccia fissa in basso a destra: down = ↓ · diagonal = ↘ (↓ ruotata di 45°) · hidden.
    Lista About/CV espansa → torna ↓ */
@@ -205,6 +248,12 @@ address > .h3 + * { margin-top: var(--gap-sm); }
 
 /* Pagina privacy e cookie policy */
 .section--legal-head { padding-bottom: var(--gap-xl); }
+/* CV: nomi dei co-fondatori più piccoli (feedback Ivonne) */
+.cv-names { margin-top: 0; }
+/* Awards: anno e concorso su una riga, premio e istituzione sempre sulla riga sotto */
+.awards-list li > span:last-child:not(:first-child) { display: block; line-height: var(--lh); }
+/* Clienti: il luogo non si spezza mai, ad es. "(VR)" da solo a capo */
+.clients-list li > span { white-space: nowrap; }
 .section--404 { min-height: round(down, 100svh, var(--u)); } /* pagina 404: un solo blocco, alto lo schermo */
 .section--legal { padding-top: 0; }
 .legal > * + * { margin-top: var(--gap-sm); }
@@ -222,3 +271,6 @@ address > .h3 + * { margin-top: var(--gap-sm); }
   .legal__updated { --from: 2; --to: 4; }
   .legal { --from: 5; --to: 10; }
 }
+
+/* Link "Projects": lo scorrimento si ferma due moduli sopra il titoletto [ portfolio ], fuori dall'header */
+#progetti { scroll-margin-top: calc(var(--grid-step) * 2 * var(--u)); }

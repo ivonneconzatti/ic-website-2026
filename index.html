@@ -98,7 +98,30 @@
 <body>
   <header class="site-header">
     <a href="#top" class="site-header__logo cta">ivonne conzatti</a>
+    <!-- Menu: in riga da 768px; su mobile hamburger che apre il pannello #menu-mobile (js/main.js) -->
+    <nav class="site-nav" aria-label="Menu principale">
+      <ul class="site-nav__list cta">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#approccio">Approach</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#progetti">Projects</a></li>
+      </ul>
+    </nav>
+    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu"><span></span><span></span></button>
   </header>
+  <!-- Pannello del menu su mobile: fuori dall'header, che ha mix-blend-mode e ne cambierebbe i colori -->
+  <div class="mobile-menu" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="mobile-menu__top">
+      <a href="#top" class="cta" data-menu-link>ivonne conzatti</a>
+      <button class="mobile-menu__close cta" type="button" aria-label="Chiudi il menu">chiudi</button>
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a class="h2" href="#top" data-menu-link>Home</a></li>
+      <li><a class="h2" href="#approccio" data-menu-link>Approach</a></li>
+      <li><a class="h2" href="#about" data-menu-link>About</a></li>
+      <li><a class="h2" href="#progetti" data-menu-link>Projects</a></li>
+    </ul>
+  </div>
   <!-- Freccia fissa: stato dalla sezione attiva (data-arrow), vedi js/main.js. Hero e approccio: sempre ↓ -->
   <span class="sticky-arrow" data-state="hidden" aria-hidden="true"><span class="icon-arrow"></span></span>
 
@@ -172,17 +195,17 @@
         <div class="about__text-col">
           <p class="eyebrow reveal">[ about ]</p>
           <div class="body-lg about-text" data-stagger>
-            <p>Laureata in architettura a Venezia, si appassiona al visual design e alla comunicazione visiva. Dal 2005 collabora con diverse realtà e istituzioni.</p>
-            <p>Nel 2015 è co-fondatrice dello studio BarberiConzatti.design che si occupa di identità visiva, progetti espositivi, packaging e ricerca nel campo del design sostenibile e packaging responsabile.</p>
-            <p>L’attività professionale è affiancata dalla didattica e dalla ricerca. Per diversi anni ha tenuto il corso di Graphic Design e di Visual design ed attualmente è docente in Laba del corso di Computer graphic 1 e Packaging.</p>
+            <p>Laureata in Architettura allo IUAV di Venezia, dal 2005 si occupa di brand identity, direzione creativa e comunicazione visiva collaborando con agenzie internazionali, enti, istituzioni e imprese del territorio.</p>
+            <p>Dal 2016 è co-fondatrice e Partner di BarberiConzatti.design, studio specializzato in identità visiva, editoria, progetti espositivi e packaging.</p>
+            <p>Affianca all’attività progettuale la formazione e la ricerca: è stata docente accademica in LABA e TAG (insegnando Art Direction, Packaging, Graphic Design e Visual Design) e conduce workshop aziendali su brand strategy e comunicazione presso enti di formazione.</p>
           </div>
         </div>
-        <div class="col-portfolio">
+        <div class="col-portfolio" id="progetti">
           <p class="eyebrow reveal">[ portfolio ]</p>
           <ul class="portfolio" data-rhythm="cell" data-collapsible data-visible="4" data-stagger>
             <!-- portfolio-item: duplicare per ogni progetto -->
             <li class="portfolio__item"><p class="h4">Festival EDUCA 2026</p><p class="body-sm portfolio__info"><span class="text-secondary">2026</span><span>Identità visiva ed Exhibition design</span><span>Consorzio Sol.Co</span></p></li>
-            <li class="portfolio__item"><p class="h4">Alcalá Oliva</p><p class="body-sm portfolio__info"><span class="text-secondary">2017 – in corso</span><span>Brand design</span></p></li>
+            <li class="portfolio__item"><p class="h4">Alcalá Oliva</p><p class="body-sm portfolio__info"><span class="text-secondary">2017 – in corso</span><span>Identità visiva e packaging per i mercati internazionali</span></p></li>
             <li class="portfolio__item"><p class="h4">Cipriani Profilati SB</p><p class="body-sm portfolio__info"><span class="text-secondary">2026</span><span>Cataloghi e schede tecniche</span></p></li>
             <li class="portfolio__item"><p class="h4">Sentiero dell’Olivo</p><p class="body-sm portfolio__info"><span class="text-secondary">2025</span><span>Progettazione del percorso didattico</span><span>Trentino Marketing / APT del Garda</span></p></li>
             <li class="portfolio__item"><p class="h4">Mezzacorona: Cataloghi GDO</p><p class="body-sm portfolio__info"><span class="text-secondary">2026</span><span>Cataloghi GDO</span><span>Gruppo Mezzacorona</span></p></li>
@@ -211,7 +234,8 @@
         <div class="stack-lg" data-stagger>
           <div class="cv-item">
             <p class="eyebrow">[ co-founder ]</p>
-            <p class="body-lg"><strong class="fw-bold">BarberiConzatti.Design</strong><br>Visual + Product Design and more<br>Ivonne Conzatti + Luciano Barberi</p>
+            <p class="body-lg"><strong class="fw-bold">BarberiConzatti.Design</strong><br>Visual + Product Design and more</p>
+            <p class="body-sm cv-names">Ivonne Conzatti + Luciano Barberi</p>
             <a class="button body-lg fw-bold" href="https://www.barbericonzatti.design/" target="_blank" rel="noopener">www.barbericonzatti.design</a>
           </div>
           <div class="cv-item">
@@ -229,7 +253,7 @@
         <div class="stack-lg" data-stagger>
           <div class="cv-item">
             <p class="eyebrow">[ awards ]</p>
-            <ul class="info-list body-sm" data-stagger>
+            <ul class="info-list body-sm awards-list" data-stagger>
               <li><span class="text-secondary">2018</span> Programma GreenHouse – Progetto playde.it <span class="text-secondary">Trentino Sviluppo, pre-incubazione</span></li>
               <li><span class="text-secondary">2018</span> Ricerca Progettuale ‘Artsana Chicco: Future Stores’ <span class="text-secondary">CILAB Politecnico di Milano &amp; Artsana</span></li>
               <li><span class="text-secondary">2006</span> Premio ‘Portus’ Under 40 – Concorso Internazionale di Architettura <span class="text-secondary">1° premio, Biennale di Venezia</span></li>
@@ -243,7 +267,7 @@
           </div>
           <div class="cv-item">
             <p class="eyebrow">[ clienti ]</p>
-            <ul class="info-list body-sm" data-stagger data-stagger-fast>
+            <ul class="info-list body-sm clients-list" data-stagger data-stagger-fast>
               <li>Alcalá Oliva <span class="text-secondary">Spagna</span></li>
               <li>Cipriani Profilati <span class="text-secondary">Milano (MI)</span></li>
               <li>Con.Solida <span class="text-secondary">Trento (TN)</span></li>
@@ -272,6 +296,7 @@
         <div>
           <p class="eyebrow reveal">[ insegnamento ]</p>
           <ul class="teaching body-sm" data-collapsible data-visible="6" data-stagger>
+            <li><span class="text-secondary">A.A. 2026/2027</span><br>Accademia di Belle Arti statale di Verona<br><span class="text-secondary">Tecniche grafiche speciali</span></li>
             <li><span class="text-secondary">A.A. 2025/2026</span><br>LABA – Libera Accademia di Belle Arti<br><span class="text-secondary">ABPR19 Graphic Design 3 / Packaging workshop</span></li>
             <li><span class="text-secondary">A.A. 2024/2025</span><br>LABA – Libera Accademia di Belle Arti<br><span class="text-secondary">ABTEC37 Art Direction / Packaging workshop</span></li>
             <li><span class="text-secondary">A.A. 2023/2024</span><br>LABA – Libera Accademia di Belle Arti<br><span class="text-secondary">Computer Graphic 1 / Packaging</span></li>

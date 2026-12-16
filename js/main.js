@@ -41,6 +41,42 @@ const lenis = (!reducedMotion && window.Lenis)
   : null;
 if (lenis && window.gsap) { gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
 
+// Menu mobile: l'hamburger apre il pannello a tutto schermo; i link chiudono il pannello e poi scorrono alla sezione
+(() => {
+  const panel = document.getElementById('menu-mobile');
+  const toggle = document.querySelector('.site-nav__toggle');
+  if (!panel || !toggle) return;
+  const root = document.documentElement;
+  const open = () => {
+    panel.hidden = false;
+    requestAnimationFrame(() => panel.classList.add('is-open'));
+    toggle.setAttribute('aria-expanded', 'true');
+    root.classList.add('mobile-menu-open');
+    lenis?.stop();
+    panel.querySelector('.mobile-menu__list a')?.focus();
+  };
+  const close = (focusToggle = true) => {
+    panel.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    root.classList.remove('mobile-menu-open');
+    lenis?.start();
+    setTimeout(() => { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 300);
+    if (focusToggle) toggle.focus();
+  };
+  toggle.addEventListener('click', open);
+  panel.querySelector('.mobile-menu__close').addEventListener('click', () => close());
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(); });
+  panel.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', (e) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault(); e.stopPropagation();
+    close(false);
+    if (lenis) lenis.scrollTo(target); else target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  }));
+  // Se lo schermo si allarga oltre il mobile con il pannello aperto, lo chiude
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches && !panel.hidden) close(false); });
+})();
+
 // Liste espandibili ("carica più progetti")
 document.querySelectorAll('[data-collapsible]').forEach((list) => {
   const visible = parseInt(list.dataset.visible, 10) || 4;

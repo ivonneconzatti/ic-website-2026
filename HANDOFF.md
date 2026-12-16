@@ -114,3 +114,9 @@ Tutti i testi sono in `index.html` (privacy in `privacy.html`): si cambiano dire
 2. Sostituire `https://ic-website-2026.netlify.app` con il nuovo indirizzo in: `index.html` (canonical, og:url, og:image, JSON-LD url/image), `robots.txt`, `sitemap.xml` → `grep -rn "ic-website-2026.netlify.app" .`
 3. Aprire ai motori di ricerca: togliere `<meta name="robots" content="noindex">` da `index.html` (lasciarlo in privacy e 404) e la riga `X-Robots-Tag` in `netlify.toml`
 4. Commit, push (pubblica), poi Google Search Console: aggiungere il dominio e inviare `sitemap.xml`
+
+## Feedback di Ivonne (16/12/2026)
+- **Menu**: Home | Approach | About | Projects in alto a destra (stessa riga del logo, stesso blend), link alle sezioni (`#top`, `#approccio`, `#about`, `#progetti` = colonna portfolio, con `scroll-margin-top` di due moduli). Sotto 768px hamburger che apre `#menu-mobile`: pannello a tutto schermo, fondo `--palette-cursor`, testo nero, voci in `.h2`, "chiudi" ed Esc, Lenis fermo mentre è aperto (js/main.js). Privacy e 404: solo "Home" a destra, niente hamburger
+- About: testo nuovo (dal PDF di Ivonne); Alcalá Oliva: "Identità visiva e packaging per i mercati internazionali" al posto di "Brand design"
+- CV: "Ivonne Conzatti + Luciano Barberi" in piccolo (`.cv-names`); awards: premio e istituzione sempre sulla riga sotto (`.awards-list`); clienti: luogo mai spezzato (`.clients-list`); insegnamento: aggiunto A.A. 2026/2027, Accademia di Belle Arti statale di Verona
+- Valori: gli a capo restano automatici (dipendono dalla larghezza dello schermo)
