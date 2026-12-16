@@ -264,8 +264,6 @@ address > .h3 + * { margin-top: var(--gap-sm); }
 .section--legal-head { padding-bottom: var(--gap-xl); }
 /* CV: nomi dei co-fondatori più piccoli (feedback Ivonne) */
 .cv-names { margin-top: 0; }
-/* Awards: anno e concorso su una riga, premio e istituzione sempre sulla riga sotto */
-.awards-list li > span:last-child:not(:first-child) { display: block; line-height: var(--lh); }
 /* Clienti: il luogo non si spezza mai, ad es. "(VR)" da solo a capo */
 .clients-list li > span { white-space: nowrap; }
 .section--404 { min-height: round(down, 100svh, var(--u)); } /* pagina 404: un solo blocco, alto lo schermo */
