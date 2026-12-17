@@ -186,7 +186,38 @@ const bgReady = (() => {
 //    del modulo (le righe successive restano sul ritmo da una cella);
 // 2) hero e bio: alte almeno lo schermo, contenuto centrato ma spostato di moduli interi.
 const TEXT = '.h1, .h2, .h3, .h4, .body-lg, .body, .body-sm, .eyebrow, .cta';
+// Approccio su desktop: ogni titolo centrato sul suo testo. Si misura la riga più lunga senza
+// rientri e si mette metà dello spazio che avanza a sinistra (primo blocco) o a destra (secondo)
+const centerApproach = () => {
+  const sec = document.querySelector('.section--approach');
+  if (!sec) return;
+  sec.style.removeProperty('--ap-left'); sec.style.removeProperty('--ap-right');
+  if (!matchMedia('(min-width: 1200px)').matches) return;
+  const free = (head) => {
+    const h2 = head?.querySelector('.h2');
+    if (!h2) return null;
+    head.style.padding = '0'; // misura a tutta larghezza
+    // solo le lettere (nodi di testo): durante l'entrata le righe sono blocchi larghi quanto il titolo
+    const rects = [];
+    const walker = document.createTreeWalker(h2, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const r = document.createRange(); r.selectNodeContents(walker.currentNode);
+      rects.push(...[...r.getClientRects()].filter((b) => b.width > 0));
+    }
+    if (!rects.length) { head.style.padding = ''; return null; }
+    const w = Math.max(...rects.map((b) => b.right)) - Math.min(...rects.map((b) => b.left));
+    const box = head.clientWidth;
+    head.style.padding = '';
+    return Math.max(0, Math.floor((box - w) / 2) - 1); // 1px di margine: le righe non vanno a capo
+  };
+  const left = free(sec.querySelector('.approach__head:not(.approach__head--right)'));
+  const right = free(sec.querySelector('.approach__head--right'));
+  if (left != null) sec.style.setProperty('--ap-left', `${left}px`);
+  if (right != null) sec.style.setProperty('--ap-right', `${right}px`);
+};
+
 const snapLayout = () => {
+  centerApproach();
   const cs = getComputedStyle(document.documentElement);
   const u = parseFloat(cs.getPropertyValue('--u')) || 24;
   const mod = u * (parseFloat(cs.getPropertyValue('--grid-step')) || 3);
@@ -280,7 +311,7 @@ const snapLayout = () => {
 };
 snapLayout();
 document.fonts.ready.then(snapLayout);
-let snapRaf = 0;
+let snapRaf = 0, snapTimer = 0;
 // Solo quando cambia la larghezza: su mobile lo scroll nasconde/mostra la barra del browser e cambia
 // l'altezza, ma l'impaginazione non deve muoversi
 let snapW = innerWidth;
@@ -288,6 +319,8 @@ addEventListener('resize', () => {
   if (innerWidth === snapW) return;
   snapW = innerWidth;
   cancelAnimationFrame(snapRaf); snapRaf = requestAnimationFrame(snapLayout);
+  // e di nuovo a ridimensionamento finito: la cella (--u) si ricalcola dopo (ResizeObserver in <head>)
+  clearTimeout(snapTimer); snapTimer = setTimeout(snapLayout, 200);
 });
 document.addEventListener('ic:expanded', () => requestAnimationFrame(snapLayout));
 

@@ -130,6 +130,6 @@ Tutti i testi sono in `index.html` (privacy in `privacy.html`): si cambiano dire
 - **Navigazione su mobile**: una cella più in alto (header e pannello senza padding sopra); linee del burger alte quanto le maiuscole del logo (dalla loro sommità alla linea di base)
 
 ## Ultime sistemazioni prima della consegna (17/12/2026)
-- **Approccio centrato su desktop**: titoli e paragrafi a specchio con lo stesso margine (due moduli) a sinistra e a destra. Prima "colonna 2 / colonna 11" diventava, con l'arrotondamento ai moduli, due moduli a sinistra e uno a destra
+- **Approccio centrato su desktop**: ogni titolo è centrato sul suo testo (stessa distanza dal bordo prima della prima lettera e dopo la riga più lunga). `centerApproach` in js/main.js misura le righe e imposta `--ap-left` / `--ap-right`; titoletto e paragrafo partono (a destra: finiscono) dove il titolo. Si ricalcola al caricamento, con i font e a fine ridimensionamento. Cambiando i testi dei titoli il centraggio segue da solo
 - **Valori sempre su bianco**: `data-bg="solid"` (come About e CV), niente dissolvenza dal nero né attesa per il contenuto; padding sopra e sotto due moduli invece di tre da tablet in su
-- **Slider**: già alto il 70% dello schermo (`round(nearest, 70svh, var(--u))`, 624px su 900), non modificato
+- **Slider**: alto l'80% dello schermo (`round(nearest, 80svh, var(--u))`)

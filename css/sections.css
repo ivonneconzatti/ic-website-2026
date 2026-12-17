@@ -103,13 +103,15 @@
   .approach__text { --from: 1; --to: 7; }
   .approach__text--right { --from: 6; --to: 12; }
 }
-/* Desktop: blocco centrato, stesso margine (due moduli) a sinistra e a destra. Con "colonna 2" e
-   "colonna 11" l'arrotondamento ai moduli lasciava due moduli a sinistra e uno solo a destra */
+/* Desktop: ogni titolo è centrato sul suo testo (stessa distanza dal bordo a sinistra della prima
+   lettera e a destra della riga più lunga). --ap-left / --ap-right li misura js/main.js (centerApproach);
+   titoletto e paragrafo partono dove parte il titolo (a destra: finiscono dove finisce) */
 @media (min-width: 1200px) {
-  .approach__head { --from: 1; --to: 12; padding-left: calc(2 * var(--grid-step) * var(--u)); }
-  .approach__text { --from: 1; --to: 6; padding-left: calc(2 * var(--grid-step) * var(--u)); }
-  .approach__head--right { --from: 1; --to: 12; padding-left: 0; padding-right: calc(2 * var(--grid-step) * var(--u)); }
-  .approach__text--right { --from: 7; --to: 12; padding-left: 0; padding-right: calc(2 * var(--grid-step) * var(--u)); }
+  .approach__head, .approach__text { --from: 1; --to: 12; }
+  .approach__head { padding-left: var(--ap-left, calc(2 * var(--grid-step) * var(--u))); }
+  .approach__head--right { padding-left: 0; padding-right: var(--ap-right, calc(2 * var(--grid-step) * var(--u))); }
+  .approach__text { margin-left: var(--ap-left, calc(2 * var(--grid-step) * var(--u))); max-width: calc(19 * var(--u)); }
+  .approach__text--right { margin-left: 0; margin-right: var(--ap-right, calc(2 * var(--grid-step) * var(--u))); justify-self: end; }
 }
 
 /* Gallery singola (parallasse) */
@@ -121,7 +123,7 @@
 [data-parallax] img, .slider__item img { transform: translateY(var(--py, 0px)) scale(calc(1 + var(--parallax-range))); will-change: transform; }
 
 /* Slider: gruppi da tre (1/4 – 1/2 – 1/4) che entrano da destra; una foto per volta su tablet e mobile */
-.slider { position: relative; height: round(nearest, 70svh, var(--u)); }
+.slider { position: relative; height: round(nearest, 80svh, var(--u)); } /* 80% dello schermo, sulla cella */
 .slider__viewport { height: 100%; overflow: hidden; touch-action: pan-y; } /* swipe orizzontale gestito in main.js */
 .slider__track { display: flex; height: 100%; transition: transform var(--slider-duration) var(--ease-power2-inout); }
 .slider__track.is-instant { transition: none; }
