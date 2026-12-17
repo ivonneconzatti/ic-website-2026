@@ -128,3 +128,8 @@ Tutti i testi sono in `index.html` (privacy in `privacy.html`): si cambiano dire
 - **Footer desktop**: privacy e copyright allineati al margine destro, sotto i social (`justify-self: end`)
 - **Header senza negativo**: tolto `mix-blend-mode: difference`; logo, menu e hamburger prendono `--color-text-primary` del theme della sezione sotto l'header (`data-theme` impostato da js/main.js, regole in base.css accanto ai `.theme-*`), con la stessa dissolvenza dello sfondo. Sulle sezioni che sfumano e sulle foto vale il Mode del body
 - **Navigazione su mobile**: una cella più in alto (header e pannello senza padding sopra); linee del burger alte quanto le maiuscole del logo (dalla loro sommità alla linea di base)
+
+## Ultime sistemazioni prima della consegna (17/12/2026)
+- **Approccio centrato su desktop**: titoli e paragrafi a specchio con lo stesso margine (due moduli) a sinistra e a destra. Prima "colonna 2 / colonna 11" diventava, con l'arrotondamento ai moduli, due moduli a sinistra e uno a destra
+- **Valori sempre su bianco**: `data-bg="solid"` (come About e CV), niente dissolvenza dal nero né attesa per il contenuto; padding sopra e sotto due moduli invece di tre da tablet in su
+- **Slider**: già alto il 70% dello schermo (`round(nearest, 70svh, var(--u))`, 624px su 900), non modificato

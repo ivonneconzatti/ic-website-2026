@@ -82,7 +82,7 @@
   .section--approach { padding-top: var(--gap-xl); }
 }
 
-/* Approccio: titoli col 2–12 (il secondo allineato a destra), paragrafi 2–6 e 7–11 */
+/* Approccio: titoli e paragrafi a specchio (il secondo blocco allineato a destra), centrati su desktop */
 /* Titoli con interlinea naturale (non una riga per quadrato): la prima riga e il paragrafo
    sotto restano agganciati al quadrettato da main.js */
 .approach__head .h2 { --lh: calc(var(--lr) * 1em); translate: none; text-wrap: balance; } /* righe di lunghezza simile, niente parole sole */
@@ -103,11 +103,13 @@
   .approach__text { --from: 1; --to: 7; }
   .approach__text--right { --from: 6; --to: 12; }
 }
+/* Desktop: blocco centrato, stesso margine (due moduli) a sinistra e a destra. Con "colonna 2" e
+   "colonna 11" l'arrotondamento ai moduli lasciava due moduli a sinistra e uno solo a destra */
 @media (min-width: 1200px) {
-  .approach__head { --from: 2; --to: 12; }
-  .approach__head--right { --from: 1; --to: 11; }
-  .approach__text { --from: 2; --to: 6; }
-  .approach__text--right { --from: 7; --to: 11; }
+  .approach__head { --from: 1; --to: 12; padding-left: calc(2 * var(--grid-step) * var(--u)); }
+  .approach__text { --from: 1; --to: 6; padding-left: calc(2 * var(--grid-step) * var(--u)); }
+  .approach__head--right { --from: 1; --to: 12; padding-left: 0; padding-right: calc(2 * var(--grid-step) * var(--u)); }
+  .approach__text--right { --from: 7; --to: 12; padding-left: 0; padding-right: calc(2 * var(--grid-step) * var(--u)); }
 }
 
 /* Gallery singola (parallasse) */
@@ -137,6 +139,9 @@
 }
 @media (prefers-reduced-motion: reduce) { .slider__track { transition: none; } }
 
+/* Valori: sempre su fondo bianco (data-bg="solid": niente dissolvenza dal nero, contenuto subito),
+   e meno spazio sopra e sotto: due moduli invece di tre da tablet in su */
+@media (min-width: 768px) { .section--values { padding-block: calc(2 * var(--grid-step) * var(--u)); } }
 /* Valori: col 3–10; termine e descrizione a metà, sulla cella */
 @media (min-width: 1200px) { .values-wrap { --from: 3; --to: 10; } }
 .values__item {
