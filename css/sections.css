@@ -144,8 +144,11 @@
 /* Valori: sempre su fondo bianco (data-bg="solid": niente dissolvenza dal nero, contenuto subito),
    e meno spazio sopra e sotto: due moduli invece di tre da tablet in su */
 @media (min-width: 768px) { .section--values { padding-block: calc(2 * var(--grid-step) * var(--u)); } }
-/* Valori: col 3–10; termine e descrizione a metà, sulla cella */
-@media (min-width: 1200px) { .values-wrap { --from: 3; --to: 10; } }
+/* Valori: termine e descrizione a metà, sulla cella. Desktop: blocco largo 10 moduli (5 per il termine,
+   5 per la descrizione), centrato nella pagina */
+@media (min-width: 1200px) {
+  .values-wrap { --from: 1; --to: 12; justify-self: center; width: min(100%, calc(10 * var(--grid-step) * var(--u))); }
+}
 .values__item {
   display: grid; grid-template-columns: round(down, 50%, calc(var(--grid-step) * var(--u))) 1fr; align-items: start;
   padding-block: var(--gap-sm);

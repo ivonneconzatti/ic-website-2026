@@ -258,7 +258,8 @@ const snapLayout = () => {
   // Nell'ordine in cui si vedono (con order, es. footer su tablet/mobile, l'HTML non basta):
   // spingere un blocco sposta solo quelli che vengono dopo
   const pos = new Map(blocks.map((el) => { const r = el.getBoundingClientRect(); return [el, [r.top, r.left]]; }));
-  blocks.sort((a, b) => pos.get(a)[0] - pos.get(b)[0] || pos.get(a)[1] - pos.get(b)[1]);
+  // stessa riga se distano meno di mezza cella (es. termine e descrizione dei valori): da sinistra a destra
+  blocks.sort((a, b) => { const d = pos.get(a)[0] - pos.get(b)[0]; return Math.abs(d) >= u / 2 ? d : pos.get(a)[1] - pos.get(b)[1]; });
   blocks.forEach((el) => {
     if (!el.getClientRects().length) return; // nascosto (liste chiuse)
     const sec = el.closest('.section');
@@ -271,7 +272,16 @@ const snapLayout = () => {
     probe.remove();
     // spinta esatta: dopo un titolo a interlinea libera la distanza non è più un numero intero di celle
     const g = step.get(el);
-    const push = Math.round(Math.ceil(base / g - 0.01) * g - base);
+    let push = Math.round(Math.ceil(base / g - 0.01) * g - base);
+    // Valori: la descrizione va sulla stessa linea di base del suo termine (già agganciato, viene prima):
+    // da soli il termine, più grande, poteva finire una linea del modulo più in basso
+    const dt = el.matches('.values__item > dd') && el.previousElementSibling;
+    // solo affiancati (su mobile stanno uno sotto l'altro e la descrizione si aggancia da sola)
+    if (dt && dt.getBoundingClientRect().right <= el.getBoundingClientRect().left + 1) {
+      const p2 = document.createElement('span');
+      p2.style.cssText = probe.style.cssText;
+      dt.prepend(p2); push = Math.round(p2.getBoundingClientRect().top - origin - base); p2.remove();
+    }
     if (push > 0) el.style.paddingTop = `${push}px`;
   });
   // Filetti dei valori: sulla linea del modulo subito sopra il termine (non sul bordo della riga)
